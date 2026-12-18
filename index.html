@@ -403,6 +403,143 @@ details[open] summary::after{transform:rotate(45deg)}
 details[open] p{animation:faqIn .45s ease both}
 @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
+/* ---- mobile: phones first ---- */
+.nav-toggle{display:none}
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+@media (max-width:700px){
+  html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+  body{font-size:16px;line-height:1.6}
+  .wrap{padding:0 16px}
+  section{padding-top:56px}
+  section[style]{padding-top:44px!important}
+  h2{font-size:clamp(30px,8.6vw,38px);line-height:1.12;overflow-wrap:break-word}
+  h2[style]{margin-top:52px!important}
+  h3{font-size:20px}
+  .lede{font-size:16.5px;margin-top:16px}
+  .kicker{font-size:12px;margin-bottom:10px}
+  .tag{font-size:11px;line-height:1.45;text-align:center;max-width:100%}
+  .src{font-size:12.5px}
+
+  /* compact sticky nav with a menu button instead of three wrapped rows */
+  nav{top:10px;width:calc(100% - 20px);max-width:calc(100% - 20px);margin-top:10px;border-radius:24px}
+  nav .wrap{justify-content:flex-start;padding:8px 10px}
+  nav .brand{margin-right:auto;padding:10px 8px;font-size:16px;min-height:44px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 17px;
+    border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);
+    color:#fff;font-weight:600;font-size:14.5px;cursor:pointer}
+  .nav-toggle::after{content:"▾";font-size:13px;line-height:1;transition:transform .3s ease}
+  nav.open .nav-toggle::after{transform:rotate(180deg)}
+  nav .wrap a:not(.brand){display:none;width:100%;min-height:48px;align-items:center;
+    padding:12px 14px;font-size:15px;border-radius:14px}
+  nav.open .wrap a:not(.brand){display:flex}
+  .scroll-progress{left:22px;max-width:calc(100% - 44px)}
+
+  /* hero */
+  .hero{padding-top:44px}
+  .hero h1{font-size:clamp(40px,11.5vw,52px);line-height:1.12}
+  .hero .sub{font-size:17px;margin-top:20px}
+  .hero-cta{flex-direction:column;align-items:stretch;margin-top:28px;gap:10px}
+  .hero-cta .btn{justify-content:center;min-height:54px;text-align:center}
+  .hero-stats{margin-top:36px;gap:12px}
+  .hstat{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:20px}
+  .hstat b{font-size:34px;flex:0 0 auto}
+  .hstat span{margin-top:0;font-size:13.5px}
+  .hero-chart{margin-top:16px;padding:18px 8px 6px;border-radius:22px}
+  .hero-note{margin-top:28px;padding:0 0 26px;font-size:12.5px}
+
+  /* cards & grids */
+  .grid2,.grid3,.amc,.link-grid,.check{margin-top:28px;gap:14px}
+  .card{padding:22px 20px;border-radius:22px}
+  .grid3 .card{padding:24px 20px}
+  .amc .card{padding:22px 20px}
+  .card p{font-size:15px}
+  .big{font-size:42px}
+  .strip{gap:12px;margin-top:26px}
+  .step{padding:20px 14px;border-radius:20px}
+  .step .n{width:36px;height:36px;margin-bottom:12px}
+  .step b{font-size:15.5px}
+  .step span{font-size:13px;line-height:1.5}
+  .takeaway{padding:20px;margin-top:20px;font-size:16px;border-radius:20px}
+  .check li{padding:18px;align-items:flex-start;border-radius:20px}
+  .official{padding:20px;border-radius:20px}
+  .official b{font-size:18px}
+  .platforms{margin-top:28px}
+  .platforms .card{padding:24px 20px}
+  .platforms .visit-btn{align-self:stretch;justify-content:center;min-height:52px}
+  .third-party{margin-top:40px}
+  .third-party .card{padding:22px 20px}
+  .quick-links{margin-top:28px}
+  .quick-links a{min-height:56px}
+  .amc a.visit,.third-party a.visit{min-height:48px}
+  details{padding:4px 18px;border-radius:18px}
+  summary{min-height:52px;font-size:15.5px;padding:13px 0}
+  details p{font-size:14.5px}
+
+  /* charts & bars: labels stack above the value */
+  .bar-row{margin-top:18px}
+  .bar-row .lbl{flex-direction:column;gap:1px;font-size:14px}
+  .bar-row .lbl span:last-child{font-size:14.5px}
+  .donut-wrap{flex-direction:column;align-items:center;text-align:center;gap:16px}
+  .donut-side{min-width:0}
+  .stack{height:42px}
+  .stack div{font-size:12.5px}
+  .legend{gap:8px 14px;font-size:13px}
+  .dots{gap:6px}
+  .nav-example div{padding:13px 14px;font-size:14px}
+  .fee-big{font-size:42px}
+  .vs-card .verdict{font-size:30px}
+  .flow li,.tick-list{font-size:14.5px}
+  .name-check div{padding:14px;align-items:flex-start}
+  .timeline{margin-top:28px;border-radius:24px}
+  .timeline div{padding:24px 20px}
+  .timeline .rate{font-size:44px}
+
+  /* tables become stacked cards with the label above each value */
+  table{margin-top:20px}
+  tr{padding:14px 16px;border-radius:18px}
+  td{flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 0;font-size:14.5px}
+  td::before{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  td:first-child{font-size:16.5px;padding:2px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+
+  /* calculators: big touch targets, no iOS focus zoom */
+  .calc{margin-top:28px;border-radius:24px}
+  .calc-in,.calc-out{padding:22px 20px}
+  .field{margin-bottom:18px}
+  .field label{flex-wrap:wrap;font-size:14px}
+  .field label output{margin-left:auto;white-space:nowrap}
+  input[type=range]{height:44px}
+  input[type=number],select{font-size:16px;min-height:52px;padding:13px 14px}
+  .presets{gap:8px}
+  .presets button{flex:1 1 auto;min-height:44px;padding:9px 12px}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;min-height:44px;padding:9px 10px}
+  .sip-total{font-size:clamp(38px,11vw,48px)}
+  .split-bar div{font-size:12px}
+  .result-row{font-size:14.5px;padding:11px 0}
+  .result-row b{white-space:nowrap}
+  .dr-panel{padding:16px;border-radius:18px}
+  .per-lakh div{padding:12px 8px}
+  .per-lakh b{font-size:17px}
+
+  footer{margin-top:72px;padding-top:40px}
+  .footer-credit{margin-top:28px;padding:24px 0 32px}
+}
+@media (max-width:430px){
+  .sens{grid-template-columns:1fr;gap:8px}
+  .sens div{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px 16px}
+  .sens b{margin-top:0;font-size:16px}
+  .result-row.hero-r{font-size:15.5px}
+}
+@media (max-width:360px){
+  .wrap{padding:0 14px}
+  .hero h1{font-size:38px}
+  .hstat{gap:14px;padding:16px}
+  .hstat b{font-size:30px}
+  .card,.calc-in,.calc-out{padding:20px 16px}
+  .step{padding:18px 10px}
+}
+
 @media print{nav,.hero-cta,.scroll-progress{display:none}body{background:#fff;color:#000}section{padding-top:28px}.reveal{opacity:1!important;transform:none!important}h2,.hero h1{color:#000;-webkit-text-fill-color:#000}}
 </style>
 </head>
@@ -410,6 +547,7 @@ details[open] p{animation:faqIn .45s ease both}
 
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="#top">IndexDost</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open section menu">Menu</button>
   <a href="#basics">Basics</a><a href="#nifty">Nifty 50 vs 500</a><a href="#sip">SIP calculator</a>
   <a href="#cost">Fees</a><a href="#direct">Direct vs Regular</a><a href="#etf">Index vs ETF</a><a href="#tax">Tax</a>
   <a href="#kyc">KYC</a><a href="#invest">Invest</a><a href="#amc">AMCs &amp; links</a>
@@ -1335,6 +1473,22 @@ details[open] p{animation:faqIn .45s ease both}
       if(sec&&sec.tagName==="SECTION")navIo.observe(sec);
     });
   }
+  /* mobile menu button: opens/closes the section list in the pill nav */
+  var navEl=document.querySelector("nav"),navToggle=document.querySelector(".nav-toggle");
+  if(navEl&&navToggle){
+    function setMenu(open){
+      navEl.classList.toggle("open",open);
+      navToggle.setAttribute("aria-expanded",open?"true":"false");
+      navToggle.setAttribute("aria-label",open?"Close section menu":"Open section menu");
+    }
+    navToggle.addEventListener("click",function(){setMenu(!navEl.classList.contains("open"));});
+    navEl.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click",function(){setMenu(false);});
+    });
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&navEl.classList.contains("open")){setMenu(false);navToggle.focus();}
+    });
+  }
   window.__animInit=true;
 })();
 
@@ -1571,8 +1725,8 @@ function calcTax(){
   var pctTax=gain>0?(tax/gain*100):0, pctKeep=100-pctTax;
   document.getElementById("t-bar").innerHTML=
     '<div style="display:flex;height:34px;border-radius:10px;overflow:hidden" role="img" aria-label="Of your gain, you keep '+inr(keep)+' and pay '+inr(tax)+' in tax">'+
-    '<div style="width:'+pctKeep+'%;background:#7c7cf4;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">You keep '+inrShort(keep)+'</div>'+
-    (tax>0?'<div style="width:'+pctTax+'%;background:#d97a5c;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">Tax '+inrShort(tax)+'</div>':'')+
+    '<div style="width:'+pctKeep+'%;background:#7c7cf4;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">'+(pctKeep>=34?"You keep "+inrShort(keep):pctKeep>=16?"You keep":"")+'</div>'+
+    (tax>0?'<div style="width:'+pctTax+'%;background:#d97a5c;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">'+(pctTax>=24?"Tax "+inrShort(tax):pctTax>=11?"Tax":"")+'</div>':'')+
     '</div>';
 }
 ["t-gain","t-hold","t-used"].forEach(function(id){
