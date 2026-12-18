@@ -3,293 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!window.__animInit)document.documentElement.classList.add("anim-fallback")},3000);</script>
 <link rel="icon" href="data:,">
-<title>Index Mutual Fund Investor Guideline — Nifty 50 &amp; Nifty 500</title>
-<meta name="description" content="Learn index funds visually: Nifty 50 vs Nifty 500, fees, tracking, India vs US, taxation, SEBI/AMFI links and AMCs.">
+<title>IndexDost — Your dost for index investing · Nifty 50 &amp; Nifty 500</title>
+<meta name="description" content="IndexDost — your dost for index investing. Learn index funds visually: Nifty 50 vs Nifty 500, SIP calculator, Direct vs Regular plans and how much Direct saves on lumpsum and SIP, index funds vs ETFs, first-time KYC documents and online process, how to invest directly from your mobile via MF Central, taxation and AMCs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef3f7; --ink:#0e1f30; --muted:#52687c;
-  --line:#dce5ed; --line-strong:#c4d3df; --navy:#081f38; --navy2:#0d3358; --teal:#087a68; --teal-soft:#e2f2ee;
-  --amber:#b97810; --amber-soft:#fdf1da; --gold:#d9a441; --red:#b23a2a; --red-soft:#fbeae6;
-  --green:#14713f; --shadow:0 1px 2px rgba(8,31,56,.05),0 12px 32px -12px rgba(8,31,56,.14);
-  --shadow-lg:0 2px 4px rgba(8,31,56,.06),0 24px 48px -16px rgba(8,31,56,.22);
-  --radius:18px;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#08121d;--surface:#0f1f30;--surface2:#152a3f;--ink:#e9f1f7;--muted:#9db3c5;--line:#21394f;--line-strong:#2e4c68;
-  --navy:#061625;--navy2:#123a5c;--teal:#34c6ac;--teal-soft:#0f352f;--amber:#eda93f;--amber-soft:#382a11;
-  --red:#e8836c;--red-soft:#3c201a;--green:#4cc38a;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.5);
-  --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 24px 48px -16px rgba(0,0,0,.65)}
+  --bg:#000000; --surface:#10161f; --surface2:#1a232f; --ink:#f4f6f9; --muted:#9aa7b4;
+  --line:#1f2a37; --line-strong:#2c3a4a; --navy:#0a0f16; --navy2:#7c7cf4; --teal:#a5a6f6; --teal-soft:#1a1c38;
+  --amber:#f0b49c; --amber-soft:#2c1d17; --gold:#f0b49c; --red:#e88a6d; --red-soft:#2c1a14;
+  --green:#a5a6f6; --violet:#8b8bf5; --peach:#f3bda9; --lav:#c5c8f5;
+  --grad:linear-gradient(92deg,#f6c1ae 0%,#e3c3d4 42%,#c3c8f2 74%,#eceef8 100%);
+  --shadow:0 24px 48px -24px rgba(0,0,0,.7);
+  --shadow-lg:0 32px 64px -24px rgba(0,0,0,.85);
+  --radius:28px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.hero-line-main{stroke-dashoffset:0!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.6;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.65;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-::selection{background:var(--gold);color:#1d1302}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+::selection{background:var(--lav);color:#14142e}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:4px}
 button,select,summary,input{min-height:38px;font:inherit}
-a{color:var(--teal);text-underline-offset:3px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.015em}
-h2{font-size:clamp(30px,4.4vw,44px);font-weight:650}
-h2::after{content:"";display:block;width:52px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--teal));margin-top:16px}
-h3{font-size:21px;font-weight:650}
+a{color:var(--lav);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Inter",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.028em;font-weight:650}
+h2{font-size:clamp(38px,5.6vw,64px);text-align:center;
+  background:linear-gradient(180deg,#ffffff 30%,#b9c1cb 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:22px;color:#fff}
 p{margin:0}
 .small{font-size:13px;color:var(--muted)}
-section{padding:72px 0 6px}
-.lede{color:var(--muted);font-size:18px;max-width:62ch;margin-top:16px}
-.lede b{color:var(--ink)}
-.kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+section{padding:118px 0 6px}
+.lede{color:var(--muted);font-size:18.5px;max-width:64ch;margin:22px auto 0;text-align:center}
+.lede b{color:#fff}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;text-align:center}
 
-/* nav */
-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:2px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:999px}
-nav a:hover{background:var(--surface2);color:var(--ink)}
-nav .brand{color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:700;padding-left:0;margin-right:14px;display:inline-flex;align-items:center;gap:9px}
-nav .brand::before{content:"";width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--gold),var(--teal))}
-@media (max-width:720px){nav a{padding:6px 8px;font-size:12.5px}nav .brand{flex-basis:100%;margin-bottom:2px}}
+/* floating pill nav */
+nav{position:sticky;top:14px;z-index:50;width:fit-content;max-width:calc(100% - 24px);margin:14px auto 0;
+  background:rgba(24,24,27,.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.1);border-radius:999px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+nav .wrap{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:center;padding:6px 10px;width:auto}
+nav a{white-space:nowrap;text-decoration:none;color:#9aa3ad;font-size:13.5px;font-weight:500;padding:8px 10px;border-radius:999px}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav a.active{background:#fff;color:#000}
+nav .brand{color:#fff;font-size:15.5px;font-weight:650;padding-left:12px;margin-right:10px;display:inline-flex;align-items:center;gap:9px}
+nav .brand:hover{background:transparent}
+nav .brand::before{content:"";width:11px;height:11px;border-radius:3.5px;background:var(--grad)}
+@media (max-width:860px){nav{border-radius:26px}nav a{padding:6px 8px;font-size:12.5px}nav .brand{margin-right:2px}}
 
 /* hero */
-.hero{position:relative;color:#eef5fa;padding:72px 0 0;overflow:hidden;
-  background:radial-gradient(900px 480px at 88% -10%,rgba(52,198,172,.22),transparent 60%),
-    radial-gradient(700px 420px at -10% 110%,rgba(217,164,65,.16),transparent 55%),
-    linear-gradient(155deg,#061a2e 0%,#0a2c4d 58%,#0c4a4c 130%)}
+.hero{position:relative;color:#eef2f7;padding:96px 0 0;overflow:hidden;background:#000;text-align:center}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);mask-image:linear-gradient(180deg,#000,transparent 88%)}
-.hero .wrap{position:relative}
-.hero h1{font-size:clamp(42px,6.6vw,72px);font-weight:650;max-width:13ch;letter-spacing:-.02em}
-.hero h1 em{color:#f2bd5e;font-style:normal}
-.hero .sub{margin-top:18px;font-size:19px;color:#c6d9e8;max-width:46ch}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:end}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:38px 0 0}
-.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px}
-.hstat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,3.4vw,36px);font-weight:600;color:#fff}
-.hstat span{font-size:13px;color:#b9cfdf;line-height:1.45;display:block;margin-top:4px}
-.hero-chart{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:22px 18px 8px;margin-bottom:6px}
+  background:radial-gradient(760px 380px at 50% 30%,rgba(243,189,169,.13),transparent 65%),
+             radial-gradient(900px 460px at 72% 22%,rgba(139,139,245,.12),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:block}
+.hero h1{font-size:clamp(48px,7.4vw,100px);line-height:1.14;padding-bottom:.1em;max-width:14ch;margin-left:auto;margin-right:auto;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 34px rgba(220,190,215,.28))}
+.hero h1 em{font-style:normal}
+.hero .sub{margin:30px auto 0;font-size:19.5px;color:#aeb8c2;max-width:52ch}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:64px auto 0;max-width:980px;text-align:left}
+.hstat{background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:24px;padding:26px}
+.hstat b{display:block;font-size:clamp(36px,4vw,48px);font-weight:650;letter-spacing:-.03em;line-height:1.05;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstat span{font-size:14px;color:var(--muted);line-height:1.5;display:block;margin-top:8px}
+.hero-chart{background:linear-gradient(180deg,#121a24,#0b1119);border:1px solid var(--line);border-radius:32px;
+  padding:34px 30px 18px;margin:22px auto 0;max-width:980px;box-shadow:var(--shadow-lg)}
 .hero-chart svg{display:block;width:100%;height:auto}
-.hero-note{font-size:12.5px;color:#93aec4;padding:18px 0 28px;border-top:1px solid rgba(255,255,255,.1);margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#f4c468,#eaa93e);color:#261803;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(234,169,62,.55)}
-.btn.ghost{background:rgba(255,255,255,.04);color:#eef5fa;border:1px solid rgba(255,255,255,.38);box-shadow:none}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-note{font-size:13px;color:#76828f;padding:26px 0 34px;margin-top:44px;max-width:76ch;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;font-weight:600;text-decoration:none;
+  padding:15px 28px;border-radius:999px;border:1px solid #fff}
+.btn.ghost{background:rgba(255,255,255,.05);color:#eef2f7;border:1px solid rgba(255,255,255,.22)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px;justify-content:center}
 
 /* 30-second strip */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.step .n{width:34px;height:34px;border-radius:50%;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#f2bd5e;font-family:"IBM Plex Mono",monospace;font-weight:700;display:grid;place-items:center;margin-bottom:12px}
-.step b{display:block;font-size:16.5px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.step{background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:24px;padding:30px 24px;text-align:center}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#1c1420;font-weight:700;display:grid;place-items:center;margin:0 auto 16px}
+.step b{display:block;font-size:17px;color:#fff}
 .step span{color:var(--muted);font-size:14px}
 
 /* cards, charts */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;align-items:start}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-.card p{color:var(--muted);margin-top:9px;font-size:15px}
-.card p b{color:var(--ink)}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
-.tag.amber{background:var(--amber-soft);color:var(--amber)}
-.hero .tag.amber{background:rgba(242,189,94,.14);color:#f2bd5e;border:1px solid rgba(242,189,94,.35)}
-.big{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:600;line-height:1.1}
-.takeaway{margin-top:20px;border-radius:var(--radius);padding:22px 26px;background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 32%,transparent);font-size:17px}
-.takeaway.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 32%,transparent)}
-.takeaway b{font-family:"Newsreader",Georgia,serif;font-size:19px}
-.src{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px;align-items:start}
+.grid3 .card{text-align:center;padding:40px 32px}
+.card{background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+.card p{color:var(--muted);margin-top:10px;font-size:15.5px}
+.card p b{color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;background:rgba(139,139,245,.15);color:#c0c1f8;border:1px solid rgba(139,139,245,.3)}
+.tag.amber{background:rgba(240,180,156,.12);color:#f3c4ae;border-color:rgba(240,180,156,.32)}
+.big{font-size:52px;font-weight:650;letter-spacing:-.03em;line-height:1.05;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.takeaway{margin-top:26px;border-radius:24px;padding:28px 32px;background:#0d141d;border:1px solid var(--line);font-size:17.5px;text-align:center;color:#d7dee7}
+.takeaway.warn{border-color:rgba(240,180,156,.35)}
+.takeaway b{color:#fff;font-weight:650}
+.src{font-size:13px;color:#76828f;margin-top:16px;line-height:1.65}
 .src a{color:inherit}
 
 /* bars */
-.bar-row{margin-top:20px}
-.bar-row .lbl{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600}
-.bar-row .lbl span:last-child{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
-.track{height:13px;background:var(--surface2);border-radius:999px;margin-top:7px;overflow:hidden}
-.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#c9503a,var(--red));transform-origin:left;animation:grow .9s ease both}
-.fill.teal{background:linear-gradient(90deg,#0a9a80,var(--teal))}
-.fill.amber{background:linear-gradient(90deg,#e0a33a,var(--amber))}
-.fill.navy{background:linear-gradient(90deg,#174a75,var(--navy2))}
-.fill.grey{background:linear-gradient(90deg,#8aa3b6,#6d8aa0)}
-@media (prefers-color-scheme:dark){.fill.navy{background:linear-gradient(90deg,#3f74a5,#5b8ab5)}}
+.bar-row{margin-top:22px}
+.bar-row .lbl{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:550;color:#d7dee7}
+.bar-row .lbl span:last-child{white-space:nowrap;color:#fff;font-weight:650}
+.track{height:10px;background:#1c2632;border-radius:999px;margin-top:9px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#d97a5c,var(--red));transform-origin:left;animation:grow .9s ease both}
+.fill.teal{background:linear-gradient(90deg,#6d6fd8,var(--violet))}
+.fill.amber{background:linear-gradient(90deg,#e8a184,var(--peach))}
+.fill.navy{background:linear-gradient(90deg,#9a9bf0,var(--lav))}
+.fill.grey{background:linear-gradient(90deg,#546575,#435363)}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* donut */
-.donut-wrap{display:flex;align-items:center;gap:24px;margin-top:20px;flex-wrap:wrap}
-.donut{position:relative;width:148px;height:148px;flex:0 0 auto}
+.donut-wrap{display:flex;align-items:center;gap:28px;margin-top:24px;flex-wrap:wrap}
+.donut{position:relative;width:152px;height:152px;flex:0 0 auto}
 .donut svg{transform:rotate(-90deg)}
 .donut .centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.donut .centre b{font-family:"IBM Plex Mono",monospace;font-size:32px;line-height:1}
-.donut .centre span{font-size:11.5px;color:var(--muted);max-width:10ch;margin-top:4px}
+.donut .centre b{font-size:36px;font-weight:650;letter-spacing:-.03em;line-height:1;color:#fff}
+.donut .centre span{font-size:12px;color:var(--muted);max-width:10ch;margin-top:5px}
 .donut-side{flex:1;min-width:180px}
 .donut-side p{margin-top:0}
+.donut-side .big span{-webkit-text-fill-color:var(--muted)}
 
 /* stacked bar */
-.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:22px}
-.stack div{display:grid;place-items:center;color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;min-width:0}
-.stack .s-navy{background:#174a75}.stack .s-amber{background:#d99a2b;color:#2a1a02}.stack .s-teal{background:#0a8a74}.stack .s-grey{background:#7d97ab}
-.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.stack{display:flex;height:46px;border-radius:14px;overflow:hidden;margin-top:24px}
+.stack div{display:grid;place-items:center;color:#fff;font-weight:650;font-size:15px;min-width:0}
+.stack .s-navy{background:#7c7cf4}.stack .s-amber{background:#f0b49c;color:#2a1a12}.stack .s-teal{background:#3d4b5c}.stack .s-grey{background:#5b6b7a}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3.5px;margin-right:7px;vertical-align:-1px}
 
 /* segmented */
-.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;padding:8px 18px;border-radius:999px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--navy2);color:#fff}
+.seg{display:inline-flex;background:#0a0f16;border:1px solid var(--line-strong);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:550;padding:8px 20px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:#000}
 
 /* tables */
-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface2);padding:13px 16px;border-bottom:1px solid var(--line-strong)}
-td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:15px;background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#141e29;padding:15px 18px;border-bottom:1px solid var(--line-strong);font-weight:600}
+td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:#d7dee7}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 @media (max-width:720px){
   table,thead,tbody,tr,td{display:block;width:100%}
-  table{background:transparent;border:0;box-shadow:none;overflow:visible}
+  table{background:transparent;border:0;overflow:visible}
   thead{display:none}
-  tr{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;background:var(--surface);box-shadow:var(--shadow)}
+  tr{border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin-bottom:14px;background:#0d141d}
   td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
-  td::before{content:attr(data-l);font-weight:600;color:var(--muted);text-align:left;font-size:13px}
-  td:first-child{font-weight:700;font-size:16px}
+  td::before{content:attr(data-l);font-weight:550;color:var(--muted);text-align:left;font-size:13px}
+  td:first-child{font-weight:650;font-size:16px;color:#fff}
   td:first-child::before{content:""}
 }
 
 /* calculator */
-.calc{display:grid;grid-template-columns:1fr 1.08fr;margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden}
-.calc-in{padding:30px}
-.calc-out{padding:30px;color:#e8f1f8;background:linear-gradient(165deg,#081f38 0%,#0d3358 75%,#0c4a4c 135%)}
-.calc-out .small{color:#a9c2d6}
-.calc-out .result-row{border-bottom-color:rgba(255,255,255,.16)}
-.calc-out .gain{color:#4fd6b8}.calc-out .loss{color:#f0a08c}
-.field{margin-bottom:20px}
-.field label{display:flex;justify-content:space-between;font-weight:600;font-size:14.5px;margin-bottom:6px;gap:12px}
-.field label output{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-weight:600}
-input[type=range]{width:100%;accent-color:var(--teal);height:38px;margin:0;cursor:pointer}
-input[type=number],select{width:100%;padding:11px 13px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--ink)}
-input[type=number]:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-.result-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.result-row b{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
-.result-row.hero-r{font-size:17px;border-bottom:2px solid rgba(255,255,255,.35)}
+.calc{display:grid;grid-template-columns:1fr 1.08fr;margin-top:44px;background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:32px;overflow:hidden}
+.calc-in{padding:38px}
+.calc-out{padding:38px;color:#e8edf3;background:radial-gradient(520px 300px at 85% -10%,rgba(139,139,245,.18),transparent 65%),#080d14}
+.calc-out .small{color:#8b98a6}
+.calc-out .result-row{border-bottom-color:rgba(255,255,255,.13)}
+.calc-out .gain{color:#b9baf7}.calc-out .loss{color:#f0a58c}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:550;font-size:14.5px;margin-bottom:7px;gap:12px;color:#d7dee7}
+.field label output{color:#c0c1f8;font-weight:650;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--violet);height:38px;margin:0;cursor:pointer}
+input[type=number],select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:14px;background:#0a0f16;color:#fff}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,139,245,.22)}
+.result-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px;color:#c3ccd6}
+.result-row b{text-align:right;font-weight:650;color:#fff;font-variant-numeric:tabular-nums}
+.result-row.hero-r{font-size:17px;border-bottom:1px solid rgba(255,255,255,.3)}
 .loss{color:var(--red)} .gain{color:var(--green)}
-.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#a9c2d6;margin-top:8px}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#8b98a6;margin-top:10px}
 .chart-legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 
+/* beginner basics */
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;margin-top:24px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--violet);opacity:.9}
+.dots i:nth-child(3n){background:var(--peach)}
+.dots i:nth-child(4n){background:var(--lav);opacity:.65}
+.dots i:nth-child(7n){opacity:.45}
+.nav-example{display:grid;gap:12px;margin-top:22px}
+.nav-example div{display:flex;justify-content:space-between;gap:14px;align-items:center;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:15px 18px;color:#d7dee7;font-size:15px}
+.nav-example b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav-example .up b{color:#b9baf7}.nav-example .down b{color:#f0a58c}
+
+/* SIP calculator */
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 24px}
+.presets button{border:1px solid var(--line-strong);background:#0a0f16;color:var(--muted);font-weight:550;
+  padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .25s ease,color .25s ease}
+.presets button:hover{color:#fff}
+.presets button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.sip-total{font-size:clamp(44px,6vw,64px);font-weight:650;letter-spacing:-.035em;line-height:1.05;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.split-bar{display:flex;height:38px;border-radius:12px;overflow:hidden;margin-top:20px}
+.split-bar div{display:grid;place-items:center;color:#fff;font-weight:650;font-size:13px;min-width:0;padding:0 4px;
+  overflow:hidden;white-space:nowrap;transition:width .55s cubic-bezier(.22,.61,.36,1)}
+.split-bar .sb-inv{background:#3d4b5c}
+.split-bar .sb-gain{background:linear-gradient(90deg,#6d6fd8,var(--violet))}
+.sens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.sens div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.sens span{display:block;font-size:12.5px;color:#8b98a6}
+.sens b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;margin-top:3px}
+.sens .mid{border-color:rgba(139,139,245,.55)}
+
+/* index fund vs ETF */
+.vs-card{display:flex;flex-direction:column}
+.vs-card.win{border-color:rgba(139,139,245,.55);background:linear-gradient(180deg,#171a33,#0d1120)}
+.vs-card .verdict{font-size:clamp(30px,4vw,40px);font-weight:650;letter-spacing:-.03em;line-height:1.12;color:#fff;margin-top:16px}
+.vs-card.win .verdict{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.flow li{display:flex;gap:12px;align-items:flex-start;color:#d7dee7;font-size:15px}
+.flow .n{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;
+  font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.vs-card.win .flow .n{background:var(--grad);color:#1c1420}
+.flow span{color:var(--muted)}
+.flow b{color:#fff}
+.tick-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;color:var(--muted);font-size:15px;text-align:left}
+.tick-list li{padding-left:26px;position:relative}
+.tick-list li::before{content:"✓";position:absolute;left:0;color:#b9baf7;font-weight:700}
+.tick-list b{color:#fff}
+
+/* invest platforms */
+.platforms{display:grid;grid-template-columns:1fr;gap:20px;margin:44px auto 0;max-width:760px}
+.platforms .card{display:flex;flex-direction:column;padding:38px;text-align:center;align-items:center;border-color:rgba(139,139,245,.45)}
+.platforms .mono-name{font-size:13px;color:#76828f}
+.platforms a.visit{margin-top:auto;padding-top:18px;font-weight:650;text-decoration:none;display:inline-flex;min-height:38px;align-items:center;color:#fff}
+.platforms .best{margin-top:14px;margin-bottom:20px;font-size:13.5px;color:#c0c1f8}
+.platforms .visit-btn{margin-top:auto;align-self:center;padding:14px 28px;font-size:15.5px}
+.quick-links{display:grid;grid-template-columns:1fr;gap:14px;margin:38px auto 0;max-width:560px}
+.quick-links a{justify-content:center;text-align:center;flex-direction:column;gap:2px;padding:16px 18px;border-radius:22px}
+.quick-links a span{font-size:12.5px;font-weight:500;opacity:.65}
+.quick-links a.ghost span{opacity:.75}
+.third-party{max-width:760px;margin:52px auto 0;text-align:center}
+.third-party h3{font-size:24px}
+.third-party .tp-note{color:var(--muted);font-size:14.5px;margin:10px auto 0;max-width:62ch}
+.third-party .tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;text-align:left}
+.third-party .card{padding:26px;display:flex;flex-direction:column}
+.third-party .mono-name{font-size:13px;color:#76828f}
+.third-party a.visit{margin-top:auto;padding-top:16px;font-weight:650;text-decoration:none;display:inline-flex;min-height:38px;align-items:center;color:#fff}
+@media (max-width:700px){.quick-links{grid-template-columns:1fr}.third-party .tp-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.platforms .card{padding:28px}.sens{grid-template-columns:1fr 1fr 1fr;gap:8px}.sens b{font-size:14.5px}}
+
+/* direct vs regular */
+.vs-card.lose{border-color:rgba(240,180,156,.4)}
+.vs-card.lose .verdict{color:#f3c4ae}
+.fee-big{font-size:clamp(44px,5vw,58px);font-weight:650;letter-spacing:-.035em;line-height:1.05;margin-top:18px}
+.vs-card.win .fee-big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vs-card.lose .fee-big{color:#f0a58c}
+.fee-big small{font-size:15px;font-weight:550;letter-spacing:0;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.per-lakh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.per-lakh div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.per-lakh span{display:block;font-size:12.5px;color:#8b98a6}
+.per-lakh b{display:block;font-size:19px;color:#fff;font-variant-numeric:tabular-nums;margin-top:2px}
+.name-check{display:grid;gap:12px;margin-top:22px;text-align:left}
+.name-check div{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03)}
+.name-check .mark{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:750}
+.name-check .yes .mark{background:var(--grad);color:#1c1420}
+.name-check .no .mark{background:rgba(240,180,156,.16);color:#f0a58c;border:1px solid rgba(240,180,156,.4)}
+.name-check b{color:#fff;display:block;font-size:15.5px}
+.name-check span{color:var(--muted);font-size:13.5px}
+.name-check .no b{color:#f3c4ae;text-decoration:line-through;text-decoration-thickness:1.5px}
+.dr-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.dr-panel{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:20px}
+.dr-panel h3{font-size:17px}
+.dr-panel .dr-save{font-size:clamp(30px,3.4vw,38px);font-weight:650;letter-spacing:-.03em;line-height:1.1;margin-top:12px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dr-panel .dr-save-lbl{font-size:13px;color:#8b98a6;margin-top:2px}
+.dr-panel .result-row{font-size:14px;padding:10px 0}
+@media (max-width:600px){.dr-out{grid-template-columns:1fr}.per-lakh{grid-template-columns:1fr 1fr}}
+
 /* tax timeline */
-.timeline{display:grid;grid-template-columns:1fr 1.4fr;gap:0;margin-top:26px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
-.timeline div{padding:26px}
-.timeline .short{background:var(--red-soft)}
-.timeline .long{background:var(--teal-soft)}
-.timeline .rate{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:600;line-height:1.1}
-.timeline p{color:var(--muted);font-size:14.5px;margin-top:6px}
-.timeline .when{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.timeline{display:grid;grid-template-columns:1fr 1.4fr;gap:0;margin-top:44px;border-radius:32px;overflow:hidden;border:1px solid var(--line)}
+.timeline div{padding:38px}
+.timeline .short{background:linear-gradient(180deg,#241612,#170f0c)}
+.timeline .long{background:linear-gradient(180deg,#191b36,#101224)}
+.timeline .rate{font-size:58px;font-weight:650;letter-spacing:-.03em;line-height:1.05;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timeline p{color:var(--muted);font-size:15px;margin-top:8px}
+.timeline p b{color:#fff}
+.timeline .when{font-weight:650;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#c3ccd6}
 
 /* checklist */
-.check{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.check li{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
-.check .n{flex:0 0 30px;height:30px;border-radius:50%;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#f2bd5e;font-weight:700;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:14px}
-.check b{display:block}
+.check{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.check li{display:flex;gap:16px;align-items:center;background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:24px;padding:24px 26px}
+.check .n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--grad);color:#1c1420;font-weight:700;display:grid;place-items:center;font-size:15px}
+.check b{display:block;color:#fff}
 .check span{color:var(--muted);font-size:14px}
 
 /* AMC + links */
-.amc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.amc .card{display:flex;flex-direction:column;padding:24px}
-.amc .mono-name{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
-.amc a.visit{margin-top:auto;padding-top:16px;font-weight:700;text-decoration:none;display:inline-flex;min-height:38px;align-items:center}
-.link-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
-.official{display:flex;gap:16px;align-items:flex-start;color:#e8f1f8;border-radius:var(--radius);padding:24px;text-decoration:none;box-shadow:var(--shadow);background:linear-gradient(150deg,#0a2745,#0d3358 70%,#0c4a4c 135%)}
-.official.light{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.official b{font-family:"Newsreader",Georgia,serif;font-size:21px;display:block}
-.official span{font-size:14px;opacity:.85}
-.official .arrow{margin-left:auto;font-size:20px;flex:0 0 auto}
+.amc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.amc .card{display:flex;flex-direction:column;padding:30px}
+.amc .mono-name{font-size:13px;color:#76828f}
+.amc a.visit{margin-top:auto;padding-top:18px;font-weight:650;text-decoration:none;display:inline-flex;min-height:38px;align-items:center;color:#fff}
+.link-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.official{display:flex;gap:16px;align-items:flex-start;color:#e8edf3;border-radius:24px;padding:28px;text-decoration:none;
+  background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line)}
+.official b{font-size:20px;font-weight:650;display:block;color:#fff;letter-spacing:-.02em}
+.official span{font-size:14px;color:var(--muted)}
+.official .arrow{margin-left:auto;font-size:20px;flex:0 0 auto;color:#c0c1f8}
 
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 22px;margin-top:12px;box-shadow:var(--shadow)}
-summary{cursor:pointer;font-weight:600;padding:13px 0;display:flex;align-items:center;font-size:15.5px}
-details p{color:var(--muted);padding-bottom:18px;font-size:15px}
+details{background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:20px;padding:6px 26px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;padding:15px 0;display:flex;align-items:center;font-size:16px;color:#fff}
+details p{color:var(--muted);padding-bottom:20px;font-size:15px}
 
-footer{margin-top:84px;color:#a9c2d6;padding:48px 0 0;font-size:13.5px;line-height:1.7;background:linear-gradient(170deg,#081f38,#061625 80%)}
+footer{margin-top:120px;color:#8b98a6;padding:56px 0 0;font-size:13.5px;line-height:1.7;background:#000;border-top:1px solid var(--line)}
 footer b{color:#fff}
-.footer-credit{margin-top:32px;padding:24px 0 34px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.footer-credit .credit{font-family:"Newsreader",Georgia,serif;font-size:19px;color:#dbe8f2}
-.footer-credit .credit b{color:#f2bd5e}
-.footer-credit .credit-sub{font-size:12.5px;color:#7e9ab2}
+.footer-credit{margin-top:36px;padding:28px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-credit .credit{font-size:20px;font-weight:600;color:#d7dee7;letter-spacing:-.02em}
+.footer-credit .credit b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.footer-credit .credit-sub{font-size:12.5px;color:#76828f}
 
 @media (max-width:900px){
-  .hero-grid,.grid2,.calc{grid-template-columns:1fr}
+  .grid2,.calc{grid-template-columns:1fr}
   .grid3,.amc{grid-template-columns:1fr 1fr}
   .strip{grid-template-columns:1fr 1fr}
-  .hero{padding-top:50px}.hero-chart{display:none}
+  .hero{padding-top:64px}
+  section{padding-top:84px}
 }
 @media (max-width:600px){
   .grid3,.amc,.link-grid,.check,.timeline{grid-template-columns:1fr}
   .hero-stats{grid-template-columns:1fr}
-  section{padding-top:48px}
-  .card{padding:22px}.calc-in,.calc-out{padding:23px}
+  .hero h1{font-size:clamp(42px,12.5vw,58px)}
+  section{padding-top:68px}
+  .card{padding:26px}.calc-in,.calc-out{padding:26px}.timeline div{padding:28px}
+  .hero-chart{padding:22px 14px 10px;border-radius:24px}
   .footer-credit{flex-direction:column;align-items:flex-start}
   .stack div{font-size:13px}
 }
 
 /* ---- animations ---- */
 nav a{transition:background .25s ease,color .25s ease}
-nav a.active{background:var(--teal-soft);color:var(--ink)}
 nav .brand::before{animation:brandPulse 3.2s ease-in-out infinite}
 @keyframes brandPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.18) rotate(45deg)}}
-.scroll-progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;z-index:31;border-radius:0 3px 3px 0;background:linear-gradient(90deg,var(--gold),var(--teal))}
+.scroll-progress{position:absolute;left:26px;bottom:3px;height:2.5px;width:0;max-width:calc(100% - 52px);z-index:51;border-radius:3px;background:var(--grad)}
 
-/* hero entrance + ambient motion */
-.hero::before{animation:gridDrift 26s linear infinite alternate}
-@keyframes gridDrift{from{background-position:0 0}to{background-position:56px 56px}}
-.hero::after{content:"";position:absolute;width:560px;height:560px;right:-150px;top:-230px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(52,198,172,.30),transparent 65%);animation:glowPulse 7s ease-in-out infinite alternate}
-@keyframes glowPulse{from{opacity:.5;transform:scale(1)}to{opacity:1;transform:scale(1.14)}}
-.hero .wrap{z-index:1}
-@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero::after{content:"";position:absolute;width:620px;height:620px;left:50%;top:-260px;margin-left:-310px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(197,200,245,.16),transparent 65%);animation:glowPulse 7s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.14)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .hero .tag{animation:heroIn .8s ease backwards}
-.hero h1{animation:heroIn .9s .08s ease backwards}
-.hero .sub{animation:heroIn .9s .2s ease backwards}
-.hero-cta{animation:heroIn .9s .32s ease backwards}
-.hero-chart{animation:heroIn 1s .35s ease backwards}
-.hero-note{animation:fadeIn 1.2s .9s ease backwards}
-.hstat{animation:heroIn .85s ease backwards;transition:transform .3s ease,background .3s ease}
+.hero h1{animation:heroIn .95s .08s ease backwards}
+.hero .sub{animation:heroIn .95s .22s ease backwards}
+.hero-cta{animation:heroIn .95s .34s ease backwards}
+.hero-chart{animation:heroIn 1s .5s ease backwards}
+.hero-note{animation:fadeIn 1.2s 1s ease backwards}
+.hstat{animation:heroIn .85s ease backwards;transition:transform .3s ease,border-color .3s ease}
 .hstat:nth-child(1){animation-delay:.45s}.hstat:nth-child(2){animation-delay:.57s}.hstat:nth-child(3){animation-delay:.69s}
-.hstat:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
-.hero-line-main{stroke-dasharray:100;stroke-dashoffset:100;animation:drawLine 1.9s .55s cubic-bezier(.4,0,.2,1) forwards}
+.hstat:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.hero-line-main{stroke-dasharray:100;stroke-dashoffset:100;animation:drawLine 1.9s .65s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes drawLine{to{stroke-dashoffset:0}}
-.hero-area{animation:fadeIn 1.3s 1.15s ease backwards}
-.hero-line-fee{animation:fadeIn 1.1s 1.35s ease backwards}
-.hero-label{animation:fadeIn .9s 1.7s ease backwards}
-.hero-label.fee{animation-delay:1.9s}
-.hero-dot{animation:fadeIn .5s 2.15s ease backwards,dotPulse 2.6s 2.7s ease-in-out infinite}
+.hero-area{animation:fadeIn 1.3s 1.25s ease backwards}
+.hero-line-fee{animation:fadeIn 1.1s 1.45s ease backwards}
+.hero-label{animation:fadeIn .9s 1.8s ease backwards}
+.hero-label.fee{animation-delay:2s}
+.hero-dot{animation:fadeIn .5s 2.25s ease backwards,dotPulse 2.6s 2.8s ease-in-out infinite}
 @keyframes dotPulse{0%,100%{r:6}50%{r:8.5}}
 
-/* buttons */
-.btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn{position:relative;overflow:hidden;transition:transform .25s ease,background .25s ease}
 .btn:hover{transform:translateY(-2px)}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-20deg);
-  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transition:left .55s ease}
-.btn:hover::after{left:120%}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 
 /* scroll reveal (classes added by JS; page is fully visible without it) */
-.card,.step,.check li,.official,details{transition:transform .35s ease,box-shadow .35s ease}
-.reveal{opacity:0;transform:translateY(22px);
-  transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.22,.61,.36,1) var(--d,0ms),box-shadow .35s ease}
+.card,.step,.check li,.official,details{transition:transform .35s ease,border-color .35s ease}
+.reveal{opacity:0;transform:translateY(24px);
+  transition:opacity .75s ease var(--d,0ms),transform .75s cubic-bezier(.22,.61,.36,1) var(--d,0ms),border-color .35s ease}
 .reveal-left{transform:translateX(-26px)}
 .reveal-soft{opacity:1}
-.reveal-scale{transform:translateY(14px) scale(.975)}
+.reveal-scale{transform:translateY(16px) scale(.975)}
 .reveal.inview{opacity:1;transform:none}
 .reveal.settled{transition-delay:0ms;transition-duration:.35s}
-.card.inview:hover,.step.inview:hover,.check li.inview:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.official:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card.inview:hover,.step.inview:hover,.check li.inview:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.official:hover{transform:translateY(-3px);border-color:var(--line-strong)}
 .official .arrow{transition:transform .3s ease}
 .official:hover .arrow{transform:translate(3px,-3px)}
-html.js-anim h2::after{transform:scaleX(0);transform-origin:left;transition:transform .85s cubic-bezier(.22,.61,.36,1) .12s}
-html.js-anim h2.inview::after{transform:scaleX(1)}
 .anim-fallback .reveal{opacity:1;transform:none}
-.anim-fallback h2::after{transform:scaleX(1)}
 .step.inview .n,.check li.inview .n{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--d,0ms) + 120ms)}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 
@@ -306,32 +398,33 @@ html.js-anim .inview .fill{animation-play-state:running}
 .seg button:active{transform:scale(.96)}
 summary{list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;padding-left:14px;font-size:23px;line-height:1;color:var(--teal);transition:transform .35s ease}
+summary::after{content:"+";margin-left:auto;padding-left:14px;font-size:24px;line-height:1;color:#c0c1f8;transition:transform .35s ease}
 details[open] summary::after{transform:rotate(45deg)}
 details[open] p{animation:faqIn .45s ease both}
 @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
-@media print{nav,.hero-cta,.scroll-progress{display:none}body{background:#fff}section{padding-top:28px}.reveal{opacity:1!important;transform:none!important}h2::after{transform:scaleX(1)!important}}
+@media print{nav,.hero-cta,.scroll-progress{display:none}body{background:#fff;color:#000}section{padding-top:28px}.reveal{opacity:1!important;transform:none!important}h2,.hero h1{color:#000;-webkit-text-fill-color:#000}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a class="brand" href="#top">Index Fund Guideline</a>
-  <a href="#why">Why index</a><a href="#nifty">Nifty 50 vs 500</a><a href="#cost">Fees</a>
-  <a href="#tracking">Tracking</a><a href="#us">India vs US</a><a href="#tax">Tax</a>
-  <a href="#choose">Choose</a><a href="#amc">AMCs &amp; links</a>
+  <a class="brand" href="#top">IndexDost</a>
+  <a href="#basics">Basics</a><a href="#nifty">Nifty 50 vs 500</a><a href="#sip">SIP calculator</a>
+  <a href="#cost">Fees</a><a href="#direct">Direct vs Regular</a><a href="#etf">Index vs ETF</a><a href="#tax">Tax</a>
+  <a href="#kyc">KYC</a><a href="#invest">Invest</a><a href="#amc">AMCs &amp; links</a>
 </div><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="hero-grid">
     <div>
-      <span class="tag amber">A beginner's guideline · India</span>
+      <span class="tag amber">IndexDost · Your dost for index investing</span>
       <h1 style="margin-top:16px">Own the whole market. <em>Pay almost nothing.</em></h1>
       <p class="sub">An index fund copies the Nifty 50 or Nifty 500 instead of paying a manager to guess winners. Cheaper — and usually better.</p>
       <div class="hero-cta">
-        <a class="btn" href="#cost">See what fees cost you →</a>
-        <a class="btn ghost" href="#nifty">Nifty 50 or 500?</a>
+        <a class="btn" href="#sip">Try the SIP calculator →</a>
+        <a class="btn ghost" href="#invest">Invest from your mobile</a>
+        <a class="btn ghost" href="#etf">Index fund or ETF?</a>
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>~0.2%</b><span>yearly cost of a direct-plan index fund</span></div>
@@ -342,15 +435,15 @@ details[open] p{animation:faqIn .45s ease both}
     <div class="hero-chart" aria-hidden="true">
       <svg viewBox="0 0 460 340" role="img">
         <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2fc4ae" stop-opacity=".45"/><stop offset="1" stop-color="#2fc4ae" stop-opacity="0"/>
+          <stop offset="0" stop-color="#8b8bf5" stop-opacity=".45"/><stop offset="1" stop-color="#8b8bf5" stop-opacity="0"/>
         </linearGradient></defs>
         <g stroke="rgba(255,255,255,.14)"><line x1="0" y1="70" x2="460" y2="70"/><line x1="0" y1="150" x2="460" y2="150"/><line x1="0" y1="230" x2="460" y2="230"/><line x1="0" y1="310" x2="460" y2="310"/></g>
         <path class="hero-area" d="M0,300 C60,285 90,300 130,262 C170,224 200,240 240,196 C280,152 310,168 350,118 C390,68 425,74 460,34 L460,340 L0,340 Z" fill="url(#g)"/>
-        <path class="hero-line-main" pathLength="100" d="M0,300 C60,285 90,300 130,262 C170,224 200,240 240,196 C280,152 310,168 350,118 C390,68 425,74 460,34" fill="none" stroke="#2fc4ae" stroke-width="3.5" stroke-linecap="round"/>
-        <path class="hero-line-fee" d="M0,300 C70,292 120,298 180,272 C240,246 300,238 360,196 C400,168 435,150 460,128" fill="none" stroke="#f2b95c" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-        <circle class="hero-dot" cx="452" cy="40" r="6" fill="#2fc4ae"/><circle class="hero-dot" cx="452" cy="132" r="6" fill="#f2b95c"/>
-        <text class="hero-label" x="292" y="52" fill="#cfe8e2" font-size="15" font-family="IBM Plex Sans">Index fund · 0.2% fee</text>
-        <text class="hero-label fee" x="262" y="162" fill="#f6d9a8" font-size="15" font-family="IBM Plex Sans">Same market · 1.5% fee</text>
+        <path class="hero-line-main" pathLength="100" d="M0,300 C60,285 90,300 130,262 C170,224 200,240 240,196 C280,152 310,168 350,118 C390,68 425,74 460,34" fill="none" stroke="#8b8bf5" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="hero-line-fee" d="M0,300 C70,292 120,298 180,272 C240,246 300,238 360,196 C400,168 435,150 460,128" fill="none" stroke="#f0b49c" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <circle class="hero-dot" cx="452" cy="40" r="6" fill="#8b8bf5"/><circle class="hero-dot" cx="452" cy="132" r="6" fill="#f0b49c"/>
+        <text class="hero-label" x="292" y="52" fill="#c9cbf7" font-size="15" font-family="Inter">Index fund · 0.2% fee</text>
+        <text class="hero-label fee" x="262" y="162" fill="#f6d3c4" font-size="15" font-family="Inter">Same market · 1.5% fee</text>
       </svg>
     </div>
   </div>
@@ -359,12 +452,83 @@ details[open] p{animation:faqIn .45s ease both}
 
 <main class="wrap">
 
+<!-- BASICS FOR FIRST-TIME INVESTORS -->
+<section id="basics" style="padding-top:64px">
+  <p class="kicker">First time investing? Start here</p>
+  <h2>What is a mutual fund?</h2>
+  <p class="lede">Simple idea: <b>many investors pool their money</b> into one fund. The fund house uses that pool to buy a <b>basket of shares</b> in the market. You own <b>units</b> of the basket — you don't have to pick or buy each share yourself.</p>
+
+  <div class="strip">
+    <div class="step"><span class="n">1</span><b>You invest</b><span>Even ₹500 a month by SIP</span></div>
+    <div class="step"><span class="n">2</span><b>Money is pooled</b><span>With thousands of other investors</span></div>
+    <div class="step"><span class="n">3</span><b>Fund buys a basket</b><span>Shares of many companies</span></div>
+    <div class="step"><span class="n">4</span><b>You own units</b><span>Their value moves with the basket</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">One SIP, many companies</span>
+      <h3 style="margin-top:14px">Your money spreads across the basket</h3>
+      <div class="dots" role="img" aria-label="Fifty dots representing the fifty companies in the Nifty 50">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p>Each dot is a company. In a <b>Nifty 50</b> fund, one small SIP buys a slice of all 50 — banks, IT, energy, pharma and more. If one company falls, the other 49 cushion it.</p>
+    </div>
+    <div class="card">
+      <span class="tag amber">What is NAV?</span>
+      <h3 style="margin-top:14px">The daily price of one unit</h3>
+      <p>The basket is valued every market day. That value, divided by total units, is the <b>NAV</b> (Net Asset Value).</p>
+      <div class="nav-example">
+        <div><span>You buy 10 units at NAV ₹100</span><b>₹1,000 invested</b></div>
+        <div class="up"><span>Basket rises → NAV becomes ₹110</span><b>Your units: ₹1,100</b></div>
+        <div class="down"><span>Basket falls → NAV becomes ₹90</span><b>Your units: ₹900</b></div>
+      </div>
+      <p>So a mutual fund doesn't create money by itself — it simply passes the market's rise and fall to you, minus a small fee.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:84px">Active fund vs index fund</h2>
+  <p class="lede">Both are mutual funds. The difference: <b>who decides what goes in the basket?</b></p>
+
+  <div class="grid2">
+    <div class="card vs-card">
+      <span class="tag amber">Active mutual fund</span>
+      <p class="verdict">A manager picks<br>the shares.</p>
+      <ul class="tick-list" style="margin-top:20px">
+        <li>Goal: <b>beat the market</b> by choosing winners</li>
+        <li>Fee: often <b>~0.7–1.7% a year</b>, paid win or lose</li>
+        <li>Risk: the manager's picks can be wrong — most active large-cap funds trail their benchmark over time (see below)</li>
+      </ul>
+    </div>
+    <div class="card vs-card win">
+      <span class="tag">Index fund · better start for many</span>
+      <p class="verdict">Rules copy<br>the index.</p>
+      <ul class="tick-list" style="margin-top:20px">
+        <li>Goal: <b>match the market</b> — e.g. all Nifty 50 / 500 companies, in index weights</li>
+        <li>Fee: only <b>~0.2% a year</b> in a direct plan</li>
+        <li>No guessing: winners automatically grow in the basket, fading companies drop out</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><span class="tag">Why index · 1</span><h3 style="margin-top:12px">Low cost</h3>
+      <p>No star manager to pay. More of the market's return stays with you, every year.</p></div>
+    <div class="card"><span class="tag">Why index · 2</span><h3 style="margin-top:12px">Instant diversification</h3>
+      <p>50 or 500 companies in one fund. One company's bad news can't sink your savings.</p></div>
+    <div class="card"><span class="tag">Why index · 3</span><h3 style="margin-top:12px">Simple &amp; transparent</h3>
+      <p>You always know what you own. Set a monthly SIP, do simple KYC, and let it run — no demat, no trading.</p></div>
+  </div>
+
+  <div class="takeaway warn"><b>But remember —</b> an index fund is still a market investment. It <b>can fall sharply</b> when the market falls, returns are <b>never guaranteed</b>, and it is not right for everyone or for money needed in the next few years. For long-term goals, though, it is often the simplest, cheapest way for a first-time investor to own the market.</div>
+</section>
+
 <!-- 30 SECONDS -->
 <section aria-label="The whole idea in four steps" style="padding-top:44px">
   <p class="kicker">The whole idea · 30 seconds</p>
   <div class="strip" style="margin-top:0">
     <div class="step"><span class="n">1</span><b>Pick a broad index</b><span>Nifty 50 or Nifty 500</span></div>
-    <div class="step"><span class="n">2</span><b>Direct plan · Growth</b><span>Lowest fee, no dividend tax drag</span></div>
+    <div class="step"><span class="n">2</span><b>Direct plan · Growth</b><span>Never Regular — it pays commission from your money</span></div>
     <div class="step"><span class="n">3</span><b>SIP every month</b><span>Same amount, up or down</span></div>
     <div class="step"><span class="n">4</span><b>Hold 5+ years</b><span>Ignore the noise in between</span></div>
   </div>
@@ -411,7 +575,7 @@ details[open] p{animation:faqIn .45s ease both}
         <div class="donut" role="img" aria-label="Nifty 50 covers about 53 percent of NSE free-float market value">
           <svg width="148" height="148" viewBox="0 0 148 148">
             <circle cx="74" cy="74" r="62" fill="none" stroke="var(--surface2)" stroke-width="17"/>
-            <circle cx="74" cy="74" r="62" fill="none" stroke="#2e5f8a" stroke-width="17" stroke-linecap="round" stroke-dasharray="206.4 389.6"/>
+            <circle cx="74" cy="74" r="62" fill="none" stroke="#8b8bf5" stroke-width="17" stroke-linecap="round" stroke-dasharray="206.4 389.6"/>
           </svg>
           <div class="centre"><b>53%</b><span>of the market</span></div>
         </div>
@@ -427,7 +591,7 @@ details[open] p{animation:faqIn .45s ease both}
         <div class="donut" role="img" aria-label="Nifty 500 covers about 92 percent of NSE free-float market value">
           <svg width="148" height="148" viewBox="0 0 148 148">
             <circle cx="74" cy="74" r="62" fill="none" stroke="var(--surface2)" stroke-width="17"/>
-            <circle cx="74" cy="74" r="62" fill="none" stroke="#0a8a74" stroke-width="17" stroke-linecap="round" stroke-dasharray="358.4 389.6"/>
+            <circle cx="74" cy="74" r="62" fill="none" stroke="#f0b49c" stroke-width="17" stroke-linecap="round" stroke-dasharray="358.4 389.6"/>
           </svg>
           <div class="centre"><b>92%</b><span>of the market</span></div>
         </div>
@@ -447,9 +611,9 @@ details[open] p{animation:faqIn .45s ease both}
       <div class="s-teal" style="width:43%">43%</div>
     </div>
     <div class="legend">
-      <span><i style="background:#174a75"></i>Top 30 stocks</span>
-      <span><i style="background:#d99a2b"></i>Next 20 (rest of Nifty 50)</span>
-      <span><i style="background:#0a8a74"></i>Remaining ~450</span>
+      <span><i style="background:#7c7cf4"></i>Top 30 stocks</span>
+      <span><i style="background:#f0b49c"></i>Next 20 (rest of Nifty 50)</span>
+      <span><i style="background:#7c7cf4"></i>Remaining ~450</span>
     </div>
     <div class="stack" role="img" aria-label="By size: large-cap 68 percent, mid-cap 21 percent, small-cap 11 percent">
       <div class="s-navy" style="width:68%">68%</div>
@@ -457,15 +621,65 @@ details[open] p{animation:faqIn .45s ease both}
       <div class="s-amber" style="width:11%">11%</div>
     </div>
     <div class="legend">
-      <span><i style="background:#174a75"></i>Large-cap</span>
-      <span><i style="background:#7d97ab"></i>Mid-cap</span>
-      <span><i style="background:#d99a2b"></i>Small-cap</span>
+      <span><i style="background:#7c7cf4"></i>Large-cap</span>
+      <span><i style="background:#5b6b7a"></i>Mid-cap</span>
+      <span><i style="background:#f0b49c"></i>Small-cap</span>
       <span>· Financials alone ≈ 31% of the index</span>
     </div>
     <p class="src">Composition as reported for mid-2026 (UTI Mutual Fund / NSE Indices factsheet). Weights move daily with prices.</p>
   </div>
 
   <div class="takeaway"><b>Simple rule —</b> lowest cost and only giants? <b>Nifty 50.</b> One core fund for almost the whole market? <b>Nifty 500.</b> Holding both mostly duplicates the same top stocks.</div>
+</section>
+
+<!-- SIP CALCULATOR -->
+<section id="sip">
+  <h2>SIP calculator</h2>
+  <p class="lede">Check what a monthly SIP <b>could</b> grow to. Move the sliders — try a small amount for a long time, then a bigger amount for a short time. Time usually wins.</p>
+
+  <div class="calc">
+    <div class="calc-in">
+      <div class="field"><label for="s-amt">Monthly SIP <output id="o-s-amt">₹10,000</output></label>
+        <input type="range" id="s-amt" min="500" max="200000" step="500" value="10000"></div>
+      <div class="presets" role="group" aria-label="Quick monthly amounts">
+        <button type="button" data-amt="1000" aria-pressed="false">₹1,000</button>
+        <button type="button" data-amt="5000" aria-pressed="false">₹5,000</button>
+        <button type="button" data-amt="10000" aria-pressed="true">₹10,000</button>
+        <button type="button" data-amt="25000" aria-pressed="false">₹25,000</button>
+        <button type="button" data-amt="50000" aria-pressed="false">₹50,000</button>
+      </div>
+      <div class="field"><label for="s-yrs">Time period <output id="o-s-yrs">20 years</output></label>
+        <input type="range" id="s-yrs" min="1" max="40" step="1" value="20"></div>
+      <div class="field"><label for="s-ret">Expected return <output id="o-s-ret">11% / yr</output></label>
+        <input type="range" id="s-ret" min="4" max="15" step="0.5" value="11"></div>
+      <div class="field" style="margin-bottom:0"><label for="s-step">Increase SIP every year (step-up) <output id="o-s-step">0%</output></label>
+        <input type="range" id="s-step" min="0" max="20" step="1" value="0"></div>
+      <p class="small" style="margin-top:16px">Step-up means your SIP rises with your salary — even 5–10% a year makes a big difference. Return is your assumption, not a promise.</p>
+    </div>
+    <div class="calc-out">
+      <p class="small">Estimated value at the end</p>
+      <p class="sip-total" id="s-total">—</p>
+      <div class="split-bar" role="img" id="s-split" aria-label="Split of estimated value between amount invested and estimated gains">
+        <div class="sb-inv" id="s-split-inv" style="width:45%">Invested</div>
+        <div class="sb-gain" id="s-split-gain" style="width:55%">Gains</div>
+      </div>
+      <div class="result-row" style="margin-top:8px"><span>You invest in total</span><b id="s-inv">—</b></div>
+      <div class="result-row"><span>Estimated gains</span><b class="gain" id="s-gain">—</b></div>
+      <div class="result-row" style="border-bottom:0"><span id="s-last-lbl">Monthly SIP in the final year</span><b id="s-last">—</b></div>
+      <svg id="sip-chart" viewBox="0 0 520 220" style="width:100%;height:auto;margin-top:14px" role="img" aria-label="Growth over time: estimated value versus amount invested"></svg>
+      <div class="chart-legend">
+        <span><i style="background:#8b8bf5"></i>Estimated value</span>
+        <span><i style="background:#7d8a99"></i>You invested</span>
+      </div>
+      <div class="sens" aria-label="What if returns are lower or higher">
+        <div><span id="s-low-lbl">If return is 9%</span><b id="s-low">—</b></div>
+        <div class="mid"><span id="s-mid-lbl">At 11%</span><b id="s-mid">—</b></div>
+        <div><span id="s-high-lbl">If return is 13%</span><b id="s-high">—</b></div>
+      </div>
+      <p class="small" style="margin-top:14px">Illustration only — real markets don't grow in a smooth line, and returns are never guaranteed. Tax and inflation are not deducted here.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>The lesson —</b> starting 5 years earlier often beats investing much more later. Start with what you can, step it up as income grows, and <a href="#invest">set it up from your mobile</a>.</div>
 </section>
 
 <!-- COST -->
@@ -495,13 +709,218 @@ details[open] p{animation:faqIn .45s ease both}
       <div class="result-row" style="border-bottom:0"><span>Share of your final corpus</span><b class="loss" id="r-loss-pct">—</b></div>
       <svg id="cost-chart" viewBox="0 0 520 240" style="width:100%;height:auto;margin-top:16px" role="img" aria-label="Growth over time: index fund versus active fund versus amount invested"></svg>
       <div class="chart-legend">
-        <span><i style="background:#34c6ac"></i>Index fund</span>
-        <span><i style="background:#eda93f"></i>Active fund</span>
-        <span><i style="background:#8aa3b6"></i>You invested</span>
+        <span><i style="background:#8b8bf5"></i>Index fund</span>
+        <span><i style="background:#f0b49c"></i>Active fund</span>
+        <span><i style="background:#7d8a99"></i>You invested</span>
       </div>
       <p class="small" style="margin-top:10px">Same market, same SIP — only the fee differs. The active manager must beat the market by the fee gap, every year, just to draw level.</p>
     </div>
   </div>
+</section>
+
+<!-- DIRECT VS REGULAR -->
+<section id="direct">
+  <p class="kicker">Same fund · Same stocks · Different fee</p>
+  <h2>Direct plan only.<br>Never Regular.</h2>
+  <p class="lede">Every index fund comes in two plans holding the <b>identical portfolio</b>. The <b>Regular plan</b> pays a distributor's commission out of your money, every year, inside a higher fee. The <b>Direct plan</b> has no distributor and no commission — so more of the return stays with you. If you invest yourself, there is no reason to pay it.</p>
+
+  <div class="grid2">
+    <div class="card vs-card win">
+      <span class="tag">✓ Direct plan · invest in this</span>
+      <p class="fee-big">0.22% <small>a year · example</small></p>
+      <div class="per-lakh">
+        <div><span>Cost per ₹1 lakh / year</span><b>₹220</b></div>
+        <div><span>Cost per ₹10 lakh / year</span><b>₹2,200</b></div>
+      </div>
+      <ul class="tick-list" style="margin-top:20px">
+        <li><b>No distributor commission</b> — the lowest fee for that fund</li>
+        <li>Buy it yourself on <b>MF Central</b>, Kuvera or Groww</li>
+        <li>Higher NAV over time, because less is deducted daily</li>
+      </ul>
+    </div>
+    <div class="card vs-card lose">
+      <span class="tag amber">✕ Regular plan · avoid this</span>
+      <p class="fee-big">0.44% <small>a year · example</small></p>
+      <div class="per-lakh">
+        <div><span>Cost per ₹1 lakh / year</span><b>₹440</b></div>
+        <div><span>Cost per ₹10 lakh / year</span><b>₹4,400</b></div>
+      </div>
+      <ul class="tick-list" style="margin-top:20px">
+        <li><b>Double the fee</b> in this example — the extra pays commission</li>
+        <li>Sold through a bank, agent or distributor who earns from it</li>
+        <li>Same stocks, same manager — you simply keep less</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="takeaway warn"><b>The simple maths —</b> with a 0.22% fee gap, Direct saves you roughly <b>₹220 a year on every ₹1 lakh</b> invested, <b>₹2,200 a year on ₹10 lakh</b> and <b>₹11,000 a year on ₹50 lakh</b>. And as your corpus grows, the yearly saving grows with it — then that saved money compounds too.</div>
+
+  <table aria-label="Direct plan compared with Regular plan of the same index fund">
+    <thead><tr><th></th><th>Direct plan ✓</th><th>Regular plan ✕</th></tr></thead>
+    <tbody>
+      <tr><td>Portfolio &amp; manager</td><td data-l="Direct plan">Same index, same stocks</td><td data-l="Regular plan">Same index, same stocks</td></tr>
+      <tr><td>Yearly charge (example)</td><td data-l="Direct plan"><b>0.22%</b> — ₹220 per ₹1 lakh</td><td data-l="Regular plan"><b>0.44%</b> — ₹440 per ₹1 lakh</td></tr>
+      <tr><td>Distributor commission</td><td data-l="Direct plan"><b>None</b></td><td data-l="Regular plan">Paid from your money, every year you stay invested</td></tr>
+      <tr><td>How you buy</td><td data-l="Direct plan">Yourself — MF Central / Kuvera / Groww</td><td data-l="Regular plan">Through a bank, agent or distributor</td></tr>
+      <tr><td>NAV growth</td><td data-l="Direct plan">Faster — less deducted daily</td><td data-l="Regular plan">Slower — higher fee deducted daily</td></tr>
+      <tr><td>Advice included?</td><td data-l="Direct plan">No — you decide (this page helps)</td><td data-l="Regular plan">Only if your distributor actually advises you</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card" style="margin-top:22px">
+    <h3>Real examples — the gap in actual index funds</h3>
+    <p>Direct vs Regular expense ratio of the same fund. Even the smallest gap here is money paid away every year for the identical portfolio.</p>
+    <div class="bar-row"><div class="lbl"><span>UTI Nifty 50 — Direct 0.22% · Regular 0.32%</span><span>save ₹100 / lakh / yr</span></div><div class="track"><div class="fill teal" style="width:45%"></div></div></div>
+    <div class="bar-row"><div class="lbl"><span>HDFC Nifty 50 — Direct 0.29% · Regular 0.44%</span><span>save ₹150 / lakh / yr</span></div><div class="track"><div class="fill teal" style="width:68%"></div></div></div>
+    <div class="bar-row"><div class="lbl"><span>SBI Nifty Index — Direct 0.23% · Regular 0.43%</span><span>save ₹200 / lakh / yr</span></div><div class="track"><div class="fill amber" style="width:91%"></div></div></div>
+    <div class="bar-row"><div class="lbl"><span>ICICI Prudential Nifty 50 — Direct 0.23% · Regular 0.44%</span><span>save ₹210 / lakh / yr</span></div><div class="track"><div class="fill amber" style="width:95%"></div></div></div>
+    <p class="src">Expense-ratio snapshot, December 2026 — fees change, so verify the current figure on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> before investing. Examples only, not recommendations. The illustration below uses a 0.22% gap (0.22% vs 0.44%).</p>
+  </div>
+
+  <h2 style="margin-top:84px">How much do you save?</h2>
+  <p class="lede">Same market, same fund — only the plan differs. Drag the sliders and watch both a <b>lumpsum</b> and a <b>monthly SIP</b>.</p>
+
+  <div class="calc">
+    <div class="calc-in">
+      <div class="field"><label for="d-lump">Lumpsum invested once <output id="o-d-lump">₹5,00,000</output></label>
+        <input type="range" id="d-lump" min="10000" max="2500000" step="10000" value="500000"></div>
+      <div class="field"><label for="d-sip">Monthly SIP <output id="o-d-sip">₹10,000</output></label>
+        <input type="range" id="d-sip" min="500" max="100000" step="500" value="10000"></div>
+      <div class="field"><label for="d-yrs">Years invested <output id="o-d-yrs">20 years</output></label>
+        <input type="range" id="d-yrs" min="1" max="40" step="1" value="20"></div>
+      <div class="field"><label for="d-ret">Market return before fees <output id="o-d-ret">11% / yr</output></label>
+        <input type="range" id="d-ret" min="6" max="15" step="0.5" value="11"></div>
+      <div class="field"><label for="d-direct">Direct plan fee <output id="o-d-direct">0.22%</output></label>
+        <input type="range" id="d-direct" min="0.05" max="0.6" step="0.01" value="0.22"></div>
+      <div class="field" style="margin-bottom:0"><label for="d-regular">Regular plan fee <output id="o-d-regular">0.44%</output></label>
+        <input type="range" id="d-regular" min="0.1" max="1" step="0.01" value="0.44"></div>
+      <p class="small" style="margin-top:16px">Set the two fees to your own fund's Direct and Regular expense ratios to see your exact saving. Return is an assumption, not a forecast.</p>
+    </div>
+    <div class="calc-out">
+      <p class="small" id="d-gap-lbl">Fee gap 0.22% a year — you save about ₹220 a year on every ₹1 lakh invested.</p>
+      <div class="dr-out">
+        <div class="dr-panel">
+          <h3>Lumpsum</h3>
+          <p class="dr-save" id="d-lump-save">₹1.51 lakh</p>
+          <p class="dr-save-lbl" id="d-lump-save-lbl">extra you keep in Direct over 20 years</p>
+          <div class="result-row" style="margin-top:10px"><span>Direct plan ends at</span><b class="gain" id="d-lump-direct">—</b></div>
+          <div class="result-row"><span>Regular plan ends at</span><b id="d-lump-regular">—</b></div>
+          <div class="result-row"><span>Saved in year 1 alone</span><b id="d-lump-yr1">—</b></div>
+          <div class="result-row" style="border-bottom:0"><span id="d-lump-final-lbl">Saving in the final year alone</span><b id="d-lump-final">—</b></div>
+        </div>
+        <div class="dr-panel">
+          <h3>Monthly SIP</h3>
+          <p class="dr-save" id="d-sip-save">₹2.06 lakh</p>
+          <p class="dr-save-lbl" id="d-sip-save-lbl">extra you keep in Direct over 20 years</p>
+          <div class="result-row" style="margin-top:10px"><span>Direct plan ends at</span><b class="gain" id="d-sip-direct">—</b></div>
+          <div class="result-row"><span>Regular plan ends at</span><b id="d-sip-regular">—</b></div>
+          <div class="result-row"><span>Saved in year 1 alone</span><b id="d-sip-yr1">—</b></div>
+          <div class="result-row" style="border-bottom:0"><span id="d-sip-final-lbl">Saving in the final year alone</span><b id="d-sip-final">—</b></div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:16px">Notice the pattern: the SIP saves little in year 1 because the balance is still small — but by the final year the yearly saving is large, because the fee gap now applies to a big corpus. That is why the plan you choose on day one matters so much.</p>
+    </div>
+  </div>
+
+  <table aria-label="Illustration: extra amount kept in Direct plan versus Regular plan">
+    <thead><tr><th>Illustration (11% before fees)</th><th class="num">After 10 years</th><th class="num">After 20 years</th><th class="num">After 30 years</th></tr></thead>
+    <tbody>
+      <tr><td>₹5 lakh lumpsum — extra kept in Direct</td><td class="num" data-l="After 10 years">₹27,395</td><td class="num" data-l="After 20 years"><b>₹1.51 lakh</b></td><td class="num" data-l="After 30 years"><b>₹6.24 lakh</b></td></tr>
+      <tr><td>₹10,000/month SIP — extra kept in Direct</td><td class="num" data-l="After 10 years">₹24,368</td><td class="num" data-l="After 20 years"><b>₹2.06 lakh</b></td><td class="num" data-l="After 30 years"><b>₹10.22 lakh</b></td></tr>
+    </tbody>
+  </table>
+  <p class="src">Assumes the market returns 11% a year before fees, Direct charges 0.22% and Regular 0.44%, so you net about 10.78% vs 10.56%. Markets don't grow smoothly and returns are never guaranteed — but the fee gap is charged in up and down years alike.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Before you tap “Pay”</span>
+      <h3 style="margin-top:14px">Read the scheme name</h3>
+      <div class="name-check">
+        <div class="yes"><span class="mark">✓</span><div><b>Nifty 50 Index Fund — Direct Plan — Growth</b><span>This is the one. Lowest fee, no commission.</span></div></div>
+        <div class="no"><span class="mark">✕</span><div><b>Nifty 50 Index Fund — Regular Plan — Growth</b><span>Stop. Same fund, higher fee, commission paid from your money.</span></div></div>
+      </div>
+      <p>If the word <b>“Direct”</b> is not in the name, do not invest. This one check, on <a href="#invest">MF Central</a>, Kuvera or Groww, saves you money every single year.</p>
+    </div>
+    <div class="card">
+      <span class="tag amber">Already in a Regular plan?</span>
+      <h3 style="margin-top:14px">Switch to Direct</h3>
+      <ul class="tick-list" style="margin-top:16px">
+        <li><b>Stop the Regular SIP</b> and start a fresh SIP in the Direct plan of the same fund</li>
+        <li><b>Switch existing units</b> Regular → Direct on MF Central</li>
+        <li>A switch counts as a <b>redemption for tax</b> — check capital gains and any exit load first (see <a href="#tax">Tax</a>)</li>
+        <li>Every year you delay, the commission keeps being deducted</li>
+      </ul>
+      <p>Paying for genuine advice is fine — but pay a transparent fee for it. Don't pay commission forever, silently, on a fund that simply copies an index.</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><b>Rule to remember —</b> index fund, <b>Direct Plan, Growth option</b>, bought by you. <b>Never Regular.</b> Same market, same stocks — you just keep more of your own money.</div>
+</section>
+
+<!-- INDEX FUND VS ETF -->
+<section id="etf">
+  <h2>Index funds vs ETFs</h2>
+  <p class="lede">Both copy the <b>same index</b> — a Nifty 50 index fund and a Nifty 50 ETF hold the same 50 stocks. The difference is <b>how you buy</b>. For most people doing a monthly SIP, the index fund is simply easier.</p>
+
+  <div class="grid2">
+    <div class="card vs-card win">
+      <span class="tag">Index fund · simpler for most people</span>
+      <p class="verdict">Simple KYC.<br>No demat account.</p>
+      <ul class="flow">
+        <li><span class="n">1</span><div><b>Complete KYC once</b> <span>— PAN + Aadhaar OTP + bank account, from your mobile.</span></div></li>
+        <li><span class="n">2</span><div><b>Pick Direct Plan · Growth</b> <span>on MF Central — the main website for all fund houses.</span></div></li>
+        <li><span class="n">3</span><div><b>Set the SIP</b> <span>— exact amount auto-debits from your bank every month.</span></div></li>
+      </ul>
+      <p style="margin-top:20px">Units are held in a <b>folio</b> against your PAN, and MF Central shows them in one place. Nothing to trade, no market hours to watch.</p>
+    </div>
+    <div class="card vs-card">
+      <span class="tag amber">ETF · exchange-traded fund</span>
+      <p class="verdict">Needs a demat +<br>trading account.</p>
+      <ul class="flow">
+        <li><span class="n">1</span><div><b>Open demat + trading accounts</b> <span>with a broker, with their own KYC and charges.</span></div></li>
+        <li><span class="n">2</span><div><b>Add money to the trading account</b> <span>before every purchase.</span></div></li>
+        <li><span class="n">3</span><div><b>Place a buy order</b> <span>on NSE/BSE during market hours, at the live price.</span></div></li>
+      </ul>
+      <p style="margin-top:20px">Works like buying a share. More steps, more chances to delay, mistime or skip a month — the opposite of what a SIP is for.</p>
+    </div>
+  </div>
+
+  <table aria-label="Index fund compared with ETF">
+    <thead><tr><th></th><th>Index fund</th><th>ETF</th></tr></thead>
+    <tbody>
+      <tr><td>Account needed</td><td data-l="Index fund">KYC + bank account only. <b>No demat.</b></td><td data-l="ETF">Demat + trading account with a broker</td></tr>
+      <tr><td>How you buy</td><td data-l="Index fund">MF Central (mfcentral.com)</td><td data-l="ETF">Stock exchange, like a share</td></tr>
+      <tr><td>Monthly SIP</td><td data-l="Index fund">Automatic bank debit, exact rupee amount</td><td data-l="ETF">Manual order, or broker ETF-SIP if offered — money must sit in the trading account</td></tr>
+      <tr><td>Price you get</td><td data-l="Index fund">That day's NAV — always the fair value</td><td data-l="ETF">Live market price — can be above/below NAV (premium/discount)</td></tr>
+      <tr><td>Extra costs</td><td data-l="Index fund">None beyond the fund's fee</td><td data-l="ETF">Brokerage, exchange/DP charges, demat AMC, bid–ask spread</td></tr>
+      <tr><td>Minimum</td><td data-l="Index fund">Often ₹100–500 SIP, fractional units</td><td data-l="ETF">Price of 1 whole unit</td></tr>
+      <tr><td>Liquidity</td><td data-l="Index fund">Redeem any working day at NAV</td><td data-l="ETF">Depends on trading volume — many Indian ETFs trade thinly</td></tr>
+      <tr><td>Yearly fee</td><td data-l="Index fund">~0.2% (direct plan)</td><td data-l="ETF">Often slightly lower — its one real edge</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid3">
+    <div class="card" style="text-align:left"><span class="tag">Advantage 1</span><h3 style="margin-top:12px">Nothing extra to open</h3>
+      <ul class="tick-list">
+        <li><b>Simple KYC</b> — PAN, Aadhaar OTP, bank, nominee</li>
+        <li>No demat, no trading account, no annual charges</li>
+        <li>Easy for spouse/parents to understand and continue</li>
+      </ul></div>
+    <div class="card" style="text-align:left"><span class="tag">Advantage 2</span><h3 style="margin-top:12px">SIP that runs itself</h3>
+      <ul class="tick-list">
+        <li>Exact amount, same date, <b>straight from your bank</b></li>
+        <li>Fractional units — every rupee gets invested</li>
+        <li>No login, no order, no “I'll buy tomorrow”</li>
+      </ul></div>
+    <div class="card" style="text-align:left"><span class="tag">Advantage 3</span><h3 style="margin-top:12px">Fair price, every time</h3>
+      <ul class="tick-list">
+        <li>Always the day's <b>NAV</b> — no spread, no premium</li>
+        <li>No liquidity worry when you redeem</li>
+        <li>No intraday screen tempting you to trade</li>
+      </ul></div>
+  </div>
+
+  <div class="takeaway warn"><b>Honest caveat —</b> an ETF's fee can be a little lower, and if you already have a demat account, invest large lump sums and pick a heavily-traded ETF, it can make sense. But that small fee saving is easily eaten by spreads and charges on small monthly buys. <b>For a beginner's SIP: index fund, simple KYC, done.</b></div>
 </section>
 
 <!-- TRACKING -->
@@ -608,13 +1027,99 @@ details[open] p{animation:faqIn .45s ease both}
 <section id="choose">
   <h2>How to choose — five checks</h2>
   <ol class="check">
-    <li><span class="n">1</span><div><b>Direct plan, Growth</b><span>Regular plans can double the fee for identical holdings.</span></div></li>
+    <li><span class="n">1</span><div><b>Direct plan, Growth — never Regular</b><span>Regular can double the fee for identical holdings; the extra pays distributor commission. See <a href="#direct">Direct vs Regular</a>.</span></div></li>
     <li><span class="n">2</span><div><b>Expense ratio</b><span>Under ~0.25% is competitive. Compare total TER on AMFI.</span></div></li>
     <li><span class="n">3</span><div><b>Tracking difference (3–5 yrs)</b><span>The real cost — should be close to the fee.</span></div></li>
     <li><span class="n">4</span><div><b>Fund size</b><span>Hundreds of crores minimum for a core holding.</span></div></li>
     <li><span class="n">5</span><div><b>Exit load</b><span>Often ~0.25–1% if you leave within days/weeks.</span></div></li>
     <li><span class="n">!</span><div><b>Before any of this</b><span>Clear costly debt, keep an emergency fund, hold term + health cover.</span></div></li>
   </ol>
+</section>
+
+<!-- KYC FOR FIRST-TIME INVESTORS -->
+<section id="kyc">
+  <p class="kicker">First-time investor · No KYC yet?</p>
+  <h2>KYC: one-time,<br>fully online</h2>
+  <p class="lede"><b>KYC (Know Your Customer)</b> is the one-time identity check every mutual fund investor must complete before the first investment. Do it once and it works <b>across all fund houses</b> — you don't repeat it for every fund. With Aadhaar linked to your mobile, the whole process is done <b>online from your phone: no branch visit, no physical form, no photocopies to submit in person.</b></p>
+
+  <div class="grid3">
+    <div class="card"><span class="tag">Minimum age · 18+</span><h3 style="margin-top:12px">18 or above? Invest yourself</h3>
+      <p>An adult can open a folio and complete KYC in their own name. <b>Below 18</b>, a parent or legal guardian invests on the child's behalf — the folio is in the child's name, the guardian's KYC is used, and fresh KYC is done when the child turns 18.</p></div>
+    <div class="card"><span class="tag">Minimum amount</span><h3 style="margin-top:12px">No large amount needed</h3>
+      <p>KYC is required <b>whatever the amount</b>, and completing it normally costs nothing. Many index-fund SIPs start at just <b>₹100–500 a month</b> — the exact minimum depends on the scheme, so check it before you start.</p></div>
+    <div class="card"><span class="tag">Not required</span><h3 style="margin-top:12px">No demat, no income proof</h3>
+      <p>For mutual funds you need <b>no demat account</b> and no salary slip or ITR. The form only asks your occupation and income range as a declaration — not proof of income.</p></div>
+  </div>
+
+  <h2 style="margin-top:84px">Documents to keep ready</h2>
+  <p class="lede">Just keep these beside you — on the phone itself is enough. You type the numbers and, if asked, upload a clear photo. <b>Nothing physical has to be handed over.</b></p>
+
+  <ol class="check">
+    <li><span class="n">1</span><div><b>PAN card — mandatory</b><span>Every mutual fund folio is linked to your PAN. Your name and date of birth must match your other documents.</span></div></li>
+    <li><span class="n">2</span><div><b>Aadhaar card</b><span>Works as both identity and address proof. For OTP-based eKYC, your <b>mobile number must be linked to Aadhaar</b> — the OTP comes to that number.</span></div></li>
+    <li><span class="n">3</span><div><b>Bank account in your own name</b><span>Account number + IFSC. Your SIP is debited from it and redemption money returns to it. Keep a cancelled cheque, statement or passbook photo ready in case the app asks for bank proof.</span></div></li>
+    <li><span class="n">4</span><div><b>Mobile number &amp; email</b><span>In your own name — for OTPs, statements and alerts. Use the same mobile that is linked to your Aadhaar.</span></div></li>
+    <li><span class="n">5</span><div><b>Photo / selfie &amp; signature</b><span>A live selfie or short video check on the phone replaces the passport photo. Some platforms also ask you to upload your signature signed on white paper.</span></div></li>
+    <li><span class="n">6</span><div><b>Nominee details</b><span>The nominee's name, date of birth and relationship with you (and contact/ID details if asked). Always add a nominee — don't leave it blank.</span></div></li>
+  </ol>
+  <p class="src">The online form also asks a few declarations: occupation, income range, tax residency (FATCA/CRS) and whether you are a politically exposed person. If you don't use Aadhaar for address proof, a passport, voter ID or driving licence can be used instead. NRIs need additional documents such as passport and NRE/NRO bank details.</p>
+
+  <h2 style="margin-top:84px">How to do it online — 4 steps</h2>
+  <div class="strip">
+    <div class="step"><span class="n">1</span><b>Open Kuvera or Groww</b><span>Fresh KYC is completed during sign-up on the app (see <a href="#invest">Invest</a> below)</span></div>
+    <div class="step"><span class="n">2</span><b>Enter PAN + Aadhaar</b><span>Confirm with the OTP sent to your Aadhaar-linked mobile</span></div>
+    <div class="step"><span class="n">3</span><b>Selfie, bank &amp; nominee</b><span>Live photo/video check, bank details, nominee, e-sign</span></div>
+    <div class="step"><span class="n">4</span><b>KYC done — start investing</b><span>Once status shows KYC-compliant, begin your Direct-plan SIP</span></div>
+  </div>
+
+  <div class="takeaway"><b>That's it — anyone can do it online.</b> No office visit, no agent, no physical paperwork. After KYC, use <a href="#invest"><b>MF Central</b></a> as the main website to invest and see all your folios in one place — MF Central itself doesn't do fresh KYC, so complete KYC first on Kuvera or Groww, then come to MF Central.</div>
+
+  <div class="takeaway warn"><b>Good to know —</b> OTP-only eKYC can carry a limit of <b>₹50,000 per financial year per fund house</b>; if the app asks for a video KYC or extra verification, complete it to remove that limit. And if the OTP doesn't arrive, your mobile probably isn't linked to Aadhaar — update it at an Aadhaar centre first. Name or date-of-birth mismatches between PAN and Aadhaar are the other common reason KYC gets stuck. Keep your mobile, email, address and bank details updated whenever they change.</div>
+
+  <p class="src">KYC rules: <a href="https://www.amfiindia.com/investor/knowYourCustomer" target="_blank" rel="noopener">AMFI — Know Your Customer</a> · <a href="https://investor.sebi.gov.in/ssis/entering-the-market-05.html" target="_blank" rel="noopener">SEBI Investor — Your KYC</a>. Do KYC only on the official app/website you opened yourself, and never share your OTP with any person — type it only on the official screen.</p>
+</section>
+
+<!-- INVEST DIRECTLY -->
+<section id="invest">
+  <h2>Invest directly from your mobile</h2>
+  <p class="lede">Use <b>MF Central</b> — the main website for mutual funds across all fund houses. No distributor, no commission, <b>no demat account</b>. Choose the <b>Direct Plan</b> and your units sit in a folio in your name, against your PAN.</p>
+
+  <div class="quick-links" aria-label="Official MF Central link">
+    <a class="btn" href="https://www.mfcentral.com/" target="_blank" rel="noopener">Open MF Central ↗<span>mfcentral.com · all fund houses in one place</span></a>
+  </div>
+  <p class="small" style="text-align:center;margin-top:14px">This is the one official website you need — type <b>mfcentral.com</b> yourself rather than tapping links from messages.</p>
+
+  <div class="strip">
+    <div class="step"><span class="n">1</span><b>Complete KYC once</b><span>PAN + Aadhaar OTP + bank account + nominee — <a href="#kyc">full document list</a></span></div>
+    <div class="step"><span class="n">2</span><b>Open MF Central</b><span>mfcentral.com — the main website</span></div>
+    <div class="step"><span class="n">3</span><b>Search the fund</b><span>“Nifty 50 / Nifty 500 Index — Direct — Growth”</span></div>
+    <div class="step"><span class="n">4</span><b>Start the SIP</b><span>Amount + date + UPI Autopay / e-mandate</span></div>
+  </div>
+
+  <div class="platforms">
+    <div class="card"><span class="mono-name">mfcentral.com</span><h3 style="margin-top:6px;font-size:30px">MF Central</h3>
+      <p>One login for <b>all fund houses</b> — buy, start or stop a SIP, redeem, and download statements for every folio linked to your PAN, all in one place.</p>
+      <p class="best">Best for: everything in one place, once your KYC is done. MF Central doesn't do fresh KYC — if yours isn't done yet, complete KYC first, then come back to MF Central to invest.</p>
+      <a class="btn visit-btn" href="https://www.mfcentral.com/" target="_blank" rel="noopener">Open MF Central ↗</a></div>
+  </div>
+
+  <div class="third-party">
+    <span class="tag amber">Third-party options</span>
+    <h3 style="margin-top:14px">Prefer an app? Kuvera &amp; Groww</h3>
+    <p class="tp-note">MF Central above is the main official website. These are <b>third-party platforms</b> where you can also invest from your mobile — choose the <b>Direct Plan</b> where available, and verify their charges and terms before investing.</p>
+    <div class="tp-grid">
+      <div class="card"><span class="mono-name">kuvera.in</span><h3 style="margin-top:6px">Kuvera</h3>
+        <p>A direct-plan investing platform with simple mobile KYC and goal tracking. Units stay in your folio — <b>no demat needed</b>.</p>
+        <a class="visit" href="https://www.kuvera.in" target="_blank" rel="noopener">Open Kuvera ↗</a></div>
+      <div class="card"><span class="mono-name">groww.in</span><h3 style="margin-top:6px">Groww</h3>
+        <p>A beginner-friendly app for mutual funds with paperless KYC. Before paying, check the scheme name clearly says <b>Direct</b> — not Regular.</p>
+        <a class="visit" href="https://groww.in" target="_blank" rel="noopener">Open Groww ↗</a></div>
+    </div>
+  </div>
+
+  <p class="src" style="text-align:center">Features and charges on MF Central, Kuvera and Groww can change; confirm the scheme name, Direct Plan and Growth option on the final screen before you pay.</p>
+
+  <div class="takeaway"><b>Stay safe —</b> type <b>mfcentral.com</b> yourself (never tap links from messages), never share an OTP, and confirm <b>“Direct · Growth”</b> on the final screen. Your units belong to you in your folio — MF Central simply shows and services them in one place.</div>
 </section>
 
 <!-- AMC -->
@@ -665,7 +1170,10 @@ details[open] p{animation:faqIn .45s ease both}
   <h2>Common questions</h2>
   <details><summary>Is an index fund “safe”?</summary><p>No. It's fully in equities and can fall 30–50% in a crash. It removes manager and single-stock risk — not market risk.</p></details>
   <details><summary>SIP or lump sum?</summary><p>Lump sum earlier usually wins mathematically; SIP is easier to stick with. Either beats waiting for the “right time”.</p></details>
-  <details><summary>Index fund or ETF?</summary><p>Same index. ETFs need a demat account and trade intraday; index funds use end-of-day NAV and allow exact-rupee SIPs — simpler for beginners.</p></details>
+  <details><summary>Direct plan or Regular plan?</summary><p><b>Always Direct.</b> Both hold the identical portfolio; the Regular plan charges a higher fee because it pays distributor commission from your money every year. With a typical 0.22% gap you save about ₹220 a year on every ₹1 lakh in Direct — ₹1.51 lakh extra on a ₹5 lakh lumpsum and ₹2.06 lakh extra on a ₹10,000/month SIP over 20 years in our illustration. Check the scheme name says “Direct Plan — Growth” before paying. See <a href="#direct">Direct vs Regular</a>.</p></details>
+  <details><summary>Index fund or ETF?</summary><p>Same index, different wrapper. ETFs need a demat + trading account and a live buy order; index funds need only simple KYC, auto-debit an exact SIP amount from your bank and always transact at the day's NAV. For most SIP investors the index fund wins — see <a href="#etf">Index funds vs ETFs</a>.</p></details>
+  <details><summary>I have no KYC. What documents do I need, and can I do it online?</summary><p>Yes — fully online, nothing physical to submit. Keep ready: <b>PAN card</b> (mandatory), <b>Aadhaar</b> with your mobile linked to it (for OTP), a <b>bank account in your own name</b> (account number + IFSC, cancelled cheque/statement photo if asked), your mobile and email, a live selfie, and <b>nominee details</b>. You must be <b>18 or above</b> to invest in your own name; below 18, a parent or legal guardian invests for the child. Complete KYC once during sign-up on Kuvera or Groww, then invest via <a href="#invest">MF Central</a>. Full process: <a href="#kyc">KYC section</a>.</p></details>
+  <details><summary>How do I start investing from my mobile?</summary><p>Complete KYC once (PAN + Aadhaar OTP + bank + nominee), then invest in the Direct Plan via <a href="#invest">MF Central (mfcentral.com)</a>, the main official website for all fund houses — or via third-party mobile platforms such as Kuvera and Groww. No demat account is needed, and your units are held in a folio in your name.</p></details>
   <details><summary>Should everyone invest in index funds?</summary><p>Most long-term equity investors: yes, as a core. Goals under 5 years or no emergency fund: fix those first. This page is education, not personalised advice.</p></details>
   <details><summary>What return should I expect?</summary><p>Nobody knows. Plan conservatively (calculator defaults to 11% before fees) and treat anything above as a bonus.</p></details>
 </section>
@@ -674,10 +1182,10 @@ details[open] p{animation:faqIn .45s ease both}
 
 <footer><div class="wrap">
   <p><b>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.</b></p>
-  <p style="margin-top:10px">For general education only — not investment, tax or legal advice, nor a recommendation of any scheme or AMC named. Data checked 18 December 2026 from SPIVA (S&amp;P Dow Jones Indices), AMFI and AMC/NSE Indices factsheets. Verify current figures on <a href="https://www.amfiindia.com" style="color:#f2b95c">amfiindia.com</a> and <a href="https://www.sebi.gov.in" style="color:#f2b95c">sebi.gov.in</a>.</p>
+  <p style="margin-top:10px">For general education only — not investment, tax or legal advice, nor a recommendation of any scheme or AMC named. Data checked 18 December 2026 from SPIVA (S&amp;P Dow Jones Indices), AMFI and AMC/NSE Indices factsheets. Verify current figures on <a href="https://www.amfiindia.com" style="color:#f0b49c">amfiindia.com</a> and <a href="https://www.sebi.gov.in" style="color:#f0b49c">sebi.gov.in</a>.</p>
   <div class="footer-credit">
     <p class="credit">Made by <b>Sumit Kumar Nag</b></p>
-    <p class="credit-sub">Index Mutual Fund Investor Guideline · For education only, not investment advice</p>
+    <p class="credit-sub">IndexDost · Your dost for index investing · For education only, not investment advice</p>
   </div>
 </div></footer>
 
@@ -877,14 +1385,14 @@ function drawChart(idxS,actS,invS,years){
   var endI=pt(idxS,idxS.length-1), endA=pt(actS,actS.length-1);
   document.getElementById("cost-chart").innerHTML=
     grid+
-    '<path class="cc-area" d="'+area+'" fill="rgba(52,198,172,.16)"/>'+
-    '<path d="'+path(invS)+'" fill="none" stroke="#8aa3b6" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>'+
-    '<path class="cc-line" d="'+path(actS)+'" fill="none" stroke="#eda93f" stroke-width="3" stroke-linecap="round"/>'+
-    '<path class="cc-line" d="'+path(idxS)+'" fill="none" stroke="#34c6ac" stroke-width="3.5" stroke-linecap="round"/>'+
-    '<circle cx="'+endI[0]+'" cy="'+endI[1]+'" r="5" fill="#34c6ac"/>'+
-    '<circle cx="'+endA[0]+'" cy="'+endA[1]+'" r="5" fill="#eda93f"/>'+
-    '<text x="'+L+'" y="'+(H-8)+'" fill="#a9c2d6" font-size="13" font-family="IBM Plex Sans">Year 0</text>'+
-    '<text x="'+(W-R)+'" y="'+(H-8)+'" fill="#a9c2d6" font-size="13" text-anchor="end" font-family="IBM Plex Sans">Year '+years+'</text>';
+    '<path class="cc-area" d="'+area+'" fill="rgba(139,139,245,.18)"/>'+
+    '<path d="'+path(invS)+'" fill="none" stroke="#7d8a99" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>'+
+    '<path class="cc-line" d="'+path(actS)+'" fill="none" stroke="#f0b49c" stroke-width="3" stroke-linecap="round"/>'+
+    '<path class="cc-line" d="'+path(idxS)+'" fill="none" stroke="#8b8bf5" stroke-width="3.5" stroke-linecap="round"/>'+
+    '<circle cx="'+endI[0]+'" cy="'+endI[1]+'" r="5" fill="#8b8bf5"/>'+
+    '<circle cx="'+endA[0]+'" cy="'+endA[1]+'" r="5" fill="#f0b49c"/>'+
+    '<text x="'+L+'" y="'+(H-8)+'" fill="#9aa7b4" font-size="13" font-family="Inter">Year 0</text>'+
+    '<text x="'+(W-R)+'" y="'+(H-8)+'" fill="#9aa7b4" font-size="13" text-anchor="end" font-family="Inter">Year '+years+'</text>';
 }
 function calcCost(){
   var sip=+document.getElementById("i-sip").value,
@@ -912,6 +1420,134 @@ function calcCost(){
 });
 calcCost();
 
+/* SIP calculator */
+function sipRun(amt,years,retPct,stepPct){
+  var r=Math.pow(1+retPct/100,1/12)-1, bal=0, invested=0, val=[0], inv=[0], lastAmt=amt;
+  for(var y=0;y<years;y++){
+    var amtY=amt*Math.pow(1+stepPct/100,y);
+    lastAmt=amtY;
+    for(var m=0;m<12;m++){bal=(bal+amtY)*(1+r); invested+=amtY;}
+    val.push(bal); inv.push(invested);
+  }
+  return {val:val,inv:inv,total:bal,invested:invested,lastAmt:lastAmt};
+}
+function drawSipChart(valS,invS,years){
+  var W=520,H=220,L=8,R=8,T=14,B=30;
+  var max=Math.max(valS[valS.length-1],invS[invS.length-1])*1.06||1;
+  function pt(s,i){return [L+i/(s.length-1)*(W-L-R), H-B-(s[i]/max)*(H-T-B)];}
+  function path(s){return s.map(function(v,i){var p=pt(s,i);return (i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");}
+  var area=path(valS)+" L"+(W-R)+","+(H-B)+" L"+L+","+(H-B)+" Z";
+  var grid="";
+  [0.25,0.5,0.75,1].forEach(function(f){
+    var y=H-B-f*(H-T-B);
+    grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="rgba(255,255,255,.13)"/>';
+  });
+  var endV=pt(valS,valS.length-1), endI=pt(invS,invS.length-1);
+  document.getElementById("sip-chart").innerHTML=
+    grid+
+    '<path d="'+area+'" fill="rgba(139,139,245,.18)"/>'+
+    '<path d="'+path(invS)+'" fill="none" stroke="#7d8a99" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>'+
+    '<path d="'+path(valS)+'" fill="none" stroke="#8b8bf5" stroke-width="3.5" stroke-linecap="round"/>'+
+    '<circle cx="'+endV[0]+'" cy="'+endV[1]+'" r="5" fill="#8b8bf5"/>'+
+    '<circle cx="'+endI[0]+'" cy="'+endI[1]+'" r="5" fill="#7d8a99"/>'+
+    '<text x="'+L+'" y="'+(H-8)+'" fill="#9aa7b4" font-size="13" font-family="Inter">Year 0</text>'+
+    '<text x="'+(W-R)+'" y="'+(H-8)+'" fill="#9aa7b4" font-size="13" text-anchor="end" font-family="Inter">Year '+years+'</text>';
+}
+function calcSip(){
+  var amt=+document.getElementById("s-amt").value,
+      yrs=+document.getElementById("s-yrs").value,
+      ret=+document.getElementById("s-ret").value,
+      step=+document.getElementById("s-step").value;
+  document.getElementById("o-s-amt").textContent=inr(amt);
+  document.getElementById("o-s-yrs").textContent=yrs+(yrs===1?" year":" years");
+  document.getElementById("o-s-ret").textContent=ret+"% / yr";
+  document.getElementById("o-s-step").textContent=step+"%"+(step?" / yr":"");
+  document.querySelectorAll(".presets button").forEach(function(b){
+    b.setAttribute("aria-pressed",+b.dataset.amt===amt);
+  });
+  var res=sipRun(amt,yrs,ret,step);
+  var gain=Math.max(0,res.total-res.invested);
+  document.getElementById("s-total").textContent=inrShort(res.total);
+  document.getElementById("s-inv").textContent=inrShort(res.invested);
+  document.getElementById("s-gain").textContent=inrShort(gain);
+  document.getElementById("s-last-lbl").textContent=step?"Monthly SIP in the final year":"Monthly SIP (unchanged)";
+  document.getElementById("s-last").textContent=inr(res.lastAmt);
+  var pctInv=res.total>0?(res.invested/res.total*100):100;
+  var splitInv=document.getElementById("s-split-inv"), splitGain=document.getElementById("s-split-gain");
+  splitInv.style.width=pctInv+"%"; splitGain.style.width=(100-pctInv)+"%";
+  splitInv.textContent=pctInv>=18?"Invested "+Math.round(pctInv)+"%":"";
+  splitGain.textContent=(100-pctInv)>=18?"Gains "+Math.round(100-pctInv)+"%":"";
+  document.getElementById("s-split").setAttribute("aria-label",
+    "Of the estimated "+inrShort(res.total)+", you invest "+inrShort(res.invested)+" and estimated gains are "+inrShort(gain));
+  var low=Math.max(0,ret-2), high=ret+2;
+  document.getElementById("s-low-lbl").textContent="If return is "+low+"%";
+  document.getElementById("s-mid-lbl").textContent="At "+ret+"%";
+  document.getElementById("s-high-lbl").textContent="If return is "+high+"%";
+  document.getElementById("s-low").textContent=inrShort(sipRun(amt,yrs,low,step).total);
+  document.getElementById("s-mid").textContent=inrShort(res.total);
+  document.getElementById("s-high").textContent=inrShort(sipRun(amt,yrs,high,step).total);
+  drawSipChart(res.val,res.inv,yrs);
+}
+["s-amt","s-yrs","s-ret","s-step"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcSip);
+});
+document.querySelectorAll(".presets button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.getElementById("s-amt").value=b.dataset.amt;
+    calcSip();
+  });
+});
+calcSip();
+
+/* Direct vs Regular calculator */
+function calcDirect(){
+  var lump=+document.getElementById("d-lump").value,
+      sip=+document.getElementById("d-sip").value,
+      yrs=+document.getElementById("d-yrs").value,
+      ret=+document.getElementById("d-ret").value,
+      dir=+document.getElementById("d-direct").value,
+      reg=Math.max(dir,+document.getElementById("d-regular").value);
+  document.getElementById("o-d-lump").textContent=inr(lump);
+  document.getElementById("o-d-sip").textContent=inr(sip);
+  document.getElementById("o-d-yrs").textContent=yrs+(yrs===1?" year":" years");
+  document.getElementById("o-d-ret").textContent=ret+"% / yr";
+  document.getElementById("o-d-direct").textContent=dir.toFixed(2)+"%";
+  document.getElementById("o-d-regular").textContent=(+document.getElementById("d-regular").value).toFixed(2)+"%";
+  var gap=reg-dir;
+  document.getElementById("d-gap-lbl").textContent=
+    "Fee gap "+gap.toFixed(2)+"% a year — you save about "+inr(gap*1000)+" a year on every ₹1 lakh invested, and the saving grows as your corpus grows.";
+  var yrWord=yrs+(yrs===1?" year":" years");
+  /* lumpsum */
+  var lumpD=lump*Math.pow(1+(ret-dir)/100,yrs),
+      lumpR=lump*Math.pow(1+(ret-reg)/100,yrs),
+      lumpYr1=lump*(Math.pow(1+(ret-dir)/100,1)-Math.pow(1+(ret-reg)/100,1)),
+      lumpStartFinal=yrs>1?lump*Math.pow(1+(ret-dir)/100,yrs-1):lump;
+  document.getElementById("d-lump-save").textContent=inrShort(lumpD-lumpR);
+  document.getElementById("d-lump-save-lbl").textContent="extra you keep in Direct over "+yrWord;
+  document.getElementById("d-lump-direct").textContent=inrShort(lumpD);
+  document.getElementById("d-lump-regular").textContent=inrShort(lumpR);
+  document.getElementById("d-lump-yr1").textContent=inr(lumpYr1);
+  document.getElementById("d-lump-final-lbl").textContent="Saving in year "+yrs+" alone (approx.)";
+  document.getElementById("d-lump-final").textContent=inr(yrs>1?lumpStartFinal*gap/100:lumpYr1);
+  /* SIP (reuses the monthly series helper) */
+  var sD=series(sip,yrs,ret-dir), sR=series(sip,yrs,ret-reg);
+  var sipD=sD[sD.length-1], sipR=sR[sR.length-1];
+  var sD1=series(sip,1,ret-dir), sR1=series(sip,1,ret-reg);
+  var sipYr1=sD1[1]-sR1[1];
+  var sipStartFinal=yrs>1?sD[yrs-1]:0;
+  document.getElementById("d-sip-save").textContent=inrShort(sipD-sipR);
+  document.getElementById("d-sip-save-lbl").textContent="extra you keep in Direct over "+yrWord+" (you invest "+inrShort(sip*yrs*12)+")";
+  document.getElementById("d-sip-direct").textContent=inrShort(sipD);
+  document.getElementById("d-sip-regular").textContent=inrShort(sipR);
+  document.getElementById("d-sip-yr1").textContent=inr(sipYr1);
+  document.getElementById("d-sip-final-lbl").textContent="Saving in year "+yrs+" alone (approx.)";
+  document.getElementById("d-sip-final").textContent=inr(yrs>1?sipStartFinal*gap/100:sipYr1);
+}
+["d-lump","d-sip","d-yrs","d-ret","d-direct","d-regular"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcDirect);
+});
+calcDirect();
+
 /* Tax calculator + split bar */
 function calcTax(){
   var gain=Math.max(0,+document.getElementById("t-gain").value||0),
@@ -935,8 +1571,8 @@ function calcTax(){
   var pctTax=gain>0?(tax/gain*100):0, pctKeep=100-pctTax;
   document.getElementById("t-bar").innerHTML=
     '<div style="display:flex;height:34px;border-radius:10px;overflow:hidden" role="img" aria-label="Of your gain, you keep '+inr(keep)+' and pay '+inr(tax)+' in tax">'+
-    '<div style="width:'+pctKeep+'%;background:#0a8a74;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">You keep '+inrShort(keep)+'</div>'+
-    (tax>0?'<div style="width:'+pctTax+'%;background:#c9503a;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">Tax '+inrShort(tax)+'</div>':'')+
+    '<div style="width:'+pctKeep+'%;background:#7c7cf4;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">You keep '+inrShort(keep)+'</div>'+
+    (tax>0?'<div style="width:'+pctTax+'%;background:#d97a5c;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">Tax '+inrShort(tax)+'</div>':'')+
     '</div>';
 }
 ["t-gain","t-hold","t-used"].forEach(function(id){
