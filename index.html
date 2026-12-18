@@ -1,13 +1,128 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!window.__animInit)document.documentElement.classList.add("anim-fallback")},3000);</script>
-<link rel="icon" href="data:,">
-<title>IndexDost — Your dost for index investing · Nifty 50 &amp; Nifty 500</title>
-<meta name="description" content="IndexDost — your dost for index investing. Learn index funds visually: Nifty 50 vs Nifty 500, SIP calculator, Direct vs Regular plans and how much Direct saves on lumpsum and SIP, index funds vs ETFs, first-time KYC documents and online process, how to invest directly from your mobile via MF Central, taxation, all major index funds (Nifty 50, Next 50, Midcap 150, Smallcap 250, Nifty 500 and more) with side-by-side comparison across AMCs.">
+<title>IndexDost — Compare Index Funds in India &amp; SIP Calculator</title>
+<meta name="description" content="Compare 54 Direct-plan index funds across AMCs — Nifty 50, Next 50, Midcap 150, Smallcap 250 and Nifty 500 — with a SIP calculator and beginner KYC guide.">
+<meta name="keywords" content="index funds India, Nifty 50 index fund, Nifty 500 index fund, compare index funds, best index fund, SIP calculator, Direct plan vs Regular plan, Nifty Next 50, Midcap 150, Smallcap 250, index fund vs ETF, mutual fund KYC">
+<meta name="author" content="Sumit Kumar Nag">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="application-name" content="IndexDost">
+<meta name="apple-mobile-web-app-title" content="IndexDost">
+<link rel="canonical" href="https://indexdost.vercel.app/">
+<link rel="alternate" hreflang="en-IN" href="https://indexdost.vercel.app/">
+<link rel="alternate" hreflang="x-default" href="https://indexdost.vercel.app/">
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IndexDost">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://indexdost.vercel.app/">
+<meta property="og:title" content="IndexDost — Compare Index Funds in India &amp; SIP Calculator">
+<meta property="og:description" content="Your dost for index investing. Compare 54 Direct-plan index funds across AMCs, try the SIP calculator, and learn Direct vs Regular, index funds vs ETFs and online KYC — in plain language.">
+<meta property="og:image" content="https://indexdost.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IndexDost — Own the whole market. Pay almost nothing. Compare 54 index funds across AMCs.">
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@sumit_218">
+<meta name="twitter:title" content="IndexDost — Compare Index Funds in India &amp; SIP Calculator">
+<meta name="twitter:description" content="Compare 54 Direct-plan index funds across AMCs — Nifty 50 to Smallcap 250 — plus a SIP calculator, Direct vs Regular and a beginner KYC guide.">
+<meta name="twitter:image" content="https://indexdost.vercel.app/og-image.jpg">
+<meta name="twitter:image:alt" content="IndexDost — Own the whole market. Pay almost nothing.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://indexdost.vercel.app/#website",
+      "url": "https://indexdost.vercel.app/",
+      "name": "IndexDost",
+      "alternateName": "IndexDost — Your dost for index investing",
+      "description": "Compare 54 Direct-plan index funds across AMCs — Nifty 50, Next 50, Midcap 150, Smallcap 250 and Nifty 500 — with a SIP calculator and beginner KYC guide.",
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Person", "name": "Sumit Kumar Nag", "sameAs": ["https://x.com/sumit_218", "https://facebook.com/sumit218", "https://www.instagram.com/sumit218/"] }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://indexdost.vercel.app/#webpage",
+      "url": "https://indexdost.vercel.app/",
+      "name": "IndexDost — Compare Index Funds in India & SIP Calculator",
+      "isPartOf": { "@id": "https://indexdost.vercel.app/#website" },
+      "primaryImageOfPage": "https://indexdost.vercel.app/og-image.jpg",
+      "inLanguage": "en-IN",
+      "dateModified": "2026-12-18",
+      "author": { "@type": "Person", "name": "Sumit Kumar Nag", "sameAs": ["https://x.com/sumit_218", "https://facebook.com/sumit218", "https://www.instagram.com/sumit218/"] },
+      "about": [
+        { "@type": "Thing", "name": "Index funds in India" },
+        { "@type": "Thing", "name": "Nifty 50" },
+        { "@type": "Thing", "name": "Nifty 500" },
+        { "@type": "Thing", "name": "Systematic Investment Plan (SIP)" },
+        { "@type": "Thing", "name": "Direct plan vs Regular plan" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://indexdost.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which index fund and AMC should I pick?",
+          "acceptedAnswer": { "@type": "Answer", "text": "First pick the index for your goal — Nifty 50 or Nifty 500 as a core for most beginners; Next 50, Midcap 150 and Smallcap 250 only as smaller satellites. Then, within that same index, compare AMCs on Direct-plan fee, tracking error and fund size. Use the all-funds comparison — filter by index and tap Compare on up to 4 funds." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an index fund safe?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It's fully in equities and can fall 30–50% in a crash. It removes manager and single-stock risk — not market risk." }
+        },
+        {
+          "@type": "Question",
+          "name": "SIP or lump sum?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Lump sum earlier usually wins mathematically; SIP is easier to stick with. Either beats waiting for the right time." }
+        },
+        {
+          "@type": "Question",
+          "name": "Direct plan or Regular plan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Always Direct. Both hold the identical portfolio; the Regular plan charges a higher fee because it pays distributor commission from your money every year. Check the scheme name says Direct Plan — Growth before paying." }
+        },
+        {
+          "@type": "Question",
+          "name": "Index fund or ETF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Same index, different wrapper. ETFs need a demat and trading account and a live buy order; index funds need only simple KYC, auto-debit an exact SIP amount from your bank and always transact at the day's NAV. For most SIP investors the index fund wins." }
+        },
+        {
+          "@type": "Question",
+          "name": "I have no KYC. What documents do I need, and can I do it online?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — fully online, nothing physical to submit. Keep ready: PAN card (mandatory), Aadhaar with your mobile linked to it (for OTP), a bank account in your own name, your mobile and email, a live selfie, and nominee details. You must be 18 or above to invest in your own name; below 18, a parent or legal guardian invests for the child." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start investing from my mobile?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Complete KYC once (PAN + Aadhaar OTP + bank + nominee), then invest in the Direct Plan via MF Central (mfcentral.com), the main official website for all fund houses — or via third-party mobile platforms such as Kuvera and Groww. No demat account is needed, and your units are held in a folio in your name." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should everyone invest in index funds?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most long-term equity investors: yes, as a core. Goals under 5 years or no emergency fund: fix those first. This page is education, not personalised advice." }
+        },
+        {
+          "@type": "Question",
+          "name": "What return should I expect?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nobody knows. Plan conservatively (the calculator defaults to 11% before fees) and treat anything above as a bonus." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -622,6 +737,34 @@ img,svg{max-width:100%}
   .compare-tray .btn{flex:1;justify-content:center}
 }
 
+
+/* ---- about / creator ---- */
+.about-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;margin-top:44px;padding:44px;align-items:start;text-align:left}
+.about-id{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.about-avatar{width:96px;height:96px;border-radius:28px;background:var(--grad);color:#1c1420;
+  display:grid;place-items:center;font-size:34px;font-weight:750;letter-spacing:-.04em}
+.about-id h3{font-size:30px;line-height:1.15}
+.about-id p{color:#c0c1f8;font-size:15px;margin-top:8px;font-weight:550}
+.about-copy p{color:var(--muted);font-size:16.5px}
+.about-copy p+p{margin-top:16px}
+.about-copy p b{color:#fff}
+.social-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.social-links a{display:flex;align-items:center;gap:12px;min-height:64px;padding:13px 15px;border-radius:18px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;text-decoration:none;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.social-links a:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+.social-links .s-icon{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(139,139,245,.16);color:#d8d9fb}
+.social-links .s-icon svg{width:20px;height:20px;display:block}
+.social-links .s-text{min-width:0}
+.social-links .s-text span{display:block;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#8b98a6}
+.social-links .s-text b{display:block;font-size:15px;line-height:1.3;white-space:nowrap}
+.social-links .s-arrow{margin-left:auto;color:#c0c1f8;font-size:16px}
+@media (max-width:900px){.about-panel{grid-template-columns:1fr;gap:28px}.social-links{grid-template-columns:1fr}}
+@media (max-width:700px){.about-panel{padding:26px 20px;margin-top:28px;border-radius:22px}
+  .about-avatar{width:76px;height:76px;border-radius:22px;font-size:28px}.about-id h3{font-size:26px}
+  .social-links a{min-height:62px}}
+
 @media print{nav,.hero-cta,.scroll-progress{display:none}body{background:#fff;color:#000}section{padding-top:28px}.reveal{opacity:1!important;transform:none!important}h2,.hero h1{color:#000;-webkit-text-fill-color:#000}}
 </style>
 </head>
@@ -632,7 +775,7 @@ img,svg{max-width:100%}
   <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open section menu">Menu</button>
   <a href="#basics">Basics</a><a href="#nifty">Nifty 50 vs 500</a><a href="#sip">SIP calculator</a>
   <a href="#cost">Fees</a><a href="#direct">Direct vs Regular</a><a href="#etf">Index vs ETF</a><a href="#tax">Tax</a>
-  <a href="#funds">All funds &amp; compare</a><a href="#kyc">KYC</a><a href="#invest">Invest</a><a href="#amc">AMCs &amp; links</a>
+  <a href="#funds">All funds &amp; compare</a><a href="#kyc">KYC</a><a href="#invest">Invest</a><a href="#amc">AMCs &amp; links</a><a href="#about">About</a>
 </div><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -1267,6 +1410,7 @@ img,svg{max-width:100%}
   <h2 style="margin-top:72px;font-size:clamp(30px,4.4vw,46px)">First, pick your index</h2>
   <p class="lede">Tap any index to see its funds below. All equity index funds carry a <b>“Very High”</b> SEBI riskometer — the dots show <b>relative</b> volatility within equity: more dots, bigger swings.</p>
   <div class="cat-grid" id="cat-grid"></div>
+  <noscript><p class="lede" style="font-size:16px">The comparison covers 54 Direct-plan index funds across 11 categories — Nifty 50, BSE Sensex, Nifty Next 50, Nifty 100, Nifty LargeMidcap 250, Nifty 500 / BSE 500, Total Market, Nifty Midcap 150, Nifty Smallcap 250, Nifty MidSmallcap 400 and International (S&amp;P 500 / Nasdaq 100) — from AMCs including UTI, HDFC, ICICI Prudential, SBI, Nippon India, Kotak, Axis, Motilal Oswal, Bandhan, Navi, DSP, Edelweiss, Mirae Asset, Tata, Aditya Birla Sun Life, Angel One, Groww and Zerodha. Enable JavaScript to filter, search and compare funds side by side by Direct-plan expense ratio, tracking error, fund size, minimum SIP and exit load.</p></noscript>
 
   <div class="takeaway warn"><b>Watch the overlap —</b> these indices nest inside each other. <b>Nifty 100 = Nifty 50 + Nifty Next 50.</b> <b>Nifty 500</b> already contains the Nifty 100, Midcap 150 and Smallcap 250. <b>LargeMidcap 250</b> and <b>MidSmallcap 400</b> overlap heavily with a Nifty 500 fund. Holding a Nifty 500 fund <i>and</i> separate midcap + smallcap funds mostly buys the same companies twice — it only tilts you more towards smaller companies. For most beginners, <b>one</b> broad fund (Nifty 50, Nifty 500 or Total Market) as the core is enough; add Next 50 / Midcap / Smallcap only as a deliberate, small satellite you can hold through deep falls.</div>
 
@@ -1461,6 +1605,42 @@ img,svg{max-width:100%}
   <details><summary>How do I start investing from my mobile?</summary><p>Complete KYC once (PAN + Aadhaar OTP + bank + nominee), then invest in the Direct Plan via <a href="#invest">MF Central (mfcentral.com)</a>, the main official website for all fund houses — or via third-party mobile platforms such as Kuvera and Groww. No demat account is needed, and your units are held in a folio in your name.</p></details>
   <details><summary>Should everyone invest in index funds?</summary><p>Most long-term equity investors: yes, as a core. Goals under 5 years or no emergency fund: fix those first. This page is education, not personalised advice.</p></details>
   <details><summary>What return should I expect?</summary><p>Nobody knows. Plan conservatively (calculator defaults to 11% before fees) and treat anything above as a bonus.</p></details>
+</section>
+
+
+<!-- About the creator -->
+<section id="about" style="padding-bottom:10px">
+  <p class="kicker">Meet the creator</p>
+  <h2>Hi, I&rsquo;m Sumit Kumar Nag</h2>
+  <p class="lede">The person behind <b>IndexDost</b> — your dost for index investing.</p>
+  <div class="card about-panel">
+    <div class="about-id">
+      <div class="about-avatar" aria-hidden="true">SN</div>
+      <div>
+        <h3>Sumit Kumar Nag</h3>
+        <p>Creator of IndexDost<br>Website &amp; dashboard builder</p>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p>I build websites and dashboards, and I follow Indian markets closely. I created IndexDost to make <b>passive, low-cost index investing</b> easy to understand for beginners — without jargon, hype or confusion.</p>
+      <p>Here you can compare major index funds across AMCs, see why Direct plans cost less, try the SIP calculator and learn the KYC process step by step. Everything on this site is <b>education only, not personalised investment advice</b>.</p>
+      <p>Follow me for updates on IndexDost and simple, practical posts on index investing:</p>
+      <div class="social-links">
+        <a href="https://x.com/sumit_218" target="_blank" rel="me noopener" aria-label="Sumit Kumar Nag on X, @sumit_218">
+          <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.3h-6.8l-5.3-6.9-6.1 6.9H2l7.9-9.1L1.5 2.1h7l4.8 6.3 5.6-6.3Zm-1.2 17.8h1.9L7.4 4H5.4l12.3 15.9Z"/></svg></span>
+          <span class="s-text"><span>X</span><b>@sumit_218</b></span><span class="s-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://facebook.com/sumit218" target="_blank" rel="me noopener" aria-label="Sumit Kumar Nag on Facebook, @sumit218">
+          <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21.9v-7.6h2.6l.4-3h-3V9.4c0-.9.3-1.5 1.6-1.5h1.5V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6h3.1Z"/></svg></span>
+          <span class="s-text"><span>Facebook</span><b>@sumit218</b></span><span class="s-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.instagram.com/sumit218/" target="_blank" rel="me noopener" aria-label="Sumit Kumar Nag on Instagram, @sumit218">
+          <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="s-text"><span>Instagram</span><b>@sumit218</b></span><span class="s-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
