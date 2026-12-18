@@ -7,7 +7,7 @@
 <script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!window.__animInit)document.documentElement.classList.add("anim-fallback")},3000);</script>
 <link rel="icon" href="data:,">
 <title>IndexDost — Your dost for index investing · Nifty 50 &amp; Nifty 500</title>
-<meta name="description" content="IndexDost — your dost for index investing. Learn index funds visually: Nifty 50 vs Nifty 500, SIP calculator, Direct vs Regular plans and how much Direct saves on lumpsum and SIP, index funds vs ETFs, first-time KYC documents and online process, how to invest directly from your mobile via MF Central, taxation and AMCs.">
+<meta name="description" content="IndexDost — your dost for index investing. Learn index funds visually: Nifty 50 vs Nifty 500, SIP calculator, Direct vs Regular plans and how much Direct saves on lumpsum and SIP, index funds vs ETFs, first-time KYC documents and online process, how to invest directly from your mobile via MF Central, taxation, all major index funds (Nifty 50, Next 50, Midcap 150, Smallcap 250, Nifty 500 and more) with side-by-side comparison across AMCs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -540,6 +540,88 @@ img,svg{max-width:100%}
   .step{padding:18px 10px}
 }
 
+
+/* ---- all index funds + AMC compare ---- */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.cat-card{text-align:left;cursor:pointer;width:100%;color:inherit;font:inherit}
+.cat-card h3{font-size:19px}
+.cat-card .stocks{font-size:30px;font-weight:650;letter-spacing:-.03em;line-height:1.1;margin-top:10px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cat-card .stocks small{font-size:13px;color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:550;letter-spacing:0}
+.cat-card p{font-size:14px}
+.risk-dots{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.risk-dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2c3a4a;margin-right:4px;vertical-align:0}
+.risk-dots i.on{background:var(--peach)}
+.cat-card .see{margin-top:14px;font-size:13.5px;font-weight:650;color:#c0c1f8}
+.fund-tools{margin-top:44px;background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:28px;padding:26px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-strong);background:#0a0f16;color:var(--muted);font-weight:550;
+  padding:9px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.chip:hover{color:#fff}
+.chip[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.tool-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:18px}
+.tool-row label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+.tool-row input,.tool-row select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:14px;background:#0a0f16;color:#fff;min-height:50px}
+.fund-count{margin-top:16px;font-size:14px;color:var(--muted)}
+.fund-count b{color:#fff}
+.fund-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;align-items:stretch}
+.fund-card{background:linear-gradient(180deg,#121a24,#0d141d);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.fund-card.selected{border-color:rgba(139,139,245,.75);box-shadow:0 0 0 1px rgba(139,139,245,.45)}
+.fund-card h3{font-size:18.5px;line-height:1.25;margin-top:12px}
+.fund-card .amc-name{font-size:13px;color:#76828f;margin-top:4px}
+.fund-fee{display:flex;align-items:baseline;gap:10px;margin-top:16px;flex-wrap:wrap}
+.fund-fee b{font-size:36px;font-weight:650;letter-spacing:-.03em;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fund-fee span{font-size:13px;color:var(--muted)}
+.fund-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.fund-metrics div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fund-metrics span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#8b98a6;font-weight:600}
+.fund-metrics b{display:block;font-size:15.5px;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums}
+.fund-note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.compare-btn{margin-top:auto;padding-top:18px}
+.compare-btn button{width:100%;min-height:50px;border-radius:999px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.05);color:#fff;font-weight:650;cursor:pointer;padding:12px 18px}
+.compare-btn button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.compare-btn button:disabled{opacity:.45;cursor:not-allowed}
+.preset-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.preset-row button{border:1px solid var(--line-strong);background:#0a0f16;color:#d7dee7;font-weight:600;
+  padding:11px 18px;border-radius:999px;cursor:pointer;min-height:46px}
+.preset-row button:hover{color:#fff;border-color:var(--violet)}
+.compare-tray{position:sticky;bottom:14px;z-index:40;margin-top:24px;display:none;align-items:center;gap:14px;flex-wrap:wrap;
+  background:rgba(18,24,36,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(139,139,245,.5);border-radius:22px;padding:16px 20px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.compare-tray.show{display:flex}
+.compare-tray .tray-names{flex:1;min-width:160px;font-size:14px;color:#d7dee7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compare-tray .tray-names b{color:#fff}
+.compare-tray .btn{padding:12px 22px;min-height:48px}
+.tray-clear{background:transparent;border:0;color:var(--muted);font-weight:600;cursor:pointer;min-height:44px;padding:8px 10px}
+.compare-panel{margin-top:36px}
+.compare-grid{display:grid;gap:18px;margin-top:24px;align-items:start}
+.compare-grid.c2{grid-template-columns:1fr 1fr}.compare-grid.c3{grid-template-columns:repeat(3,1fr)}.compare-grid.c4{grid-template-columns:repeat(4,1fr)}
+.cmp-card{background:linear-gradient(180deg,#171a33,#0d1120);border:1px solid rgba(139,139,245,.4);border-radius:26px;padding:26px}
+.cmp-card h3{font-size:19px;line-height:1.3;margin-top:10px}
+.cmp-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:#c3ccd6}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row b{color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.cmp-row .best{color:#1c1420;background:var(--grad);font-size:11px;font-weight:750;border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:1px;white-space:nowrap}
+.cmp-remove{margin-top:16px;background:transparent;border:1px solid var(--line-strong);color:var(--muted);
+  border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:42px}
+.empty-compare{border:1px dashed var(--line-strong);border-radius:24px;padding:34px 26px;text-align:center;color:var(--muted);margin-top:24px}
+.empty-compare b{color:#fff}
+@media (max-width:980px){.cat-grid,.fund-grid{grid-template-columns:1fr 1fr}.compare-grid.c3,.compare-grid.c4{grid-template-columns:1fr 1fr}.tool-row{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  .cat-grid,.fund-grid,.compare-grid.c2,.compare-grid.c3,.compare-grid.c4{grid-template-columns:1fr}
+  .tool-row{grid-template-columns:1fr}
+  .fund-tools{padding:20px 16px;border-radius:22px}
+  .chip{flex:1 1 auto;padding:10px 12px;font-size:14px}
+  .tool-row input,.tool-row select{font-size:16px}
+  .fund-card,.cmp-card{padding:20px}
+  .preset-row button{flex:1 1 100%}
+  .compare-tray{bottom:10px;padding:14px 16px}
+  .compare-tray .btn{flex:1;justify-content:center}
+}
+
 @media print{nav,.hero-cta,.scroll-progress{display:none}body{background:#fff;color:#000}section{padding-top:28px}.reveal{opacity:1!important;transform:none!important}h2,.hero h1{color:#000;-webkit-text-fill-color:#000}}
 </style>
 </head>
@@ -550,7 +632,7 @@ img,svg{max-width:100%}
   <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open section menu">Menu</button>
   <a href="#basics">Basics</a><a href="#nifty">Nifty 50 vs 500</a><a href="#sip">SIP calculator</a>
   <a href="#cost">Fees</a><a href="#direct">Direct vs Regular</a><a href="#etf">Index vs ETF</a><a href="#tax">Tax</a>
-  <a href="#kyc">KYC</a><a href="#invest">Invest</a><a href="#amc">AMCs &amp; links</a>
+  <a href="#funds">All funds &amp; compare</a><a href="#kyc">KYC</a><a href="#invest">Invest</a><a href="#amc">AMCs &amp; links</a>
 </div><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -562,6 +644,7 @@ img,svg{max-width:100%}
       <div class="hero-cta">
         <a class="btn" href="#sip">Try the SIP calculator →</a>
         <a class="btn ghost" href="#invest">Invest from your mobile</a>
+        <a class="btn ghost" href="#funds">Compare all index funds</a>
         <a class="btn ghost" href="#etf">Index fund or ETF?</a>
       </div>
       <div class="hero-stats">
@@ -1083,9 +1166,9 @@ img,svg{max-width:100%}
       <tr><td>UTI Nifty 50 Index Fund</td><td class="num" data-l="Expense ratio">0.22%</td><td class="num" data-l="Tracking error">0.02%</td><td class="num" data-l="Tracking difference">−0.20%</td><td class="num" data-l="Fund size">₹32,931 cr</td></tr>
       <tr><td>Motilal Oswal Nifty 50 Index Fund</td><td class="num" data-l="Expense ratio">0.23%</td><td class="num" data-l="Tracking error">0.03%</td><td class="num" data-l="Tracking difference">−0.16%</td><td class="num" data-l="Fund size">₹1,000 cr</td></tr>
       <tr><td>HDFC Nifty 50 Index Fund</td><td class="num" data-l="Expense ratio">0.29%</td><td class="num" data-l="Tracking error">0.02%</td><td class="num" data-l="Tracking difference">−0.28%</td><td class="num" data-l="Fund size">₹25,667 cr</td></tr>
-      <tr><td>Motilal Oswal Nifty 500 Index Fund</td><td class="num" data-l="Expense ratio">0.23%</td><td class="num" data-l="Tracking error">0.06%*</td><td class="num" data-l="Tracking difference">—</td><td class="num" data-l="Fund size">₹3,126 cr</td></tr>
-      <tr><td>Axis Nifty 500 Index Fund</td><td class="num" data-l="Expense ratio">0.17%</td><td class="num" data-l="Tracking error">—</td><td class="num" data-l="Tracking difference">—</td><td class="num" data-l="Fund size">₹319 cr</td></tr>
-      <tr><td>SBI Nifty 500 Index Fund</td><td class="num" data-l="Expense ratio">0.34%</td><td class="num" data-l="Tracking error">—</td><td class="num" data-l="Tracking difference">—</td><td class="num" data-l="Fund size">₹775 cr</td></tr>
+      <tr><td>Motilal Oswal Nifty 500 Index Fund</td><td class="num" data-l="Expense ratio">0.23%</td><td class="num" data-l="Tracking error">0.06%*</td><td class="num" data-l="Tracking difference">—</td><td class="num" data-l="Fund size">₹3,484 cr</td></tr>
+      <tr><td>Axis Nifty 500 Index Fund</td><td class="num" data-l="Expense ratio">0.17%</td><td class="num" data-l="Tracking error">—</td><td class="num" data-l="Tracking difference">—</td><td class="num" data-l="Fund size">₹350 cr</td></tr>
+      <tr><td>SBI Nifty 500 Index Fund</td><td class="num" data-l="Expense ratio">0.34%</td><td class="num" data-l="Tracking error">—</td><td class="num" data-l="Tracking difference">—</td><td class="num" data-l="Fund size">₹813 cr</td></tr>
     </tbody>
   </table>
   <p class="src">Nifty 50 figures as of 17 Dec 2026; Nifty 500 expense ratios from AMFI disclosures Sep–Nov 2026 (*3-year tracking error). Since April 2026 funds disclose a base expense ratio plus statutory levies. Examples only, not recommendations.</p>
@@ -1173,6 +1256,69 @@ img,svg{max-width:100%}
     <li><span class="n">!</span><div><b>Before any of this</b><span>Clear costly debt, keep an emergency fund, hold term + health cover.</span></div></li>
   </ol>
 </section>
+
+<!-- ALL MAJOR INDEX FUNDS + COMPARE ACROSS AMCs -->
+<section id="funds">
+  <p class="kicker">All major index funds · Compare across AMCs</p>
+  <h2>Every major index,<br>side by side</h2>
+  <p class="lede">From the <b>Nifty 50</b> to the <b>Nifty Smallcap 250</b> — here are the main broad-market index funds available in India, across fund houses (AMCs). Filter by index, then tap <b>＋ Compare</b> on up to <b>4 funds</b> to see them side by side: Direct-plan fee and risk for every fund, plus fund size, tracking error/difference, minimum SIP and exit load where verified in this snapshot.</p>
+  <p class="lede" style="font-size:16px">The golden rule of comparing: <b>compare AMCs within the same index.</b> Two Nifty 50 funds hold the same 50 stocks, so the cheaper, tighter-tracking one wins. Two different indices are different baskets — that is an asset-allocation choice, not an AMC choice.</p>
+
+  <h2 style="margin-top:72px;font-size:clamp(30px,4.4vw,46px)">First, pick your index</h2>
+  <p class="lede">Tap any index to see its funds below. All equity index funds carry a <b>“Very High”</b> SEBI riskometer — the dots show <b>relative</b> volatility within equity: more dots, bigger swings.</p>
+  <div class="cat-grid" id="cat-grid"></div>
+
+  <div class="takeaway warn"><b>Watch the overlap —</b> these indices nest inside each other. <b>Nifty 100 = Nifty 50 + Nifty Next 50.</b> <b>Nifty 500</b> already contains the Nifty 100, Midcap 150 and Smallcap 250. <b>LargeMidcap 250</b> and <b>MidSmallcap 400</b> overlap heavily with a Nifty 500 fund. Holding a Nifty 500 fund <i>and</i> separate midcap + smallcap funds mostly buys the same companies twice — it only tilts you more towards smaller companies. For most beginners, <b>one</b> broad fund (Nifty 50, Nifty 500 or Total Market) as the core is enough; add Next 50 / Midcap / Smallcap only as a deliberate, small satellite you can hold through deep falls.</div>
+
+  <h2 style="margin-top:84px;font-size:clamp(30px,4.4vw,46px)">Browse &amp; compare funds</h2>
+  <p class="lede">Direct Plan · Growth only — never Regular (see <a href="#direct">why</a>). Snapshot: <b>30 November – 17 December 2026</b>.</p>
+
+  <div class="fund-tools">
+    <div class="chip-row" id="fund-chips" role="group" aria-label="Filter by index"></div>
+    <div class="tool-row">
+      <div><label for="fund-search">Search fund or AMC</label>
+        <input type="search" id="fund-search" placeholder="e.g. UTI, HDFC, Nippon…" autocomplete="off"></div>
+      <div><label for="fund-amc">Fund house (AMC)</label>
+        <select id="fund-amc"><option value="">All AMCs</option></select></div>
+      <div><label for="fund-sort">Sort by</label>
+        <select id="fund-sort">
+          <option value="fee">Lowest Direct fee</option>
+          <option value="aum">Largest fund size</option>
+          <option value="te">Lowest tracking error</option>
+          <option value="name">Fund name A–Z</option>
+        </select></div>
+    </div>
+    <p class="fund-count" id="fund-count" aria-live="polite"></p>
+  </div>
+
+  <div class="preset-row" aria-label="Ready-made comparisons">
+    <button type="button" data-preset="n50">Compare: Nifty 50 across AMCs</button>
+    <button type="button" data-preset="next50">Compare: Nifty Next 50</button>
+    <button type="button" data-preset="n500">Compare: Nifty 500</button>
+    <button type="button" data-preset="mid">Compare: Midcap 150</button>
+    <button type="button" data-preset="small">Compare: Smallcap 250</button>
+    <button type="button" data-preset="broad">Compare: one fund per broad index</button>
+  </div>
+
+  <div class="fund-grid" id="fund-grid"></div>
+
+  <div class="compare-tray" id="compare-tray">
+    <p class="tray-names" id="tray-names"></p>
+    <button type="button" class="tray-clear" id="tray-clear">Clear</button>
+    <a class="btn" href="#compare">View comparison ↓</a>
+  </div>
+
+  <div class="compare-panel" id="compare">
+    <h2 style="font-size:clamp(30px,4.4vw,46px)">Your comparison</h2>
+    <div id="compare-out"></div>
+    <div id="compare-insight"></div>
+  </div>
+
+  <p class="src">How to read this: <b>Direct TER</b> is the total yearly expense ratio of the Direct plan (base fee + brokerage/transaction costs + statutory levies, as disclosed since April 2026) — it is deducted daily from NAV. <b>Tracking error</b> is how steadily the fund follows its index (lower is better); <b>tracking difference</b>, where shown, is the actual 1-year gap vs the index, usually close to the fee. <b>Fund size (AUM)</b> covers all plans. “— / Not in snapshot / Check scheme” means that figure was not verified for this snapshot, not that it is zero — minimum SIPs for most index funds are ₹100–500, but the scheme document decides. Figures compiled 18 December 2026 from AMFI disclosures and AMC factsheets as reported for 30 Nov–17 Dec 2026; expense ratios and AUM change often, and a few funds are new and very small (flagged in their notes) — <b>always verify the latest TER, tracking data and minimums on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> or the AMC's official site before investing.</b> This is education and comparison, not a recommendation of any fund or AMC. Past returns of same-index funds differ mainly by fees, so they are deliberately not ranked here.</p>
+
+  <div class="takeaway"><b>How to choose between AMCs —</b> same index, then: <b>lowest Direct fee → low tracking error/difference → comfortable fund size</b> (hundreds of crores or more for a core holding) → simple exit load. Then invest in <b>Direct · Growth</b> via <a href="#invest">MF Central</a> and leave it alone.</div>
+</section>
+
 
 <!-- KYC FOR FIRST-TIME INVESTORS -->
 <section id="kyc">
@@ -1272,16 +1418,16 @@ img,svg{max-width:100%}
       <p>Large Nifty 50 fund (~₹25,667 cr), tracking error ~0.02%.</p>
       <a class="visit" href="https://www.hdfcfund.com" target="_blank" rel="noopener">Official site ↗</a></div>
     <div class="card"><span class="mono-name">motilaloswalmf.com</span><h3 style="margin-top:6px">Motilal Oswal Mutual Fund</h3>
-      <p>Nifty 50 plus one of the largest Nifty 500 funds (~₹3,126 cr, since 2019).</p>
+      <p>Nifty 50 plus one of the largest Nifty 500 funds (~₹3,484 cr, since 2019).</p>
       <a class="visit" href="https://www.motilaloswalmf.com" target="_blank" rel="noopener">Official site ↗</a></div>
     <div class="card"><span class="mono-name">mf.nipponindiaim.com</span><h3 style="margin-top:6px">Nippon India Mutual Fund</h3>
       <p>One of India's largest AMCs; Nifty 50 fund often among the cheapest.</p>
       <a class="visit" href="https://mf.nipponindiaim.com" target="_blank" rel="noopener">Official site ↗</a></div>
     <div class="card"><span class="mono-name">axismf.com</span><h3 style="margin-top:6px">Axis Mutual Fund</h3>
-      <p>Newer Nifty 500 fund (2024), low 0.17% fee, still small.</p>
+      <p>Newer Nifty 500 fund (2024), low 0.17% fee, ~₹350 cr.</p>
       <a class="visit" href="https://www.axismf.com" target="_blank" rel="noopener">Official site ↗</a></div>
     <div class="card"><span class="mono-name">sbimf.com</span><h3 style="margin-top:6px">SBI Mutual Fund</h3>
-      <p>India's largest AMC; Nifty 500 fund launched 2024 (~₹775 cr).</p>
+      <p>India's largest AMC; Nifty 500 fund launched 2024 (~₹813 cr).</p>
       <a class="visit" href="https://www.sbimf.com" target="_blank" rel="noopener">Official site ↗</a></div>
   </div>
 
@@ -1306,6 +1452,7 @@ img,svg{max-width:100%}
 <!-- FAQ -->
 <section id="faq" style="padding-bottom:10px">
   <h2>Common questions</h2>
+  <details><summary>Which index fund and AMC should I pick?</summary><p>First pick the <b>index</b> for your goal — Nifty 50 or Nifty 500 as a core for most beginners; Next 50, Midcap 150 and Smallcap 250 only as smaller satellites. Then, <b>within that same index</b>, compare AMCs on Direct-plan fee, tracking error and fund size. Use the <a href="#funds">all-funds comparison</a> — filter by index and tap Compare on up to 4 funds.</p></details>
   <details><summary>Is an index fund “safe”?</summary><p>No. It's fully in equities and can fall 30–50% in a crash. It removes manager and single-stock risk — not market risk.</p></details>
   <details><summary>SIP or lump sum?</summary><p>Lump sum earlier usually wins mathematically; SIP is easier to stick with. Either beats waiting for the “right time”.</p></details>
   <details><summary>Direct plan or Regular plan?</summary><p><b>Always Direct.</b> Both hold the identical portfolio; the Regular plan charges a higher fee because it pays distributor commission from your money every year. With a typical 0.22% gap you save about ₹220 a year on every ₹1 lakh in Direct — ₹1.51 lakh extra on a ₹5 lakh lumpsum and ₹2.06 lakh extra on a ₹10,000/month SIP over 20 years in our illustration. Check the scheme name says “Direct Plan — Growth” before paying. See <a href="#direct">Direct vs Regular</a>.</p></details>
@@ -1735,5 +1882,302 @@ function calcTax(){
 });
 calcTax();
 </script>
+<script>
+/* All major index funds + compare across AMCs (snapshot 30 Nov-17 Dec 2026) */
+(function(){
+  var CATS={
+    n50:{label:"Nifty 50",stocks:"50",unit:"giants",risk:3,role:"Core holding",desc:"India's 50 largest, most liquid companies — about 53% of the market. The default first index fund: cheapest fees, tightest tracking."},
+    sensex:{label:"BSE Sensex",stocks:"30",unit:"giants",risk:3,role:"Core alternative",desc:"BSE's 30 blue-chip companies. Almost the same basket as Nifty 50 — pick one of the two, not both."},
+    next50:{label:"Nifty Next 50",stocks:"50",unit:"next in line",risk:4,role:"Satellite",desc:"Companies ranked 51-100 — tomorrow's Nifty 50 candidates. No overlap with Nifty 50; together they make the Nifty 100. Bigger swings."},
+    n100:{label:"Nifty 100",stocks:"100",unit:"large-caps",risk:3,role:"Core holding",desc:"Nifty 50 + Next 50 in one fund. A single large-cap core without managing two SIPs."},
+    lm250:{label:"Nifty LargeMidcap 250",stocks:"250",unit:"large + mid",risk:4,role:"Core-plus",desc:"100 large-caps + 150 mid-caps, roughly half-half by design. More mid-cap kick than Nifty 500, no small-caps."},
+    n500:{label:"Nifty 500 / BSE 500",stocks:"500",unit:"companies",risk:3,role:"One-fund core",desc:"About 92% of India's free-float market: large + mid + small in market weights. The closest thing to owning the whole market in one fund."},
+    total:{label:"Total Market",stocks:"~750",unit:"companies",risk:4,role:"One-fund core",desc:"Nifty 500 plus ~250 micro-caps (or the BSE equivalent). The widest basket available — but these funds are new, small and pricier."},
+    mid150:{label:"Nifty Midcap 150",stocks:"150",unit:"mid-caps",risk:5,role:"Satellite only",desc:"Companies ranked 101-250. Higher long-run growth potential, much deeper falls. A satellite around a large/broad core, never the whole portfolio for most people."},
+    small250:{label:"Nifty Smallcap 250",stocks:"250",unit:"small-caps",risk:5,role:"Satellite only",desc:"Companies ranked 251-500. The most volatile broad index here — can fall 50%+ and stay down for years. Small allocation, long horizon only."},
+    ms400:{label:"Nifty MidSmallcap 400",stocks:"400",unit:"mid + small",risk:5,role:"Satellite only",desc:"Midcap 150 + Smallcap 250 with no large-caps at all. Pure smaller-company exposure; funds are brand new and tiny."},
+    intl:{label:"International (US)",stocks:"100-500",unit:"US companies",risk:4,role:"Diversifier",desc:"S&P 500 (broad US) and Nasdaq 100 (US tech-heavy) via Indian index funds/FoF. Adds currency and country diversification; tax treatment differs from Indian equity funds."}
+  };
+  /* n=name a=AMC c=category ter=Direct TER% reg=Regular TER% aum=Rs cr te=tracking error% td=tracking diff 1Y% sip=min SIP exit note */
+  var F=[
+    {n:"Navi Nifty 50 Index Fund",a:"Navi",c:"n50",ter:0.10,reg:0.34,aum:4602,te:0.03,td:-0.09,sip:100,exit:"Nil",note:"Lowest Direct fee in this list."},
+    {n:"Kotak Nifty 50 Index Fund",a:"Kotak Mahindra",c:"n50",ter:0.13,reg:0.39,aum:1240,te:0.06,td:-0.12,exit:"Nil"},
+    {n:"Bandhan Nifty 50 Index Fund",a:"Bandhan",c:"n50",ter:0.14,reg:0.64,aum:3153,te:0.03,td:-0.15,sip:100,exit:"Nil",note:"Long, tight tracking record."},
+    {n:"Nippon India Index Fund - Nifty 50 Plan",a:"Nippon India",c:"n50",ter:0.15,reg:0.48,aum:4198,te:0.03},
+    {n:"SBI Nifty Index Fund",a:"SBI",c:"n50",ter:0.23,reg:0.43,aum:15314,te:0.02,exit:"0.20% within 15 days"},
+    {n:"Motilal Oswal Nifty 50 Index Fund",a:"Motilal Oswal",c:"n50",ter:0.23,aum:1000,te:0.03},
+    {n:"UTI Nifty 50 Index Fund",a:"UTI",c:"n50",ter:0.22,reg:0.32,aum:32931,te:0.02,sip:100,exit:"Nil",note:"Largest Nifty 50 index fund."},
+    {n:"ICICI Prudential Nifty 50 Index Fund",a:"ICICI Prudential",c:"n50",ter:0.23,reg:0.44,aum:18878,te:0.03},
+    {n:"HDFC Nifty 50 Index Fund",a:"HDFC",c:"n50",ter:0.29,reg:0.44,aum:25667,te:0.02,note:"Second-largest; priciest of the big Nifty 50 funds."},
+
+    {n:"Axis BSE Sensex Index Fund",a:"Axis",c:"sensex",ter:0.19,aum:59,te:0.14,note:"Very small fund."},
+    {n:"Nippon India Index Fund - BSE Sensex Plan",a:"Nippon India",c:"sensex",ter:0.21,aum:1021,te:0.01},
+    {n:"ICICI Prudential BSE Sensex Index Fund",a:"ICICI Prudential",c:"sensex",ter:0.22,aum:2004,te:0.01},
+    {n:"UTI BSE Sensex Index Fund",a:"UTI",c:"sensex",ter:0.22,aum:214,te:0.01},
+    {n:"HDFC BSE Sensex Index Fund",a:"HDFC",c:"sensex",ter:0.23,aum:9352,te:0.03,note:"Largest Sensex index fund."},
+
+    {n:"Edelweiss Nifty Next 50 Index Fund",a:"Edelweiss",c:"next50",ter:0.24,aum:337},
+    {n:"Kotak Nifty Next 50 Index Fund",a:"Kotak Mahindra",c:"next50",ter:0.27,aum:1550},
+    {n:"DSP Nifty Next 50 Index Fund",a:"DSP",c:"next50",ter:0.37,reg:1.02,aum:1385},
+    {n:"HDFC Nifty Next 50 Index Fund",a:"HDFC",c:"next50",ter:0.38,reg:0.74,aum:2816,te:0.05},
+    {n:"ICICI Prudential Nifty Next 50 Index Fund",a:"ICICI Prudential",c:"next50",ter:0.39,reg:0.78,aum:10499,te:0.14,note:"Largest Next 50 fund by far."},
+    {n:"SBI Nifty Next 50 Index Fund",a:"SBI",c:"next50",ter:0.40,reg:0.78,aum:2302},
+    {n:"UTI Nifty Next 50 Index Fund",a:"UTI",c:"next50",ter:0.44,reg:0.90,aum:7937,te:0.04,note:"Tightest tracking here; higher fee."},
+
+    {n:"Bandhan Nifty 100 Index Fund",a:"Bandhan",c:"n100",ter:0.21,aum:309,te:0.02,td:-0.18},
+    {n:"Axis Nifty 100 Index Fund",a:"Axis",c:"n100",ter:0.25,aum:2282,te:0.03,td:-0.25,note:"Largest Nifty 100 fund."},
+    {n:"HDFC Nifty 100 Index Fund",a:"HDFC",c:"n100",ter:0.35,reg:0.81,aum:534,te:0.04,td:-0.35,sip:100,exit:"Nil"},
+
+    {n:"Edelweiss Nifty LargeMidcap 250 Index Fund",a:"Edelweiss",c:"lm250",ter:0.19,reg:0.89,aum:374},
+    {n:"HDFC Nifty LargeMidcap 250 Index Fund",a:"HDFC",c:"lm250",ter:0.27,reg:0.72,aum:510,te:0.04,td:-0.29,exit:"Nil",note:"Largest in this category."},
+    {n:"ICICI Prudential Nifty LargeMidcap 250 Index Fund",a:"ICICI Prudential",c:"lm250",ter:0.31,reg:0.81,aum:328},
+    {n:"Mirae Asset Nifty LargeMidcap 250 Index Fund",a:"Mirae Asset",c:"lm250",ter:0.41,reg:0.96,aum:38,te:0.06,td:-0.41,exit:"Nil",note:"Very small fund."},
+
+    {n:"Axis Nifty 500 Index Fund",a:"Axis",c:"n500",ter:0.17,reg:1.11,aum:350,te:0.19,exit:"0.25% within 15 days",note:"Cheapest Nifty 500 fund; tracking has been looser."},
+    {n:"Motilal Oswal Nifty 500 Index Fund",a:"Motilal Oswal",c:"n500",ter:0.23,reg:0.99,aum:3484,te:0.04,exit:"1% within 15 days",note:"Largest and oldest Nifty 500 fund (since 2019)."},
+    {n:"DSP Nifty 500 Index Fund",a:"DSP",c:"n500",ter:0.32,aum:19,te:0.13,note:"Brand new and tiny."},
+    {n:"SBI Nifty 500 Index Fund",a:"SBI",c:"n500",ter:0.34,reg:0.80,aum:813,te:0.03},
+    {n:"HDFC BSE 500 Index Fund",a:"HDFC",c:"n500",ter:0.35,reg:0.83,aum:359,exit:"Nil",note:"Tracks BSE 500, not Nifty 500 - a similar but different 500."},
+    {n:"ICICI Prudential Nifty 500 Index Fund",a:"ICICI Prudential",c:"n500",ter:0.44,aum:116,te:0.15,note:"Newer, smaller fund."},
+
+    {n:"Aditya Birla Sun Life BSE Total Market Index Fund",a:"Aditya Birla Sun Life",c:"total",ter:0.26,aum:81,note:"New fund; BSE total-market basket."},
+    {n:"Angel One Nifty Total Market Index Fund",a:"Angel One",c:"total",ter:0.32,aum:65,note:"Small fund."},
+    {n:"Mirae Asset Nifty Total Market Index Fund",a:"Mirae Asset",c:"total",ter:0.42,aum:39,note:"Very small fund."},
+    {n:"Groww Nifty Total Market Index Fund",a:"Groww",c:"total",ter:0.66,aum:395,note:"Largest Total Market fund, but pricey for an index fund."},
+    {n:"Bandhan Nifty Total Market Index Fund",a:"Bandhan",c:"total",ter:0.67,aum:47,note:"Small fund; high fee for passive."},
+
+    {n:"Tata Nifty Midcap 150 Index Fund",a:"Tata",c:"mid150",ter:0.26,aum:369},
+    {n:"HDFC Nifty Midcap 150 Index Fund",a:"HDFC",c:"mid150",ter:0.37,reg:0.85,aum:767},
+    {n:"ICICI Prudential Nifty Midcap 150 Index Fund",a:"ICICI Prudential",c:"mid150",ter:0.38,reg:1.10,aum:1339,te:0.05,td:-0.28,sip:100,exit:"Nil"},
+    {n:"Motilal Oswal Nifty Midcap 150 Index Fund",a:"Motilal Oswal",c:"mid150",ter:0.39,aum:4371,sip:500,exit:"1% within 15 days",note:"Largest Midcap 150 index fund."},
+    {n:"Nippon India Nifty Midcap 150 Index Fund",a:"Nippon India",c:"mid150",ter:0.41,reg:0.93,aum:2886},
+    {n:"DSP Nifty Midcap 150 Index Fund",a:"DSP",c:"mid150",ter:0.43},
+
+    {n:"HDFC Nifty Smallcap 250 Index Fund",a:"HDFC",c:"small250",ter:0.40,reg:0.87,aum:786,sip:100,exit:"Nil",note:"Cheapest Smallcap 250 fund here."},
+    {n:"Motilal Oswal Nifty Smallcap 250 Index Fund",a:"Motilal Oswal",c:"small250",ter:0.46,reg:1.15,aum:1261},
+    {n:"Nippon India Nifty Smallcap 250 Index Fund",a:"Nippon India",c:"small250",ter:0.47,reg:1.08,aum:3377,note:"Largest Smallcap 250 index fund."},
+    {n:"SBI Nifty Smallcap 250 Index Fund",a:"SBI",c:"small250",ter:0.48,aum:1759},
+
+    {n:"Navi Nifty MidSmallcap 400 Index Fund",a:"Navi",c:"ms400",ter:0.54,reg:1.42,aum:14,sip:100,exit:"Nil",note:"Launched Dec 2025 - tiny; no track record yet."},
+    {n:"Zerodha Nifty MidSmallcap400 50:50 Index Fund",a:"Zerodha",c:"ms400",ter:0.77,aum:20,note:"50:50 mid/small weighting (not market-cap); launched 2026, tiny."},
+
+    {n:"Motilal Oswal Nasdaq 100 Fund of Fund",a:"Motilal Oswal",c:"intl",ter:0.19,reg:0.47,aum:8257,note:"Fund-of-fund feeding its Nasdaq 100 ETF; US tech-heavy."},
+    {n:"ICICI Prudential Nasdaq 100 Index Fund",a:"ICICI Prudential",c:"intl",ter:0.63,aum:3229},
+    {n:"Motilal Oswal S&P 500 Index Fund",a:"Motilal Oswal",c:"intl",ter:0.64,aum:4205,sip:500,exit:"1% within 7 days",note:"Broad US market, 500 companies."}
+  ];
+  F.forEach(function(f,i){f.id=i;});
+  var selected=[]; /* fund ids, max 4 */
+  var activeCat="all";
+  var grid=document.getElementById("fund-grid");
+  if(!grid)return;
+  var chipsEl=document.getElementById("fund-chips"),
+      searchEl=document.getElementById("fund-search"),
+      amcEl=document.getElementById("fund-amc"),
+      sortEl=document.getElementById("fund-sort"),
+      countEl=document.getElementById("fund-count"),
+      tray=document.getElementById("compare-tray"),
+      trayNames=document.getElementById("tray-names"),
+      out=document.getElementById("compare-out"),
+      insight=document.getElementById("compare-insight");
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
+  function fmtAum(v){return v==null?"—":"₹"+v.toLocaleString("en-IN")+" cr";}
+  function fmtPct(v){return v==null?"—":v.toFixed(2)+"%";}
+  function dots(r){var h="";for(var i=1;i<=5;i++)h+='<i class="'+(i<=r?"on":"")+'"></i>';return h;}
+
+  /* category guide cards */
+  var catGrid=document.getElementById("cat-grid");
+  Object.keys(CATS).forEach(function(k){
+    var c=CATS[k],count=F.filter(function(f){return f.c===k;}).length;
+    var b=document.createElement("button");
+    b.type="button";b.className="card cat-card";b.setAttribute("data-cat",k);
+    b.innerHTML='<span class="tag">'+esc(c.role)+'</span><h3 style="margin-top:12px">'+esc(c.label)+'</h3>'+
+      '<p class="stocks">'+esc(c.stocks)+' <small>'+esc(c.unit)+'</small></p><p>'+esc(c.desc)+'</p>'+
+      '<p class="risk-dots">Very High risk · relative volatility '+dots(c.risk)+'</p>'+
+      '<p class="see">See '+count+' funds ↓</p>';
+    b.addEventListener("click",function(){setCat(k);document.getElementById("fund-grid").scrollIntoView({behavior:"smooth",block:"start"});});
+    catGrid.appendChild(b);
+  });
+
+  /* filter chips */
+  function chip(k,label){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip";b.textContent=label;b.setAttribute("data-cat",k);
+    b.setAttribute("aria-pressed",k===activeCat?"true":"false");
+    b.addEventListener("click",function(){setCat(k);});
+    chipsEl.appendChild(b);
+  }
+  chip("all","All indices ("+F.length+")");
+  Object.keys(CATS).forEach(function(k){chip(k,CATS[k].label);});
+  function setCat(k){
+    activeCat=k;
+    chipsEl.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===k?"true":"false");});
+    render();
+  }
+
+  /* AMC dropdown */
+  var amcs=[];F.forEach(function(f){if(amcs.indexOf(f.a)<0)amcs.push(f.a);});amcs.sort();
+  amcs.forEach(function(a){var o=document.createElement("option");o.value=a;o.textContent=a;amcEl.appendChild(o);});
+
+  function visible(){
+    var q=(searchEl.value||"").trim().toLowerCase(),amc=amcEl.value;
+    var list=F.filter(function(f){
+      if(activeCat!=="all"&&f.c!==activeCat)return false;
+      if(amc&&f.a!==amc)return false;
+      if(q&&(f.n+" "+f.a+" "+CATS[f.c].label).toLowerCase().indexOf(q)<0)return false;
+      return true;
+    });
+    var s=sortEl.value;
+    list.sort(function(x,y){
+      if(s==="aum")return (y.aum||0)-(x.aum||0);
+      if(s==="te")return (x.te==null?99:x.te)-(y.te==null?99:y.te);
+      if(s==="name")return x.n<y.n?-1:1;
+      return x.ter-y.ter;
+    });
+    return list;
+  }
+
+  function render(){
+    var list=visible();
+    countEl.innerHTML="Showing <b>"+list.length+"</b> of "+F.length+" funds"+
+      (activeCat!=="all"?" · <b>"+esc(CATS[activeCat].label)+"</b>":"")+
+      " · Direct Plan, Growth · snapshot 30 Nov–17 Dec 2026";
+    grid.innerHTML="";
+    if(!list.length){
+      grid.innerHTML='<div class="empty-compare" style="grid-column:1/-1"><b>No funds match.</b> Clear the search or pick another index / AMC.</div>';
+      return;
+    }
+    list.forEach(function(f){
+      var sel=selected.indexOf(f.id)>-1;
+      var card=document.createElement("article");
+      card.className="fund-card"+(sel?" selected":"");
+      card.innerHTML=
+        '<div><span class="tag">'+esc(CATS[f.c].label)+'</span></div>'+
+        '<h3>'+esc(f.n)+'</h3><p class="amc-name">'+esc(f.a)+' Mutual Fund · Direct · Growth</p>'+
+        '<div class="fund-fee"><b>'+f.ter.toFixed(2)+'%</b><span>Direct fee / year<br>≈ ₹'+Math.round(f.ter*1000)+' per ₹1 lakh / yr</span></div>'+
+        '<div class="fund-metrics">'+
+          '<div><span>Fund size</span><b>'+fmtAum(f.aum)+'</b></div>'+
+          '<div><span>Tracking error</span><b>'+fmtPct(f.te)+'</b></div>'+
+          '<div><span>Regular fee</span><b>'+fmtPct(f.reg)+'</b></div>'+
+          '<div><span>Min SIP</span><b>'+(f.sip?"₹"+f.sip.toLocaleString("en-IN"):"—")+'</b></div>'+
+        '</div>'+
+        '<p class="risk-dots">Very High risk · relative volatility '+dots(CATS[f.c].risk)+'</p>'+
+        (f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
+        '<div class="compare-btn"><button type="button" aria-pressed="'+sel+'" '+
+          ((!sel&&selected.length>=4)?"disabled":"")+'>'+
+          (sel?"✓ In comparison — tap to remove":(selected.length>=4?"Comparison full (4 max)":"＋ Compare"))+
+        '</button></div>';
+      card.querySelector("button").addEventListener("click",function(){toggle(f.id);});
+      grid.appendChild(card);
+    });
+  }
+
+  function toggle(id){
+    var i=selected.indexOf(id);
+    if(i>-1)selected.splice(i,1);
+    else if(selected.length<4)selected.push(id);
+    render();renderCompare();
+  }
+
+  function bestId(list,key,lowest){
+    var best=null,bv=null;
+    list.forEach(function(f){
+      var v=f[key];if(v==null)return;
+      if(bv===null||(lowest?v<bv:v>bv)){bv=v;best=f.id;}
+    });
+    return best;
+  }
+
+  function renderCompare(){
+    var list=selected.map(function(id){return F[id];});
+    if(list.length){
+      tray.classList.add("show");
+      trayNames.innerHTML="<b>"+list.length+" of 4:</b> "+list.map(function(f){return esc(f.a+" "+CATS[f.c].label);}).join(" · ");
+    }else tray.classList.remove("show");
+
+    if(list.length<2){
+      out.innerHTML='<div class="empty-compare"><b>Pick at least 2 funds above</b> — ideally the same index from different AMCs — or tap a ready-made comparison. They will appear here side by side with the lowest fee, tightest tracking and largest fund highlighted.</div>';
+      insight.innerHTML="";
+      return;
+    }
+    var bFee=bestId(list,"ter",true),bAum=bestId(list,"aum",false),bTe=bestId(list,"te",true);
+    function row(label,val,best){
+      return '<div class="cmp-row"><span>'+label+'</span><b>'+val+(best?'<span class="best">BEST</span>':'')+'</b></div>';
+    }
+    var html='<div class="compare-grid c'+list.length+'">';
+    list.forEach(function(f){
+      html+='<article class="cmp-card"><span class="tag">'+esc(CATS[f.c].label)+'</span>'+
+        '<h3>'+esc(f.n)+'</h3><p class="amc-name" style="font-size:13px;color:#76828f;margin-top:4px">'+esc(f.a)+' Mutual Fund</p>'+
+        '<div style="margin-top:14px">'+
+        row("Direct fee (TER)",f.ter.toFixed(2)+"% / yr",f.id===bFee&&list.length>1)+
+        row("Cost per ₹1 lakh / yr","₹"+Math.round(f.ter*1000).toLocaleString("en-IN"),false)+
+        row("Regular fee (avoid)",fmtPct(f.reg),false)+
+        row("Tracking error (1Y)",f.te==null?"Not in snapshot":fmtPct(f.te),f.id===bTe)+
+        row("Tracking difference (1Y)",f.td==null?"Not in snapshot":f.td.toFixed(2)+"%",false)+
+        row("Fund size (AUM)",fmtAum(f.aum),f.id===bAum)+
+        row("Minimum SIP",f.sip?"₹"+f.sip.toLocaleString("en-IN"):"Check scheme (often ₹100–500)",false)+
+        row("Exit load",f.exit?esc(f.exit):"Check scheme document",false)+
+        row("Risk","Very High · "+"●".repeat(CATS[f.c].risk)+"○".repeat(5-CATS[f.c].risk),false)+
+        row("Role",esc(CATS[f.c].role),false)+
+        '</div>'+(f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
+        '<button type="button" class="cmp-remove" data-remove="'+f.id+'">Remove</button></article>';
+    });
+    html+='</div>';
+    out.innerHTML=html;
+    out.querySelectorAll("[data-remove]").forEach(function(b){
+      b.addEventListener("click",function(){toggle(+b.getAttribute("data-remove"));});
+    });
+
+    /* insight */
+    var sorted=list.slice().sort(function(x,y){return x.ter-y.ter;});
+    var cheap=sorted[0],pricey=sorted[sorted.length-1],gap=pricey.ter-cheap.ter;
+    var cats={};list.forEach(function(f){cats[f.c]=1;});
+    var sameIndex=Object.keys(cats).length===1;
+    var msg="";
+    if(sameIndex){
+      msg="<b>Same index, clean AMC comparison —</b> all hold the "+esc(CATS[cheap.c].label)+" basket. "+
+        "<b>"+esc(cheap.n)+"</b> is cheapest at "+cheap.ter.toFixed(2)+"% vs "+pricey.ter.toFixed(2)+"% for "+esc(pricey.n)+
+        " — a saving of about <b>₹"+Math.round(gap*1000).toLocaleString("en-IN")+" a year on every ₹1 lakh</b>.";
+      if(gap>0&&typeof series==="function"){
+        var a=series(10000,20,11-cheap.ter),b=series(10000,20,11-pricey.ter);
+        var diff=a[a.length-1]-b[b.length-1];
+        msg+=" On a ₹10,000/month SIP for 20 years at an assumed 11% before fees, that fee gap alone is worth roughly <b>"+inrShort(diff)+"</b>.";
+      }
+      msg+=" Check tracking error and fund size too — the cheapest fund should also track tightly.";
+    }else{
+      msg="<b>Different indices — read with care.</b> These are different baskets with different risk (see the volatility dots), and they overlap: broader indices already contain the narrower ones. "+
+        "Fee-wise, <b>"+esc(cheap.n)+"</b> ("+esc(CATS[cheap.c].label)+", "+cheap.ter.toFixed(2)+"%) is cheapest and <b>"+esc(pricey.n)+"</b> ("+esc(CATS[pricey.c].label)+", "+pricey.ter.toFixed(2)+"%) priciest — but choose the <b>index first</b> for your goal and risk, then the cheapest tight-tracking AMC within it.";
+    }
+    insight.innerHTML='<div class="takeaway" style="text-align:left">'+msg+'</div>';
+  }
+
+  /* presets: pick by exact fund name */
+  function byName(n){for(var i=0;i<F.length;i++)if(F[i].n===n)return F[i].id;return null;}
+  var PRESETS={
+    n50:["Navi Nifty 50 Index Fund","Nippon India Index Fund - Nifty 50 Plan","UTI Nifty 50 Index Fund","HDFC Nifty 50 Index Fund"],
+    next50:["Kotak Nifty Next 50 Index Fund","HDFC Nifty Next 50 Index Fund","ICICI Prudential Nifty Next 50 Index Fund","UTI Nifty Next 50 Index Fund"],
+    n500:["Axis Nifty 500 Index Fund","Motilal Oswal Nifty 500 Index Fund","SBI Nifty 500 Index Fund","HDFC BSE 500 Index Fund"],
+    mid:["Tata Nifty Midcap 150 Index Fund","ICICI Prudential Nifty Midcap 150 Index Fund","Motilal Oswal Nifty Midcap 150 Index Fund","Nippon India Nifty Midcap 150 Index Fund"],
+    small:["HDFC Nifty Smallcap 250 Index Fund","Motilal Oswal Nifty Smallcap 250 Index Fund","Nippon India Nifty Smallcap 250 Index Fund","SBI Nifty Smallcap 250 Index Fund"],
+    broad:["UTI Nifty 50 Index Fund","ICICI Prudential Nifty Next 50 Index Fund","Motilal Oswal Nifty 500 Index Fund","Nippon India Nifty Smallcap 250 Index Fund"]
+  };
+  document.querySelectorAll("[data-preset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      selected=PRESETS[b.getAttribute("data-preset")].map(byName).filter(function(x){return x!==null;});
+      render();renderCompare();
+      document.getElementById("compare").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  document.getElementById("tray-clear").addEventListener("click",function(){selected=[];render();renderCompare();});
+  searchEl.addEventListener("input",render);
+  amcEl.addEventListener("change",render);
+  sortEl.addEventListener("change",render);
+
+  /* sensible default comparison so the section is useful on arrival */
+  selected=PRESETS.n50.map(byName).filter(function(x){return x!==null;});
+  render();renderCompare();
+})();
+</script>
+
 </body>
 </html>
