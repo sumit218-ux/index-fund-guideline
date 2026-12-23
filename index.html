@@ -765,6 +765,8 @@ img,svg{max-width:100%}
 .fund-more{display:flex;justify-content:center;margin-top:24px}
 .fund-more[hidden]{display:none}
 .fund-more button{cursor:pointer;min-height:50px}
+.fund-metrics .nav{grid-column:1/-1}
+.fund-metrics .nav small{font-size:12.5px;font-weight:500;color:var(--muted)}
 .fund-note{font-size:13.5px;color:var(--muted);margin-top:14px}
 .compare-btn{margin-top:auto;padding-top:18px}
 .compare-btn button{width:100%;min-height:50px;border-radius:999px;border:1px solid var(--line-strong);
@@ -1535,7 +1537,7 @@ img,svg{max-width:100%}
     <div id="compare-insight"></div>
   </div>
 
-  <p class="src">How to read this: <b>Direct TER</b> is the total yearly expense ratio of the Direct plan (base fee + brokerage/transaction costs + statutory levies, as disclosed since April 2026) — it is deducted daily from NAV. <b>Tracking error</b> is how steadily the fund follows its index (lower is better); <b>tracking difference</b>, where shown, is the actual 1-year gap vs the index, usually close to the fee. <b>Fund size (AUM)</b> covers all plans. “— / Not in snapshot / Check scheme” means that figure was not verified for this snapshot, not that it is zero — minimum SIPs for most index funds are ₹100–500, but the scheme document decides. Figures compiled 18 December 2026 from AMFI disclosures and AMC factsheets as reported for 30 Nov–17 Dec 2026; expense ratios and AUM change often, and a few funds are new and very small (flagged in their notes) — <b>always verify the latest TER, tracking data and minimums on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> or the AMC's official site before investing.</b> This is education and comparison, not a recommendation of any fund or AMC. Past returns of same-index funds differ mainly by fees, so they are deliberately not ranked here.</p>
+  <p class="src">How to read this: <b>Latest NAV</b> is the price of one unit, from AMFI's daily file — a lower NAV does not make a fund cheaper or better. <b>Direct TER</b> is the total yearly expense ratio of the Direct plan (base fee + brokerage/transaction costs + statutory levies, as disclosed since April 2026) — it is deducted daily from NAV. <b>Tracking error</b> is how steadily the fund follows its index (lower is better); <b>tracking difference</b>, where shown, is the actual 1-year gap vs the index, usually close to the fee. <b>Fund size (AUM)</b> covers all plans. “— / Not in snapshot / Check scheme” means that figure was not verified for this snapshot, not that it is zero — minimum SIPs for most index funds are ₹100–500, but the scheme document decides. Figures compiled 18 December 2026 from AMFI disclosures and AMC factsheets as reported for 30 Nov–17 Dec 2026; expense ratios and AUM change often, and a few funds are new and very small (flagged in their notes) — <b>always verify the latest TER, tracking data and minimums on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> or the AMC's official site before investing.</b> This is education and comparison, not a recommendation of any fund or AMC. Past returns of same-index funds differ mainly by fees, so they are deliberately not ranked here.</p>
 
   <div class="takeaway"><b>How to choose between AMCs —</b> same index, then: <b>lowest Direct fee → low tracking error/difference → comfortable fund size</b> (hundreds of crores or more for a core holding) → simple exit load. Then invest in <b>Direct · Growth</b> via <a href="#invest">MF Central</a> and leave it alone.</div>
 </section>
@@ -2331,6 +2333,12 @@ calcTax();
   function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
   function fmtAum(v){return v==null?"—":"₹"+v.toLocaleString("en-IN")+" cr";}
   function fmtPct(v){return v==null?"—":v.toFixed(2)+"%";}
+  /* latest NAVs: nav.json is refreshed daily by scripts/update_nav.py; without it the page simply shows no NAV */
+  function fmtNav(f){
+    if(!f.nav)return "";
+    var d=new Date(f.nav.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+    return "₹"+f.nav.nav.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" <small>· "+d+"</small>";
+  }
   function dots(r){var h="";for(var i=1;i<=5;i++)h+='<i class="'+(i<=r?"on":"")+'"></i>';return h;}
 
   /* category guide cards */
@@ -2430,6 +2438,7 @@ calcTax();
           '<div><span>Tracking error</span><b>'+fmtPct(f.te)+'</b></div>'+
           '<div><span>Regular fee</span><b>'+fmtPct(f.reg)+'</b></div>'+
           '<div><span>Min SIP</span><b>'+(f.sip?"₹"+f.sip.toLocaleString("en-IN"):"—")+'</b></div>'+
+          (f.nav?'<div class="nav"><span>Latest NAV</span><b>'+fmtNav(f)+'</b></div>':'')+
         '</div>'+
         '<p class="risk-dots">Very High risk · relative volatility '+dots(CATS[f.c].risk)+'</p>'+
         (f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
@@ -2510,6 +2519,7 @@ calcTax();
         row("Tracking error (1Y)",f.te==null?"Not in snapshot":fmtPct(f.te),f.te!=null&&f.te===bTe)+
         row("Tracking difference (1Y)",f.td==null?"Not in snapshot":f.td.toFixed(2)+"%",false)+
         row("Fund size (AUM)",fmtAum(f.aum),f.aum!=null&&f.aum===bAum)+
+        (f.nav?row("Latest NAV",fmtNav(f),false):"")+
         row("Minimum SIP",f.sip?"₹"+f.sip.toLocaleString("en-IN"):"Check scheme (often ₹100–500)",false)+
         row("Exit load",f.exit?esc(f.exit):"Check scheme document",false)+
         row("Risk","Very High · "+"●".repeat(CATS[f.c].risk)+"○".repeat(5-CATS[f.c].risk),false)+
@@ -2571,6 +2581,12 @@ calcTax();
   /* sensible default comparison so the section is useful on arrival */
   selected=PRESETS.n50.map(byName).filter(function(x){return x!==null;});
   render();renderCompare();
+
+  fetch("nav.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.funds)return;
+    F.forEach(function(f){f.nav=d.funds[f.n]||null;});
+    draw();drawCompare();
+  }).catch(function(){});
 })();
 </script>
 
