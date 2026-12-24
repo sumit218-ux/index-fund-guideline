@@ -1,16 +1,16 @@
 /* All major index funds + compare across AMCs (fees: AMFI 18-21 Dec 2026; other figures: 30 Nov-17 Dec 2026) */
 (function(){
   var CATS={
-    n50:{label:"Nifty 50",stocks:"50",unit:"giants",risk:3,role:"Core holding",desc:"India's 50 largest, most liquid companies — about 53% of the market. The default first index fund: cheapest fees, tightest tracking."},
-    sensex:{label:"BSE Sensex",stocks:"30",unit:"giants",risk:3,role:"Core alternative",desc:"BSE's 30 blue-chip companies. Almost the same basket as Nifty 50 — pick one of the two, not both."},
-    next50:{label:"Nifty Next 50",stocks:"50",unit:"next in line",risk:4,role:"Satellite",desc:"Companies ranked 51-100 — tomorrow's Nifty 50 candidates. No overlap with Nifty 50; together they make the Nifty 100. Bigger swings."},
-    n100:{label:"Nifty 100",stocks:"100",unit:"large-caps",risk:3,role:"Core holding",desc:"Nifty 50 + Next 50 in one fund. A single large-cap core without managing two SIPs."},
-    lm250:{label:"Nifty LargeMidcap 250",stocks:"250",unit:"large + mid",risk:4,role:"Core-plus",desc:"100 large-caps + 150 mid-caps, roughly half-half by design. More mid-cap kick than Nifty 500, no small-caps."},
-    n500:{label:"Nifty 500 / BSE 500",stocks:"500",unit:"companies",risk:3,role:"One-fund core",desc:"About 92% of India's free-float market: large + mid + small in market weights. The closest thing to owning the whole market in one fund."},
-    total:{label:"Total Market",stocks:"~750",unit:"companies",risk:4,role:"One-fund core",desc:"Nifty 500 plus ~250 micro-caps (or the BSE equivalent). The widest basket available — but these funds are new, small and pricier."},
-    mid150:{label:"Nifty Midcap 150",stocks:"150",unit:"mid-caps",risk:5,role:"Satellite only",desc:"Companies ranked 101-250. Higher long-run growth potential, much deeper falls. A satellite around a large/broad core, never the whole portfolio for most people."},
-    small250:{label:"Nifty Smallcap 250",stocks:"250",unit:"small-caps",risk:5,role:"Satellite only",desc:"Companies ranked 251-500. The most volatile broad index here — can fall 50%+ and stay down for years. Small allocation, long horizon only."},
-    ms400:{label:"Nifty MidSmallcap 400",stocks:"400",unit:"mid + small",risk:5,role:"Satellite only",desc:"Midcap 150 + Smallcap 250 with no large-caps at all. Pure smaller-company exposure; funds are brand new and tiny."},
+    n50:{label:"Nifty 50",stocks:"50",unit:"giants",risk:3,role:"Broad, large-cap",desc:"India's 50 largest, most liquid companies — about 53% of the market. Usually the lowest fees and tightest tracking."},
+    sensex:{label:"BSE Sensex",stocks:"30",unit:"giants",risk:3,role:"Broad, large-cap",desc:"BSE's 30 blue-chip companies. Almost the same basket as Nifty 50 — holding both mostly repeats the same stocks."},
+    next50:{label:"Nifty Next 50",stocks:"50",unit:"next in line",risk:4,role:"Narrower, large-cap",desc:"Companies ranked 51-100 — many are future Nifty 50 candidates. No overlap with Nifty 50; together they make the Nifty 100. Bigger swings."},
+    n100:{label:"Nifty 100",stocks:"100",unit:"large-caps",risk:3,role:"Broad, large-cap",desc:"Nifty 50 + Next 50 in one fund. Covers all the large-caps with one SIP."},
+    lm250:{label:"Nifty LargeMidcap 250",stocks:"250",unit:"large + mid",risk:4,role:"Broad, large + mid",desc:"100 large-caps + 150 mid-caps, roughly half-half by design. More mid-cap weight than Nifty 500, no small-caps."},
+    n500:{label:"Nifty 500 / BSE 500",stocks:"500",unit:"companies",risk:3,role:"Broad, whole market",desc:"About 92% of India's free-float market: large + mid + small in market weights. The closest thing to owning the whole market in one fund."},
+    total:{label:"Total Market",stocks:"~750",unit:"companies",risk:4,role:"Broad, whole market",desc:"Nifty 500 plus ~250 micro-caps (or the BSE equivalent). The widest basket available — but these funds are new, small and pricier."},
+    mid150:{label:"Nifty Midcap 150",stocks:"150",unit:"mid-caps",risk:5,role:"Narrower, higher swings",desc:"Companies ranked 101-250. Faster growth at times, with much deeper falls than large-caps."},
+    small250:{label:"Nifty Smallcap 250",stocks:"250",unit:"small-caps",risk:5,role:"Narrower, higher swings",desc:"Companies ranked 251-500. The most volatile broad index here — can fall 50%+ and stay down for years."},
+    ms400:{label:"Nifty MidSmallcap 400",stocks:"400",unit:"mid + small",risk:5,role:"Narrower, higher swings",desc:"Midcap 150 + Smallcap 250 with no large-caps at all. Pure smaller-company exposure; funds are brand new and tiny."},
     intl:{label:"International (US)",stocks:"100-500",unit:"US companies",risk:4,role:"Diversifier",desc:"S&P 500 (broad US) and Nasdaq 100 (US tech-heavy) via Indian index funds/FoF. Adds currency and country diversification; tax treatment differs from Indian equity funds."}
   };
   /* n=name a=AMC c=category ter=Direct TER% reg=Regular TER% aum=Rs cr te=tracking error% td=tracking diff 1Y% sip=min SIP exit note */
@@ -101,12 +101,6 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
   function fmtAum(v){return v==null?"—":"₹"+v.toLocaleString("en-IN")+" cr";}
   function fmtPct(v){return v==null?"—":v.toFixed(2)+"%";}
-  /* latest NAVs: nav.json is refreshed daily by scripts/update_nav.py; without it the page simply shows no NAV */
-  function fmtNav(f){
-    if(!f.nav)return "";
-    var d=new Date(f.nav.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-    return "₹"+f.nav.nav.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" <small>· "+d+"</small>";
-  }
   function dots(r){var h="";for(var i=1;i<=5;i++)h+='<i class="'+(i<=r?"on":"")+'"></i>';return h;}
 
   /* category guide cards */
@@ -206,7 +200,6 @@
           '<div><span>Tracking error</span><b>'+fmtPct(f.te)+'</b></div>'+
           '<div><span>Regular fee</span><b>'+fmtPct(f.reg)+'</b></div>'+
           '<div><span>Min SIP</span><b>'+(f.sip?"₹"+f.sip.toLocaleString("en-IN"):"—")+'</b></div>'+
-          (f.nav?'<div class="nav"><span>Latest NAV</span><b>'+fmtNav(f)+'</b></div>':'')+
         '</div>'+
         '<p class="risk-dots">Very High risk · relative volatility '+dots(CATS[f.c].risk)+'</p>'+
         (f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
@@ -283,15 +276,14 @@
         '<div style="margin-top:14px">'+
         row("Direct fee (TER)",f.ter.toFixed(2)+"% / yr",f.ter===bFee)+
         row("Cost per ₹1 lakh / yr","₹"+Math.round(f.ter*1000).toLocaleString("en-IN"),false)+
-        row("Regular fee (avoid)",fmtPct(f.reg),false)+
+        row("Regular fee",fmtPct(f.reg),false)+
         row("Tracking error (1Y)",f.te==null?"Not in snapshot":fmtPct(f.te),f.te!=null&&f.te===bTe)+
         row("Tracking difference (1Y)",f.td==null?"Not in snapshot":f.td.toFixed(2)+"%",false)+
         row("Fund size (AUM)",fmtAum(f.aum),f.aum!=null&&f.aum===bAum)+
-        (f.nav?row("Latest NAV",fmtNav(f),false):"")+
         row("Minimum SIP",f.sip?"₹"+f.sip.toLocaleString("en-IN"):"Check scheme (often ₹100–500)",false)+
         row("Exit load",f.exit?esc(f.exit):"Check scheme document",false)+
         row("Risk","Very High · "+"●".repeat(CATS[f.c].risk)+"○".repeat(5-CATS[f.c].risk),false)+
-        row("Role",esc(CATS[f.c].role),false)+
+        row("Type",esc(CATS[f.c].role),false)+
         '</div>'+(f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
         '<button type="button" class="cmp-remove" data-remove="'+f.id+'">Remove</button></article>';
     });
@@ -316,10 +308,10 @@
         var diff=a[a.length-1]-b[b.length-1];
         msg+=" On a ₹10,000/month SIP for 20 years at an assumed 11% before fees, that fee gap alone is worth roughly <b>"+inrShort(diff)+"</b>.";
       }
-      msg+=" Check tracking error and fund size too — the cheapest fund should also track tightly.";
+      msg+=" Check tracking error and fund size too — a low fee matters less if a fund tracks loosely.";
     }else{
       msg="<b>Different indices — read with care.</b> These are different baskets with different risk (see the volatility dots), and they overlap: broader indices already contain the narrower ones. "+
-        "Fee-wise, <b>"+esc(cheap.n)+"</b> ("+esc(CATS[cheap.c].label)+", "+cheap.ter.toFixed(2)+"%) is cheapest and <b>"+esc(pricey.n)+"</b> ("+esc(CATS[pricey.c].label)+", "+pricey.ter.toFixed(2)+"%) priciest — but choose the <b>index first</b> for your goal and risk, then the cheapest tight-tracking AMC within it.";
+        "Fee-wise, <b>"+esc(cheap.n)+"</b> ("+esc(CATS[cheap.c].label)+", "+cheap.ter.toFixed(2)+"%) is cheapest and <b>"+esc(pricey.n)+"</b> ("+esc(CATS[pricey.c].label)+", "+pricey.ter.toFixed(2)+"%) priciest — but the choice of <b>index</b> affects risk and return far more than the fee does.";
     }
     insight.innerHTML='<div class="takeaway" style="text-align:left">'+msg+'</div>';
   }
@@ -349,10 +341,4 @@
   /* sensible default comparison so the section is useful on arrival */
   selected=PRESETS.n50.map(byName).filter(function(x){return x!==null;});
   render();renderCompare();
-
-  fetch("/nav.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
-    if(!d||!d.funds)return;
-    F.forEach(function(f){f.nav=d.funds[f.n]||null;});
-    draw();drawCompare();
-  }).catch(function(){});
 })();
