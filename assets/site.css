@@ -253,7 +253,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--violet);bo
 .name-check .no .mark{background:rgba(240,180,156,.16);color:#f0a58c;border:1px solid rgba(240,180,156,.4)}
 .name-check b{color:#fff;display:block;font-size:15.5px}
 .name-check span{color:var(--muted);font-size:13.5px}
-.name-check .no b{color:#f3c4ae;text-decoration:line-through;text-decoration-thickness:1.5px}
+.name-check .no b{color:#f3c4ae;}
 .dr-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
 .dr-panel{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:20px}
 .dr-panel h3{font-size:17px}
@@ -636,7 +636,6 @@ img,svg{max-width:100%}
 .fund-more{display:flex;justify-content:center;margin-top:24px}
 .fund-more[hidden]{display:none}
 .fund-more button{cursor:pointer;min-height:50px}
-.fund-metrics .nav{grid-column:1/-1}
 /* trailing returns: bars grow from the baseline when first seen */
 .tr-head{font-size:clamp(24px,3vw,32px);text-align:center;margin-top:56px}
 .tr-head + .lede{margin-bottom:0}
@@ -650,7 +649,6 @@ img,svg{max-width:100%}
 html.js-anim .tr-chart:not(.on) i{height:0}
 html.anim-fallback .tr-chart:not(.on) i{height:var(--h)}
 @media (hover:hover){.tr-chart:hover .tr-bars{opacity:.45}.tr-chart .tr-g:hover .tr-bars{opacity:1}}
-.fund-metrics .nav small{font-size:12.5px;font-weight:500;color:var(--muted)}
 .fund-note{font-size:13.5px;color:var(--muted);margin-top:14px}
 .compare-btn{margin-top:auto;padding-top:18px}
 .compare-btn button{width:100%;min-height:50px;border-radius:999px;border:1px solid var(--line-strong);

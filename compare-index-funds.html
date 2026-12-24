@@ -38,7 +38,7 @@
    "isPartOf": {
     "@id": "https://indexdost.vercel.app/#website"
    },
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Person",
     "name": "Sumit Kumar Nag",
@@ -90,16 +90,16 @@
   <p class="kicker">All major index funds · Compare across AMCs</p>
   <h1 class="page-h1">Compare index funds in India</h1>
   <p class="lede">From the <b>Nifty 50</b> to the <b>Nifty Smallcap 250</b> — here are the main broad-market index funds available in India, across fund houses (AMCs). Filter by index, then tap <b>＋ Compare</b> on up to <b>4 funds</b> to see them side by side: Direct-plan fee and risk for every fund, plus fund size, tracking error/difference, minimum SIP and exit load where verified in this snapshot.</p>
-  <p class="lede" style="font-size:16px">The golden rule of comparing: <b>compare AMCs within the same index.</b> Two Nifty 50 funds hold the same 50 stocks, so the cheaper, tighter-tracking one wins. Two different indices are different baskets — that is an asset-allocation choice, not an AMC choice.</p>
+  <p class="lede" style="font-size:16px">The fairest comparison is between <b>AMCs within the same index.</b> Two Nifty 50 funds hold the same 50 stocks, so fee and tracking explain most of the difference. Two different indices are different baskets — that is an asset-allocation choice, not an AMC choice.</p>
 
   <h2 style="margin-top:72px;font-size:clamp(30px,4.4vw,46px)">First, pick your index</h2>
   <p class="lede">Tap any index to see its funds below. All equity index funds carry a <b>“Very High”</b> SEBI riskometer — the dots show <b>relative</b> volatility within equity: more dots, bigger swings.</p>
   <div class="cat-grid" id="cat-grid"></div>
 
-  <div class="takeaway warn"><b>Watch the overlap —</b> these indices nest inside each other. <b>Nifty 100 = Nifty 50 + Nifty Next 50.</b> <b>Nifty 500</b> already contains the Nifty 100, Midcap 150 and Smallcap 250. <b>LargeMidcap 250</b> and <b>MidSmallcap 400</b> overlap heavily with a Nifty 500 fund. Holding a Nifty 500 fund <i>and</i> separate midcap + smallcap funds mostly buys the same companies twice — it only tilts you more towards smaller companies. For most beginners, <b>one</b> broad fund (Nifty 50, Nifty 500 or Total Market) as the core is enough; add Next 50 / Midcap / Smallcap only as a deliberate, small satellite you can hold through deep falls.</div>
+  <div class="takeaway warn"><b>Watch the overlap —</b> these indices nest inside each other. <b>Nifty 100 = Nifty 50 + Nifty Next 50.</b> <b>Nifty 500</b> already contains the Nifty 100, Midcap 150 and Smallcap 250. <b>LargeMidcap 250</b> and <b>MidSmallcap 400</b> overlap heavily with a Nifty 500 fund. Holding a Nifty 500 fund <i>and</i> separate midcap + smallcap funds mostly buys the same companies twice — it only tilts you more towards smaller companies. A single broad fund (Nifty 50, Nifty 500 or Total Market) already spreads money across many companies. Next 50, Midcap and Smallcap funds swing more and have had deeper falls.</div>
 
   <h2 style="margin-top:84px;font-size:clamp(30px,4.4vw,46px)">Browse &amp; compare funds</h2>
-  <p class="lede">Direct Plan · Growth only — never Regular (see <a href="/regular-to-direct-savings-calculator">why</a>). Fees: <b>AMFI, 18–21 December 2026</b>. Other figures: <b>30 November – 17 December 2026</b>.</p>
+  <p class="lede">Direct Plan · Growth only, with the Regular fee shown for comparison (see <a href="/regular-to-direct-savings-calculator">why</a>). Fees: <b>AMFI, 18–21 December 2026</b>. Other figures: <b>30 November – 17 December 2026</b>.</p>
 
   <div class="fund-tools">
     <div class="chip-row" id="fund-chips" role="group" aria-label="Filter by index"></div>
@@ -143,9 +143,9 @@
     <div id="compare-insight"></div>
   </div>
 
-  <p class="src">How to read this: <b>Latest NAV</b> is the price of one unit, from AMFI's daily file — a lower NAV does not make a fund cheaper or better. <b>Direct TER</b> is the total yearly expense ratio of the Direct plan (base fee + brokerage/transaction costs + statutory levies, as disclosed since April 2026) — it is deducted daily from NAV. <b>Tracking error</b> is how steadily the fund follows its index (lower is better); <b>tracking difference</b>, where shown, is the actual 1-year gap vs the index, usually close to the fee. <b>Fund size (AUM)</b> covers all plans. “— / Not in snapshot / Check scheme” means that figure was not verified for this snapshot, not that it is zero — minimum SIPs for most index funds are ₹100–500, but the scheme document decides. Figures compiled 18 December 2026 from AMFI disclosures and AMC factsheets as reported for 30 Nov–17 Dec 2026; expense ratios and AUM change often, and a few funds are new and very small (flagged in their notes) — <b>always verify the latest TER, tracking data and minimums on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> or the AMC's official site before investing.</b> This is education and comparison, not a recommendation of any fund or AMC. Past returns of same-index funds differ mainly by fees, so they are deliberately not ranked here.</p>
+  <p class="src">How to read this: <b>Direct TER</b> is the total yearly expense ratio of the Direct plan (base fee + brokerage/transaction costs + statutory levies, as disclosed since April 2026) — it is deducted daily from NAV. <b>Tracking error</b> is how steadily the fund follows its index (lower is better); <b>tracking difference</b>, where shown, is the actual 1-year gap vs the index, usually close to the fee. <b>Fund size (AUM)</b> covers all plans. “— / Not in snapshot / Check scheme” means that figure was not verified for this snapshot, not that it is zero — minimum SIPs for most index funds are ₹100–500, but the scheme document decides. Figures compiled 18 December 2026 from AMFI disclosures and AMC factsheets as reported for 30 Nov–17 Dec 2026; expense ratios and AUM change often, and a few funds are new and very small (flagged in their notes) — <b>always verify the latest TER, tracking data and minimums on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> or the AMC's official site before investing.</b> This is education and comparison, not a recommendation of any fund or AMC. Past returns of same-index funds differ mainly by fees, so they are deliberately not ranked here.</p>
 
-  <div class="takeaway"><b>How to choose between AMCs —</b> same index, then: <b>lowest Direct fee → low tracking error/difference → comfortable fund size</b> (hundreds of crores or more for a core holding) → simple exit load. Then invest in <b>Direct · Growth</b> via <a href="/#invest">MF Central</a> and leave it alone.</div>
+  <div class="takeaway"><b>What to look at between AMCs —</b> within the same index: <b>Direct fee, tracking error and difference, fund size</b> and exit load. This is a way to compare, not a recommendation of any fund. See <a href="/#invest">how investing online works</a>.</div>
 </section>
 <section id="fund-list">
   <h2>All 54 funds in one list</h2>
