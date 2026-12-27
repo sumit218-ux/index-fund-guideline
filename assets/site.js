@@ -196,7 +196,12 @@
         if(charts.indexOf(el)>-1)animateChart(el);
       });
     },{threshold:0.18,rootMargin:"0px 0px -6% 0px"});
-    targets.forEach(function(el){io.observe(el);});
+    /* Blocks taller than the screen (the fund table on phones) can never be 18% visible,
+       so also reveal anything whose top edge has come a quarter of the way up. */
+    var ioTop=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){ioTop.unobserve(en.target);show(en.target);}});
+    },{threshold:0,rootMargin:"0px 0px -25% 0px"});
+    targets.forEach(function(el){io.observe(el);ioTop.observe(el);});
     countEls.forEach(function(el){io.observe(el);});
     donuts.forEach(function(d){io.observe(d.el);});
     stacks.forEach(function(s){io.observe(s);});

@@ -361,7 +361,7 @@ nav .brand::before{animation:brandPulse 3.2s ease-in-out infinite}
   transition:opacity .75s ease var(--d,0ms),transform .75s cubic-bezier(.22,.61,.36,1) var(--d,0ms),border-color .35s ease}
 .reveal-left{transform:translateX(-26px)}
 .reveal-soft{opacity:1}
-.reveal-scale{transform:translateY(16px) scale(.975)}
+.reveal-scale{transform:translateY(16px) scale(.975);transform-origin:top}
 .reveal.inview{opacity:1;transform:none}
 .reveal.settled{transition-delay:0ms;transition-duration:.35s}
 .card.inview:hover,.step.inview:hover,.check li.inview:hover{transform:translateY(-3px);border-color:var(--line-strong)}
