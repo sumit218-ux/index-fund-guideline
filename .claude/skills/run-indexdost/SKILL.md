@@ -95,7 +95,7 @@ node scripts/build_fund_table.mjs
 - **Sections are invisible until scrolled into view.** A full-page screenshot
   taken straight after loading is mostly black. Use `full`, which scrolls first.
 - **Very tall blocks need the second reveal rule.** `assets/site.js` reveals an
-  element when 18% of it is on screen, which the 18,000px fund table on phones can
+  element when 18% of it is on screen, which the 9,000px fund table on phones can
   never reach. `ioTop` covers those by watching the top edge. If the smoke test
   reports "sections still invisible", look there first.
 - **Numbers glide.** After tapping a SIP preset, wait about 900ms before reading
