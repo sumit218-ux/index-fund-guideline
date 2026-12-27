@@ -94,12 +94,10 @@ node scripts/build_fund_table.mjs
   server returns 404 for every page except the home page.
 - **Sections are invisible until scrolled into view.** A full-page screenshot
   taken straight after loading is mostly black. Use `full`, which scrolls first.
-- **A tall block may never appear.** `assets/site.js` reveals an element when 18%
-  of it is on screen, which is impossible once it is over about 5 screens tall.
-  The smoke test reports this as "sections still invisible".
-- **Known failure, December 2026:** `375px /compare-index-funds` fails for that
-  reason. The 54-fund table is about 18,000px tall on phones and stays blank, on
-  the live site too. Delete this bullet once it is fixed.
+- **Very tall blocks need the second reveal rule.** `assets/site.js` reveals an
+  element when 18% of it is on screen, which the 18,000px fund table on phones can
+  never reach. `ioTop` covers those by watching the top edge. If the smoke test
+  reports "sections still invisible", look there first.
 - **Numbers glide.** After tapping a SIP preset, wait about 900ms before reading
   `#s-total`. Setting a slider's value without an `input` event changes nothing;
   use `range`.
