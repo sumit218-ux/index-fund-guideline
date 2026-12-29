@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!window.__animInit)document.documentElement.classList.add("anim-fallback")},3000);</script>
 <title>Index Fund Tax in India: LTCG &amp; STCG Calculator | IndexDost</title>
 <meta name="description" content="Work out tax on index fund gains for FY 2026-27: 12.5% LTCG above ₹1.25 lakh, 20% STCG and 4% cess. Free calculator with worked examples.">
 <meta name="author" content="Sumit Kumar Nag">
@@ -76,15 +75,14 @@
 </head>
 <body id="top">
 
-<nav aria-label="Sections"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap">
   <a class="brand" href="/">IndexDost</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open section menu">Menu</button>
-  <a href="/#basics">Basics</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs 500</a><a href="/#sip">SIP calculator</a>
-  <a href="/#cost">Fees</a><a href="/regular-to-direct-savings-calculator">Direct vs Regular</a><a href="/index-fund-vs-etf">Index vs ETF</a><a class="active" aria-current="page" href="/index-fund-tax-india">Tax</a>
-  <a href="/compare-index-funds">All funds &amp; compare</a><a href="/#kyc">KYC</a><a href="/#invest">Invest</a><a href="/#amc">AMCs &amp; links</a><a href="/#about">About</a>
-</div><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
+  <a href="/compare-index-funds">Compare funds</a><a href="/#sip">SIP calculator</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs 500</a><a href="/regular-to-direct-savings-calculator">Direct vs Regular</a><a href="/index-fund-vs-etf">Index fund vs ETF</a><a class="active" aria-current="page" href="/index-fund-tax-india">Tax</a><a href="/#kyc">How to start</a>
+</div></nav>
 
-<main class="wrap page">
+<main id="main" class="wrap page">
 <p class="crumbs"><a href="/">IndexDost</a> › Index fund tax</p>
 <section id="tax">
   <h1 class="page-h1">Index fund tax in India, with calculator</h1>
@@ -105,7 +103,7 @@
 
   <div class="calc">
     <div class="calc-in">
-      <h3 style="margin-bottom:18px">Estimate your tax</h3>
+      <h2 class="h3">Estimate your tax</h2>
       <div class="field"><label for="t-gain">Capital gain on redemption (₹)</label>
         <input type="number" id="t-gain" value="500000" min="0" step="10000"></div>
       <div class="field"><label for="t-hold">Holding period</label>
@@ -113,16 +111,16 @@
           <option value="lt" selected>More than 12 months (LTCG)</option>
           <option value="st">12 months or less (STCG)</option>
         </select></div>
-      <div class="field" style="margin-bottom:0"><label for="t-used">₹1.25L exemption already used this FY (₹)</label>
+      <div class="field"><label for="t-used">₹1.25L exemption already used this FY (₹)</label>
         <input type="number" id="t-used" value="0" min="0" max="125000" step="5000"></div>
-      <p class="small" style="margin-top:14px">Includes 4% cess; excludes surcharge. Switching funds counts as a redemption. IDCW payouts are taxed at your slab — prefer Growth.</p>
+      <p class="small">Includes 4% cess; excludes surcharge. Switching funds counts as a redemption. IDCW payouts are taxed at your slab — prefer Growth.</p>
     </div>
     <div class="calc-out">
       <div class="result-row"><span id="t-exempt-lbl">Tax-free under ₹1.25L exemption</span><b class="gain" id="t-exempt">—</b></div>
       <div class="result-row"><span>Taxable gain</span><b id="t-taxable">—</b></div>
-      <div class="result-row hero-r" style="border-bottom:0"><span>Estimated tax payable</span><b class="loss" id="t-tax">—</b></div>
-      <div id="t-bar" style="margin-top:18px"></div>
-      <p class="small" id="t-note" style="margin-top:14px"></p>
+      <div class="result-row hero-r"><span>Estimated tax payable</span><b class="loss" id="t-tax">—</b></div>
+      <div id="t-bar"></div>
+      <p class="small" id="t-note"></p>
     </div>
   </div>
   <p class="src">Rates for transfers on/after 23 July 2024, unchanged for FY 2026-27. General information only — confirm with a tax professional.</p>
@@ -136,13 +134,10 @@
 </main>
 
 <footer><div class="wrap">
-  <div class="topic-links"><a href="/compare-index-funds">Compare index funds</a><a href="/regular-to-direct-savings-calculator">Direct vs Regular calculator</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs Nifty 500</a><a href="/index-fund-vs-etf">Index fund vs ETF</a><a href="/index-fund-tax-india">Index fund tax</a><a href="/#sip">SIP calculator</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>
+  <div class="topic-links"><a href="/compare-index-funds">Compare index funds</a><a href="/#sip">SIP calculator</a><a href="/#cost">Fee calculator</a><a href="/regular-to-direct-savings-calculator">Direct vs Regular calculator</a><a href="/index-fund-tax-india">Tax calculator</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs Nifty 500</a><a href="/index-fund-vs-etf">Index fund vs ETF</a><a href="/#kyc">KYC and documents</a><a href="/#invest">How to invest</a><a href="/#amc">Fund houses and official links</a><a href="/#about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>
   <p><b>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.</b></p>
-  <p style="margin-top:10px">For general education only — not investment, tax or legal advice, nor a recommendation of any scheme or AMC named. Data checked 18 December 2026 from SPIVA (S&amp;P Dow Jones Indices), AMFI and AMC/NSE Indices factsheets. Verify current figures on <a href="https://www.amfiindia.com" style="color:#f0b49c">amfiindia.com</a> and <a href="https://www.sebi.gov.in" style="color:#f0b49c">sebi.gov.in</a>.</p>
-  <div class="footer-credit">
-    <p class="credit">Made by <b>Sumit Kumar Nag</b></p>
-    <p class="credit-sub">IndexDost · Your dost for index investing · For education only, not investment advice</p>
-  </div>
+  <p>For general education only — not investment, tax or legal advice, nor a recommendation of any scheme or AMC named. Data checked 18 December 2026 from SPIVA (S&amp;P Dow Jones Indices), AMFI and AMC/NSE Indices factsheets. Verify current figures on <a href="https://www.amfiindia.com">amfiindia.com</a> and <a href="https://www.sebi.gov.in">sebi.gov.in</a>.</p>
+  <p class="footer-credit">Made by <b>Sumit Kumar Nag</b></p>
 </div></footer>
 
 <script src="/assets/site.js"></script>
