@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!window.__animInit)document.documentElement.classList.add("anim-fallback")},3000);</script>
 <title>Regular to Direct Plan Savings Calculator | IndexDost</title>
 <meta name="description" content="See how much more you keep in a Direct plan than a Regular plan of the same index fund. Free calculator for lumpsum and SIP, with real fee examples.">
 <meta name="author" content="Sumit Kumar Nag">
@@ -76,15 +75,14 @@
 </head>
 <body id="top">
 
-<nav aria-label="Sections"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap">
   <a class="brand" href="/">IndexDost</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open section menu">Menu</button>
-  <a href="/#basics">Basics</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs 500</a><a href="/#sip">SIP calculator</a>
-  <a href="/#cost">Fees</a><a class="active" aria-current="page" href="/regular-to-direct-savings-calculator">Direct vs Regular</a><a href="/index-fund-vs-etf">Index vs ETF</a><a href="/index-fund-tax-india">Tax</a>
-  <a href="/compare-index-funds">All funds &amp; compare</a><a href="/#kyc">KYC</a><a href="/#invest">Invest</a><a href="/#amc">AMCs &amp; links</a><a href="/#about">About</a>
-</div><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
+  <a href="/compare-index-funds">Compare funds</a><a href="/#sip">SIP calculator</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs 500</a><a class="active" aria-current="page" href="/regular-to-direct-savings-calculator">Direct vs Regular</a><a href="/index-fund-vs-etf">Index fund vs ETF</a><a href="/index-fund-tax-india">Tax</a><a href="/#kyc">How to start</a>
+</div></nav>
 
-<main class="wrap page">
+<main id="main" class="wrap page">
 <p class="crumbs"><a href="/">IndexDost</a> › Regular to Direct calculator</p>
 <section id="calculator">
   <h1 class="page-h1">Regular to Direct plan savings calculator</h1>
@@ -102,33 +100,33 @@
         <input type="range" id="d-ret" min="6" max="15" step="0.5" value="11"></div>
       <div class="field"><label for="d-direct">Direct plan fee <output id="o-d-direct">0.22%</output></label>
         <input type="range" id="d-direct" min="0.05" max="0.6" step="0.01" value="0.22"></div>
-      <div class="field" style="margin-bottom:0"><label for="d-regular">Regular plan fee <output id="o-d-regular">0.44%</output></label>
+      <div class="field"><label for="d-regular">Regular plan fee <output id="o-d-regular">0.44%</output></label>
         <input type="range" id="d-regular" min="0.1" max="1" step="0.01" value="0.44"></div>
-      <p class="small" style="margin-top:16px">Set the two fees to your own fund's Direct and Regular expense ratios to see your exact saving. Return is an assumption, not a forecast.</p>
+      <p class="small">Set the two fees to your own fund's Direct and Regular expense ratios to see your exact saving. Return is an assumption, not a forecast.</p>
     </div>
     <div class="calc-out">
       <p class="small" id="d-gap-lbl">Fee gap 0.22% a year — you save about ₹220 a year on every ₹1 lakh invested.</p>
       <div class="dr-out">
         <div class="dr-panel">
-          <h3>Lumpsum</h3>
+          <h2 class="h3">Lumpsum</h2>
           <p class="dr-save" id="d-lump-save">₹1.51 lakh</p>
           <p class="dr-save-lbl" id="d-lump-save-lbl">extra you keep in Direct over 20 years</p>
-          <div class="result-row" style="margin-top:10px"><span>Direct plan ends at</span><b class="gain" id="d-lump-direct">—</b></div>
+          <div class="result-row"><span>Direct plan ends at</span><b class="gain" id="d-lump-direct">—</b></div>
           <div class="result-row"><span>Regular plan ends at</span><b id="d-lump-regular">—</b></div>
           <div class="result-row"><span>Saved in year 1 alone</span><b id="d-lump-yr1">—</b></div>
-          <div class="result-row" style="border-bottom:0"><span id="d-lump-final-lbl">Saving in the final year alone</span><b id="d-lump-final">—</b></div>
+          <div class="result-row"><span id="d-lump-final-lbl">Saving in the final year alone</span><b id="d-lump-final">—</b></div>
         </div>
         <div class="dr-panel">
-          <h3>Monthly SIP</h3>
+          <h2 class="h3">Monthly SIP</h2>
           <p class="dr-save" id="d-sip-save">₹2.06 lakh</p>
           <p class="dr-save-lbl" id="d-sip-save-lbl">extra you keep in Direct over 20 years</p>
-          <div class="result-row" style="margin-top:10px"><span>Direct plan ends at</span><b class="gain" id="d-sip-direct">—</b></div>
+          <div class="result-row"><span>Direct plan ends at</span><b class="gain" id="d-sip-direct">—</b></div>
           <div class="result-row"><span>Regular plan ends at</span><b id="d-sip-regular">—</b></div>
           <div class="result-row"><span>Saved in year 1 alone</span><b id="d-sip-yr1">—</b></div>
-          <div class="result-row" style="border-bottom:0"><span id="d-sip-final-lbl">Saving in the final year alone</span><b id="d-sip-final">—</b></div>
+          <div class="result-row"><span id="d-sip-final-lbl">Saving in the final year alone</span><b id="d-sip-final">—</b></div>
         </div>
       </div>
-      <p class="small" style="margin-top:16px">Notice the pattern: the SIP saves little in year 1 because the balance is still small — but by the final year the yearly saving is large, because the fee gap now applies to a big corpus. That is why the plan you choose on day one matters so much.</p>
+      <p class="small">Notice the pattern: the SIP saves little in year 1 because the balance is still small — but by the final year the yearly saving is large, because the fee gap now applies to a big corpus. That is why the plan you choose on day one matters so much.</p>
     </div>
   </div>
 
@@ -143,32 +141,31 @@
 
 </section>
 <section id="direct">
-  <p class="kicker">Same fund · Same stocks · Different fee</p>
-  <h2>Same fund,<br>two different fees</h2>
+  <h2>Same fund, two different fees</h2>
   <p class="lede">Every index fund comes in two plans holding the <b>identical portfolio</b>. The <b>Regular plan</b> pays a distributor's commission out of your money, every year, inside a higher fee. The <b>Direct plan</b> has no distributor and no commission — so more of the return stays with you. In return, you choose and manage the fund yourself.</p>
 
   <div class="grid2">
     <div class="card vs-card win">
-      <span class="tag">Direct plan · lower fee</span>
-      <p class="fee-big">0.22% <small>a year · example</small></p>
+      <span class="tag">Direct plan</span>
+      <p class="fee-big">0.22% <small>a year (example)</small></p>
       <div class="per-lakh">
         <div><span>Cost per ₹1 lakh / year</span><b>₹220</b></div>
         <div><span>Cost per ₹10 lakh / year</span><b>₹2,200</b></div>
       </div>
-      <ul class="tick-list" style="margin-top:20px">
+      <ul class="tick-list">
         <li><b>No distributor commission</b> — the lowest fee for that fund</li>
         <li>Buy it yourself on <b>MF Central</b>, Kuvera or Groww</li>
         <li>Higher NAV over time, because less is deducted daily</li>
       </ul>
     </div>
     <div class="card vs-card lose">
-      <span class="tag amber">Regular plan · includes commission</span>
-      <p class="fee-big">0.44% <small>a year · example</small></p>
+      <span class="tag">Regular plan</span>
+      <p class="fee-big">0.44% <small>a year (example)</small></p>
       <div class="per-lakh">
         <div><span>Cost per ₹1 lakh / year</span><b>₹440</b></div>
         <div><span>Cost per ₹10 lakh / year</span><b>₹4,400</b></div>
       </div>
-      <ul class="tick-list" style="margin-top:20px">
+      <ul class="tick-list">
         <li><b>Double the fee</b> in this example — the extra pays commission</li>
         <li>Sold through a bank, agent or distributor who earns from it</li>
         <li>Same stocks, same manager — only the fee differs</li>
@@ -176,10 +173,10 @@
     </div>
   </div>
 
-  <div class="takeaway warn"><b>The simple maths —</b> with a 0.22% fee gap, Direct saves you roughly <b>₹220 a year on every ₹1 lakh</b> invested, <b>₹2,200 a year on ₹10 lakh</b> and <b>₹11,000 a year on ₹50 lakh</b>. And as your corpus grows, the yearly saving grows with it — then that saved money compounds too.</div>
+  <div class="takeaway warn"><b>The simple maths.</b> With a 0.22% fee gap, Direct saves you roughly <b>₹220 a year on every ₹1 lakh</b> invested, <b>₹2,200 a year on ₹10 lakh</b> and <b>₹11,000 a year on ₹50 lakh</b>. And as your corpus grows, the yearly saving grows with it — then that saved money compounds too.</div>
 
   <table aria-label="Direct plan compared with Regular plan of the same index fund">
-    <thead><tr><th></th><th>Direct plan</th><th>Regular plan</th></tr></thead>
+    <thead><tr><th>What differs</th><th>Direct plan</th><th>Regular plan</th></tr></thead>
     <tbody>
       <tr><td>Portfolio &amp; manager</td><td data-l="Direct plan">Same index, same stocks</td><td data-l="Regular plan">Same index, same stocks</td></tr>
       <tr><td>Yearly charge (example)</td><td data-l="Direct plan"><b>0.22%</b> — ₹220 per ₹1 lakh</td><td data-l="Regular plan"><b>0.44%</b> — ₹440 per ₹1 lakh</td></tr>
@@ -190,32 +187,30 @@
     </tbody>
   </table>
 
-  <div class="card" style="margin-top:22px">
-    <h3>Real examples — the gap in actual index funds</h3>
+  <div class="card">
+    <h3>Real examples: the gap in actual index funds</h3>
     <p>Direct vs Regular expense ratio of the same fund. Even the smallest gap here is money paid away every year for the identical portfolio.</p>
-    <div class="bar-row"><div class="lbl"><span>UTI Nifty 50 — Direct 0.22% · Regular 0.32%</span><span>save ₹100 / lakh / yr</span></div><div class="track"><div class="fill teal" style="width:45%"></div></div></div>
-    <div class="bar-row"><div class="lbl"><span>HDFC Nifty 50 — Direct 0.29% · Regular 0.44%</span><span>save ₹150 / lakh / yr</span></div><div class="track"><div class="fill teal" style="width:68%"></div></div></div>
-    <div class="bar-row"><div class="lbl"><span>SBI Nifty Index — Direct 0.23% · Regular 0.43%</span><span>save ₹200 / lakh / yr</span></div><div class="track"><div class="fill amber" style="width:91%"></div></div></div>
-    <div class="bar-row"><div class="lbl"><span>ICICI Prudential Nifty 50 — Direct 0.23% · Regular 0.44%</span><span>save ₹210 / lakh / yr</span></div><div class="track"><div class="fill amber" style="width:95%"></div></div></div>
-    <p class="src">Expense-ratio snapshot, December 2026 — fees change, so verify the current figure on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> before investing. Examples only, not recommendations. The illustration below uses a 0.22% gap (0.22% vs 0.44%).</p>
+    <div class="bar-row"><div class="lbl"><span>UTI Nifty 50: Direct 0.22%, Regular 0.32%</span><span>save ₹100 / lakh / yr</span></div><div class="track"><div class="fill teal" style="width:45%"></div></div></div>
+    <div class="bar-row"><div class="lbl"><span>HDFC Nifty 50: Direct 0.29%, Regular 0.44%</span><span>save ₹150 / lakh / yr</span></div><div class="track"><div class="fill teal" style="width:68%"></div></div></div>
+    <div class="bar-row"><div class="lbl"><span>SBI Nifty Index: Direct 0.23%, Regular 0.43%</span><span>save ₹200 / lakh / yr</span></div><div class="track"><div class="fill amber" style="width:91%"></div></div></div>
+    <div class="bar-row"><div class="lbl"><span>ICICI Prudential Nifty 50: Direct 0.23%, Regular 0.44%</span><span>save ₹210 / lakh / yr</span></div><div class="track"><div class="fill amber" style="width:95%"></div></div></div>
+    <p class="src">Expense-ratio snapshot, December 2026 — fees change, so verify the current figure on <a href="https://www.amfiindia.com" target="_blank" rel="noopener">AMFI</a> before investing. Examples only, not recommendations. The calculator above starts with a 0.22% gap (0.22% vs 0.44%).</p>
   </div>
 
   <div class="grid2">
     <div class="card">
-      <span class="tag">Before you tap “Pay”</span>
-      <h3 style="margin-top:14px">Read the scheme name</h3>
+      <h3>Before you pay, read the scheme name</h3>
       <div class="name-check">
-        <div class="yes"><span class="mark">D</span><div><b>Nifty 50 Index Fund — Direct Plan — Growth</b><span>Direct: lower fee, no distributor commission.</span></div></div>
-        <div class="no"><span class="mark">R</span><div><b>Nifty 50 Index Fund — Regular Plan — Growth</b><span>Regular: same fund, higher fee, includes distributor commission.</span></div></div>
+        <div class="yes"><div><b>Nifty 50 Index Fund — Direct Plan — Growth</b><span>Direct: lower fee, no distributor commission.</span></div></div>
+        <div class="no"><div><b>Nifty 50 Index Fund — Regular Plan — Growth</b><span>Regular: same fund, higher fee, includes distributor commission.</span></div></div>
       </div>
       <p>Look for the word <b>“Direct”</b> or <b>“Regular”</b> in the name on <a href="/#invest">MF Central</a>, Kuvera, Groww or your bank’s site. It tells you which fee you will pay.</p>
     </div>
     <div class="card">
-      <span class="tag amber">Already in a Regular plan?</span>
-      <h3 style="margin-top:14px">How a switch to Direct works</h3>
-      <ul class="tick-list" style="margin-top:16px">
+      <h3>Already in a Regular plan? How switching works</h3>
+      <ul class="tick-list">
         <li>A <b>new SIP</b> can be started in the Direct plan of the same fund, and the Regular SIP stopped</li>
-        <li><b>Existing units</b> can be switched Regular → Direct on MF Central</li>
+        <li><b>Existing units</b> can be switched from Regular to Direct on MF Central</li>
         <li>A switch counts as a <b>redemption for tax</b> — check capital gains and any exit load first (see <a href="/index-fund-tax-india">Tax</a>)</li>
         <li>The higher Regular fee applies for as long as you stay in that plan</li>
       </ul>
@@ -223,7 +218,7 @@
     </div>
   </div>
 
-  <div class="takeaway"><b>In short —</b> both plans hold the same stocks. <b>Direct</b> costs less and you do it yourself. <b>Regular</b> costs more and pays a distributor.</div>
+  <div class="takeaway"><b>In short.</b> Both plans hold the same stocks. <b>Direct</b> costs less and you do it yourself. <b>Regular</b> costs more and pays a distributor.</div>
 </section>
 <section>
   <h2>Common questions</h2>
@@ -234,13 +229,10 @@
 </main>
 
 <footer><div class="wrap">
-  <div class="topic-links"><a href="/compare-index-funds">Compare index funds</a><a href="/regular-to-direct-savings-calculator">Direct vs Regular calculator</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs Nifty 500</a><a href="/index-fund-vs-etf">Index fund vs ETF</a><a href="/index-fund-tax-india">Index fund tax</a><a href="/#sip">SIP calculator</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>
+  <div class="topic-links"><a href="/compare-index-funds">Compare index funds</a><a href="/#sip">SIP calculator</a><a href="/#cost">Fee calculator</a><a href="/regular-to-direct-savings-calculator">Direct vs Regular calculator</a><a href="/index-fund-tax-india">Tax calculator</a><a href="/nifty-50-vs-nifty-500">Nifty 50 vs Nifty 500</a><a href="/index-fund-vs-etf">Index fund vs ETF</a><a href="/#kyc">KYC and documents</a><a href="/#invest">How to invest</a><a href="/#amc">Fund houses and official links</a><a href="/#about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>
   <p><b>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.</b></p>
-  <p style="margin-top:10px">For general education only — not investment, tax or legal advice, nor a recommendation of any scheme or AMC named. Data checked 18 December 2026 from SPIVA (S&amp;P Dow Jones Indices), AMFI and AMC/NSE Indices factsheets. Verify current figures on <a href="https://www.amfiindia.com" style="color:#f0b49c">amfiindia.com</a> and <a href="https://www.sebi.gov.in" style="color:#f0b49c">sebi.gov.in</a>.</p>
-  <div class="footer-credit">
-    <p class="credit">Made by <b>Sumit Kumar Nag</b></p>
-    <p class="credit-sub">IndexDost · Your dost for index investing · For education only, not investment advice</p>
-  </div>
+  <p>For general education only — not investment, tax or legal advice, nor a recommendation of any scheme or AMC named. Data checked 18 December 2026 from SPIVA (S&amp;P Dow Jones Indices), AMFI and AMC/NSE Indices factsheets. Verify current figures on <a href="https://www.amfiindia.com">amfiindia.com</a> and <a href="https://www.sebi.gov.in">sebi.gov.in</a>.</p>
+  <p class="footer-credit">Made by <b>Sumit Kumar Nag</b></p>
 </div></footer>
 
 <script src="/assets/site.js"></script>

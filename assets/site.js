@@ -9,7 +9,7 @@
       pill=box._pill=document.createElement("span");
       pill.className="pill";pill.setAttribute("aria-hidden","true");
       box.insertBefore(pill,box.firstChild);
-      (box.closest("nav")||box).classList.add("has-pill");
+      box.classList.add("has-pill");
     }
     box._pillEl=el;
     if(!el){pill.classList.remove("on");return;}
@@ -21,20 +21,10 @@
     if(fresh){pill.getBoundingClientRect();pill.style.transition="";}
   };
   function refreshPills(){
-    document.querySelectorAll(".has-pill,.has-pill .wrap").forEach(function(b){if(b._pillEl)slidePill(b,b._pillEl);});
+    document.querySelectorAll(".has-pill").forEach(function(b){if(b._pillEl)slidePill(b,b._pillEl);});
   }
   window.addEventListener("resize",refreshPills);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refreshPills);
-
-  /* order numbers used by the staggered CSS animations */
-  document.querySelectorAll(".dots").forEach(function(d){
-    [].forEach.call(d.children,function(x,i){x.style.setProperty("--i",i);if(i===23)x.classList.add("dip");});
-  });
-  document.querySelectorAll(".strip").forEach(function(g){
-    g.style.setProperty("--gap",getComputedStyle(g).columnGap);
-    [].forEach.call(g.children,function(x,i){x.style.setProperty("--k",i);});
-  });
-  document.querySelectorAll("nav .wrap a:not(.brand)").forEach(function(a,i){a.style.setProperty("--i",i);});
 
   /* hero chart: time moves left to right and the fee gap opens */
   (function(){
@@ -73,177 +63,13 @@
     },{threshold:.35}).observe(box);
   })();
 
-  /* scroll reveal with a gentle stagger within each group */
-  var targets=[].slice.call(document.querySelectorAll(
-    "section h2, section .lede, section .kicker, .step, .card, .takeaway, .calc, .timeline, table, .check li, details, .official, .footer-credit"));
-  var counts={};
-  targets.forEach(function(el){
-    el.classList.add("reveal");
-    if(el.querySelector("button,input,select,textarea,a[href],summary"))el.classList.add("reveal-soft");
-    if(el.classList.contains("takeaway"))el.classList.add("reveal-left");
-    if(el.classList.contains("calc")||el.classList.contains("timeline")||el.tagName==="TABLE")el.classList.add("reveal-scale");
-    var key=(el.parentNode?el.parentNode.className:"")+"|"+el.tagName+"|"+el.className;
-    counts[key]=(counts[key]||0)+1;
-    el.style.setProperty("--d",(Math.min(counts[key]-1,5)*75)+"ms");
-  });
-  document.querySelectorAll(".card").forEach(function(card){
-    card.querySelectorAll(".fill").forEach(function(f,i){f.style.animationDelay=(i*90)+"ms";});
-  });
-  function show(el){
-    if(el.classList.contains("inview"))return;
-    el.classList.add("inview");
-    var d=parseInt(el.style.getPropertyValue("--d"),10)||0;
-    setTimeout(function(){el.classList.add("settled");},d+800);
-  }
-
-  /* count-up numbers (hero stats, donut centres, big comparison figures) */
-  var countEls=[].slice.call(document.querySelectorAll(".hstat b, .donut .centre b, .card > .big"));
-  countEls.forEach(function(el){
-    var text=el.textContent.trim(), m=text.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
-    if(!m)return;
-    el.dataset.final=text;
-  });
-  function restoreCounts(){countEls.forEach(function(el){if(el.dataset.final)el.textContent=el.dataset.final;});}
-  function countUp(el){
-    var m=(el.dataset.final||"").match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
-    if(!m||RM){restoreCounts();return;}
-    var prefix=m[1],target=parseFloat(m[2]),suffix=m[3],dec=(m[2].split(".")[1]||"").length,t0=null;
-    function frame(t){
-      if(!t0)t0=t;
-      var p=Math.min(1,(t-t0)/1250),e=1-Math.pow(1-p,3);
-      el.textContent=prefix+(target*e).toFixed(dec)+suffix;
-      if(p<1)requestAnimationFrame(frame); else el.textContent=el.dataset.final;
-    }
-    requestAnimationFrame(frame);
-  }
-
-  /* trailing-return bars rise and their numbers count up */
-  var trCharts=[].slice.call(document.querySelectorAll(".tr-chart"));
-  if(RM||!("IntersectionObserver" in window))trCharts.forEach(function(c){c.classList.add("on");});
-  else{
-    var trIo=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting)return;
-        trIo.unobserve(e.target);e.target.classList.add("on");
-        e.target.querySelectorAll("b").forEach(function(b){
-          b.dataset.final=b.textContent;b.textContent="0.0%";
-          setTimeout(function(){countUp(b);},parseInt(b.parentNode.style.getPropertyValue("--dl"),10)||0);
-        });
-      });
-    },{threshold:.35});
-    trCharts.forEach(function(c){trIo.observe(c);});
-  }
-
-  /* donut arcs sweep to their share */
-  var donuts=[].slice.call(document.querySelectorAll(".donut")).map(function(d){
-    var c=d.querySelectorAll("circle")[1];
-    return {el:d,circle:c,target:parseFloat((c.getAttribute("stroke-dasharray")||"0").split(" ")[0])||0,done:false};
-  });
-  if(!RM)donuts.forEach(function(d){d.circle.setAttribute("stroke-dasharray","0 389.6");});
-  function animateDonut(d){
-    if(d.done)return; d.done=true;
-    if(RM){d.circle.setAttribute("stroke-dasharray",d.target+" 389.6");return;}
-    var t0=null;
-    function frame(t){
-      if(!t0)t0=t;
-      var p=Math.min(1,(t-t0)/1250),e=1-Math.pow(1-p,3);
-      d.circle.setAttribute("stroke-dasharray",(d.target*e).toFixed(1)+" 389.6");
-      if(p<1)requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  /* stacked bars grow segment by segment */
-  var stacks=[].slice.call(document.querySelectorAll(".stack"));
-  if(!RM)stacks.forEach(function(s){
-    [].forEach.call(s.children,function(seg,i){
-      seg.dataset.w=seg.style.width; seg.style.width="0%"; seg.style.transitionDelay=(i*140)+"ms";
-    });
-  });
-  function animateStack(s){
-    [].forEach.call(s.children,function(seg){if(seg.dataset.w)seg.style.width=seg.dataset.w;});
-  }
-
-  /* fee calculator chart draws itself the first time it is seen */
-  var charts=["sip-chart","cost-chart"].map(function(id){return document.getElementById(id);}).filter(Boolean);
-  function animateChart(chart){
-    if(RM)return;
-    chart.querySelectorAll(".cc-line").forEach(function(path){
-      try{
-        var len=path.getTotalLength();
-        path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
-        path.getBoundingClientRect();
-        path.style.transition="stroke-dashoffset 1.15s cubic-bezier(.4,0,.2,1)";
-        path.style.strokeDashoffset="0";
-      }catch(e){}
-    });
-    var area=chart.querySelector(".cc-area");
-    if(area){area.style.opacity="0";requestAnimationFrame(function(){area.style.opacity="1";});}
-  }
-
-  if(!("IntersectionObserver" in window)||RM){
-    targets.forEach(show); restoreCounts();
-    donuts.forEach(animateDonut); stacks.forEach(animateStack);
-  }else{
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(!en.isIntersecting)return;
-        var el=en.target; io.unobserve(el);
-        if(el.classList.contains("reveal"))show(el);
-        if(countEls.indexOf(el)>-1)countUp(el);
-        donuts.forEach(function(d){if(d.el===el)animateDonut(d);});
-        if(stacks.indexOf(el)>-1)animateStack(el);
-        if(charts.indexOf(el)>-1)animateChart(el);
-      });
-    },{threshold:0.18,rootMargin:"0px 0px -6% 0px"});
-    /* Blocks taller than the screen (the fund table on phones) can never be 18% visible,
-       so also reveal anything whose top edge has come a quarter of the way up. */
-    var ioTop=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){ioTop.unobserve(en.target);show(en.target);}});
-    },{threshold:0,rootMargin:"0px 0px -25% 0px"});
-    targets.forEach(function(el){io.observe(el);ioTop.observe(el);});
-    countEls.forEach(function(el){io.observe(el);});
-    donuts.forEach(function(d){io.observe(d.el);});
-    stacks.forEach(function(s){io.observe(s);});
-    charts.forEach(function(c){io.observe(c);});
-  }
-
-  /* reading progress bar + active section in the nav */
-  var bar=document.getElementById("scroll-progress"),ticking=false;
-  function onScroll(){
-    if(ticking)return; ticking=true;
-    requestAnimationFrame(function(){
-      var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-      if(bar)bar.style.width=(max>0?(h.scrollTop/max*100):0)+"%";
-      ticking=false;
-    });
-  }
-  window.addEventListener("scroll",onScroll,{passive:true});
-  onScroll();
-  if("IntersectionObserver" in window){
-    var links={};
-    document.querySelectorAll("nav a[href^='#']").forEach(function(a){links[a.getAttribute("href").slice(1)]=a;});
-    var navIo=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting&&links[en.target.id]){
-          Object.keys(links).forEach(function(k){links[k].classList.remove("active");});
-          links[en.target.id].classList.add("active");
-          slidePill(document.querySelector("nav .wrap"),links[en.target.id]);
-        }
-      });
-    },{rootMargin:"-38% 0px -55% 0px"});
-    Object.keys(links).forEach(function(id){
-      var sec=document.getElementById(id);
-      if(sec&&sec.tagName==="SECTION")navIo.observe(sec);
-    });
-  }
-  /* mobile menu button: opens/closes the section list in the pill nav */
+  /* menu button on small screens */
   var navEl=document.querySelector("nav"),navToggle=document.querySelector(".nav-toggle");
   if(navEl&&navToggle){
     function setMenu(open){
       navEl.classList.toggle("open",open);
       navToggle.setAttribute("aria-expanded",open?"true":"false");
-      navToggle.setAttribute("aria-label",open?"Close section menu":"Open section menu");
+      navToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
     }
     navToggle.addEventListener("click",function(){setMenu(!navEl.classList.contains("open"));});
     navEl.querySelectorAll("a").forEach(function(a){
@@ -253,8 +79,7 @@
       if(e.key==="Escape"&&navEl.classList.contains("open")){setMenu(false);navToggle.focus();}
     });
   }
-  window.__animInit=true;
-})();
+  })();
 
 var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
 var inrShort=function(n){
@@ -265,9 +90,9 @@ var inrShort=function(n){
 
 /* SPIVA bars */
 var spiva={
-  in:{rows:[["Large-cap · 5 years",84.85],["Large-cap · 10 years",74.03],["ELSS · 10 years",80.49],["Mid/small-cap · 5 years",54.90],["Mid/small-cap · 10 years",81.67]],
+  in:{rows:[["Large-cap, 5 years",84.85],["Large-cap, 10 years",74.03],["ELSS, 10 years",80.49],["Mid/small-cap, 5 years",54.90],["Mid/small-cap, 10 years",81.67]],
       src:"SPIVA India Mid-Year 2026 (S&P Dow Jones Indices), to 30 June 2026. Benchmarks are S&P indices, which differ from some funds' own stated benchmarks."},
-  us:{rows:[["Large-cap · 5 years",89.32],["Large-cap · 10 years",83.33],["Large-cap · 15 years",90.49],["Large-cap · 20 years",92.61]],
+  us:{rows:[["Large-cap, 5 years",89.32],["Large-cap, 10 years",83.33],["Large-cap, 15 years",90.49],["Large-cap, 20 years",92.61]],
       src:"SPIVA U.S. Mid-Year 2026 (S&P Dow Jones Indices), to 30 June 2026, vs the S&P 500. Closed funds are counted — no survivorship bias."}
 };
 function setSpiva(k){
@@ -506,9 +331,9 @@ function calcTax(){
   var keep=gain-tax;
   var pctTax=gain>0?(tax/gain*100):0, pctKeep=100-pctTax;
   document.getElementById("t-bar").innerHTML=
-    '<div style="display:flex;height:34px;border-radius:10px;overflow:hidden" role="img" aria-label="Of your gain, you keep '+inr(keep)+' and pay '+inr(tax)+' in tax">'+
-    '<div style="width:'+pctKeep+'%;background:#7c7cf4;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">'+(pctKeep>=34?"You keep "+inrShort(keep):pctKeep>=16?"You keep":"")+'</div>'+
-    (tax>0?'<div style="width:'+pctTax+'%;background:#d97a5c;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">'+(pctTax>=24?"Tax "+inrShort(tax):pctTax>=11?"Tax":"")+'</div>':'')+
+    '<div style="display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:12px" role="img" aria-label="Of your gain, you keep '+inr(keep)+' and pay '+inr(tax)+' in tax">'+
+    '<div style="width:'+pctKeep+'%;background:#7c7cf4;display:grid;place-items:center;color:#0b0d18;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">'+(pctKeep>=34?"You keep "+inrShort(keep):pctKeep>=16?"You keep":"")+'</div>'+
+    (tax>0?'<div style="width:'+pctTax+'%;background:#d97a5c;display:grid;place-items:center;color:#0b0d18;font-size:13px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap">'+(pctTax>=24?"Tax "+inrShort(tax):pctTax>=11?"Tax":"")+'</div>':'')+
     '</div>';
 }
 if(document.getElementById("t-gain")){

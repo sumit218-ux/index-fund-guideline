@@ -82,6 +82,7 @@
   ];
   F.forEach(function(f,i){f.id=i;});
   var selected=[]; /* fund ids, max 4 */
+  var example=true; /* the comparison shown on arrival; replaced by the first fund someone picks */
   var activeCat="all";
   var PAGE=9,limit=PAGE; /* cards shown before "Show more" */
   var grid=document.getElementById("fund-grid");
@@ -108,12 +109,11 @@
   Object.keys(CATS).forEach(function(k){
     var c=CATS[k],count=F.filter(function(f){return f.c===k;}).length;
     var b=document.createElement("button");
-    b.type="button";b.className="card cat-card";b.setAttribute("data-cat",k);
-    b.innerHTML='<span class="tag">'+esc(c.role)+'</span><h3 style="margin-top:12px">'+esc(c.label)+'</h3>'+
-      '<p class="stocks">'+esc(c.stocks)+' <small>'+esc(c.unit)+'</small></p><p>'+esc(c.desc)+'</p>'+
-      '<p class="risk-dots">Very High risk · relative volatility '+dots(c.risk)+'</p>'+
-      '<p class="see">See '+count+' funds ↓</p>';
-    b.addEventListener("click",function(){setCat(k);document.getElementById("fund-grid").scrollIntoView({behavior:"smooth",block:"start"});});
+    b.type="button";b.className="cat-card";b.setAttribute("data-cat",k);
+    b.innerHTML='<h3>'+esc(c.label)+'</h3><span class="desc">'+esc(c.desc)+'</span>'+
+      '<span class="risk-dots" role="img" aria-label="Relative volatility '+c.risk+' out of 5">'+dots(c.risk)+'</span>'+
+      '<span class="see">See '+count+' funds</span>';
+    b.addEventListener("click",function(){setCat(k);document.getElementById("fund-grid").scrollIntoView({behavior:window.__RM?"auto":"smooth",block:"start"});});
     catGrid.appendChild(b);
   });
 
@@ -179,33 +179,33 @@
     moreEl.hidden=left<=0;
     moreBtn.textContent="Show "+Math.min(PAGE,left)+" more funds ("+left+" left)";
     countEl.innerHTML="Showing <b>"+list.length+"</b> of "+all.length+(all.length<F.length?" matching":"")+" funds"+
-      (activeCat!=="all"?" · <b>"+esc(CATS[activeCat].label)+"</b>":"")+
-      " · Direct Plan, Growth · fees from AMFI, 18–21 Dec 2026";
+      (activeCat!=="all"?" in <b>"+esc(CATS[activeCat].label)+"</b>":"")+
+      ". Direct Plan, Growth. Fees from AMFI, 18–21 Dec 2026.";
     grid.innerHTML="";
     if(!list.length){
       grid.innerHTML='<div class="empty-compare" style="grid-column:1/-1"><b>No funds match.</b> Clear the search or pick another index / AMC.</div>';
       return;
     }
     list.forEach(function(f){
-      var sel=selected.indexOf(f.id)>-1;
+      var sel=!example&&selected.indexOf(f.id)>-1,full=!example&&selected.length>=4;
       var card=document.createElement("article");
       card.className="fund-card"+(sel?" selected":"");
       card.dataset.fund=f.id;
       card.innerHTML=
         '<div><span class="tag">'+esc(CATS[f.c].label)+'</span></div>'+
-        '<h3>'+esc(f.n)+'</h3><p class="amc-name">'+esc(f.a)+' Mutual Fund · Direct · Growth</p>'+
-        '<div class="fund-fee"><b>'+f.ter.toFixed(2)+'%</b><span>Direct fee / year<br>≈ ₹'+Math.round(f.ter*1000)+' per ₹1 lakh / yr</span></div>'+
+        '<h3>'+esc(f.n)+'</h3>'+
+        '<div class="fund-fee"><b>'+f.ter.toFixed(2)+'%</b><span>Direct fee a year<br>₹'+Math.round(f.ter*1000)+' on every ₹1 lakh</span></div>'+
         '<div class="fund-metrics">'+
           '<div><span>Fund size</span><b>'+fmtAum(f.aum)+'</b></div>'+
           '<div><span>Tracking error</span><b>'+fmtPct(f.te)+'</b></div>'+
           '<div><span>Regular fee</span><b>'+fmtPct(f.reg)+'</b></div>'+
           '<div><span>Min SIP</span><b>'+(f.sip?"₹"+f.sip.toLocaleString("en-IN"):"—")+'</b></div>'+
         '</div>'+
-        '<p class="risk-dots">Very High risk · relative volatility '+dots(CATS[f.c].risk)+'</p>'+
+        '<p class="risk-dots">Very High risk, volatility '+dots(CATS[f.c].risk)+'</p>'+
         (f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
         '<div class="compare-btn"><button type="button" aria-pressed="'+sel+'" '+
-          ((!sel&&selected.length>=4)?"disabled":"")+'>'+
-          (sel?"✓ In comparison — tap to remove":(selected.length>=4?"Comparison full (4 max)":"＋ Compare"))+
+          ((!sel&&full)?"disabled":"")+'>'+
+          (sel?"Remove from comparison":(full?"Comparison full (4 max)":"Compare"))+
         '</button></div>';
       card.querySelector("button").addEventListener("click",function(){toggle(f.id);});
       grid.appendChild(card);
@@ -220,7 +220,8 @@
     if(next){next.tabIndex=-1;next.focus({preventScroll:true});}
   });
 
-  function toggle(id){
+  function toggle(id,fromComparison){
+    if(example){example=false;if(!fromComparison)selected=[];}
     var i=selected.indexOf(id);
     if(i>-1)selected.splice(i,1);
     else if(selected.length<4)selected.push(id);
@@ -255,34 +256,34 @@
   }
   function drawCompare(){
     var list=selected.map(function(id){return F[id];});
-    if(list.length){
+    if(list.length&&!example){
       tray.classList.add("show");
       trayNames.innerHTML="<b>"+list.length+" of 4:</b> "+list.map(function(f){return esc(f.a+" "+CATS[f.c].label);}).join(" · ");
     }else tray.classList.remove("show");
 
     if(list.length<2){
-      out.innerHTML='<div class="empty-compare"><b>Pick at least 2 funds above</b> — ideally the same index from different AMCs — or tap a ready-made comparison. They will appear here side by side with the lowest fee, tightest tracking and largest fund highlighted.</div>';
+      out.innerHTML='<div class="empty-compare"><b>Pick at least 2 funds above</b>, or tap a ready-made comparison. The lowest fee, lowest tracking error and largest fund are marked.</div>';
       insight.innerHTML="";
       return;
     }
     var bFee=bestVal(list,"ter",true),bAum=bestVal(list,"aum",false),bTe=bestVal(list,"te",true);
     function row(label,val,best){
-      return '<div class="cmp-row"><span>'+label+'</span><b>'+val+(best?'<span class="best">BEST</span>':'')+'</b></div>';
+      return '<div class="cmp-row"><span>'+label+'</span><b>'+val+(best?'<span class="best">'+best+'</span>':'')+'</b></div>';
     }
-    var html='<div class="compare-grid c'+list.length+'">';
+    var html=(example?'<p class="lede">An example to start with. Pick your own funds above and they replace these.</p>':'')+'<div class="compare-grid c'+list.length+'">';
     list.forEach(function(f){
       html+='<article class="cmp-card"><span class="tag">'+esc(CATS[f.c].label)+'</span>'+
-        '<h3>'+esc(f.n)+'</h3><p class="amc-name" style="font-size:13px;color:#76828f;margin-top:4px">'+esc(f.a)+' Mutual Fund</p>'+
-        '<div style="margin-top:14px">'+
-        row("Direct fee (TER)",f.ter.toFixed(2)+"% / yr",f.ter===bFee)+
+        '<h3>'+esc(f.n)+'</h3>'+
+        '<div>'+
+        row("Direct fee (TER)",f.ter.toFixed(2)+"% / yr",f.ter===bFee&&"Lowest")+
         row("Cost per ₹1 lakh / yr","₹"+Math.round(f.ter*1000).toLocaleString("en-IN"),false)+
         row("Regular fee",fmtPct(f.reg),false)+
-        row("Tracking error (1Y)",f.te==null?"Not in snapshot":fmtPct(f.te),f.te!=null&&f.te===bTe)+
+        row("Tracking error (1Y)",f.te==null?"Not in snapshot":fmtPct(f.te),f.te!=null&&f.te===bTe&&"Lowest")+
         row("Tracking difference (1Y)",f.td==null?"Not in snapshot":f.td.toFixed(2)+"%",false)+
-        row("Fund size (AUM)",fmtAum(f.aum),f.aum!=null&&f.aum===bAum)+
-        row("Minimum SIP",f.sip?"₹"+f.sip.toLocaleString("en-IN"):"Check scheme (often ₹100–500)",false)+
-        row("Exit load",f.exit?esc(f.exit):"Check scheme document",false)+
-        row("Risk","Very High · "+"●".repeat(CATS[f.c].risk)+"○".repeat(5-CATS[f.c].risk),false)+
+        row("Fund size (AUM)",fmtAum(f.aum),f.aum!=null&&f.aum===bAum&&"Largest")+
+        row("Minimum SIP",f.sip?"₹"+f.sip.toLocaleString("en-IN"):"Check scheme",false)+
+        row("Exit load",f.exit?esc(f.exit):"Check scheme",false)+
+        row("Risk","Very High "+"●".repeat(CATS[f.c].risk)+"○".repeat(5-CATS[f.c].risk),false)+
         row("Type",esc(CATS[f.c].role),false)+
         '</div>'+(f.note?'<p class="fund-note">'+esc(f.note)+'</p>':'')+
         '<button type="button" class="cmp-remove" data-remove="'+f.id+'">Remove</button></article>';
@@ -290,7 +291,7 @@
     html+='</div>';
     out.innerHTML=html;
     out.querySelectorAll("[data-remove]").forEach(function(b){
-      b.addEventListener("click",function(){toggle(+b.getAttribute("data-remove"));});
+      b.addEventListener("click",function(){toggle(+b.getAttribute("data-remove"),true);});
     });
 
     /* insight */
@@ -300,7 +301,7 @@
     var sameIndex=Object.keys(cats).length===1;
     var msg="";
     if(sameIndex){
-      msg="<b>Same index, clean AMC comparison —</b> all hold the "+esc(CATS[cheap.c].label)+" basket. "+
+      msg="<b>Same index.</b> All hold the "+esc(CATS[cheap.c].label)+" basket. "+
         "<b>"+esc(cheap.n)+"</b> is cheapest at "+cheap.ter.toFixed(2)+"% vs "+pricey.ter.toFixed(2)+"% for "+esc(pricey.n)+
         " — a saving of about <b>₹"+Math.round(gap*1000).toLocaleString("en-IN")+" a year on every ₹1 lakh</b>.";
       if(gap>0&&typeof series==="function"){
@@ -313,7 +314,7 @@
       msg="<b>Different indices — read with care.</b> These are different baskets with different risk (see the volatility dots), and they overlap: broader indices already contain the narrower ones. "+
         "Fee-wise, <b>"+esc(cheap.n)+"</b> ("+esc(CATS[cheap.c].label)+", "+cheap.ter.toFixed(2)+"%) is cheapest and <b>"+esc(pricey.n)+"</b> ("+esc(CATS[pricey.c].label)+", "+pricey.ter.toFixed(2)+"%) priciest — but the choice of <b>index</b> affects risk and return far more than the fee does.";
     }
-    insight.innerHTML='<div class="takeaway" style="text-align:left">'+msg+'</div>';
+    insight.innerHTML='<div class="takeaway">'+msg+'</div>';
   }
 
   /* presets: pick by exact fund name */
@@ -328,12 +329,13 @@
   };
   document.querySelectorAll("[data-preset]").forEach(function(b){
     b.addEventListener("click",function(){
+      example=false;
       selected=PRESETS[b.getAttribute("data-preset")].map(byName).filter(function(x){return x!==null;});
       render();renderCompare();
-      document.getElementById("compare").scrollIntoView({behavior:"smooth",block:"start"});
+      document.getElementById("compare").scrollIntoView({behavior:window.__RM?"auto":"smooth",block:"start"});
     });
   });
-  document.getElementById("tray-clear").addEventListener("click",function(){selected=[];render();renderCompare();});
+  document.getElementById("tray-clear").addEventListener("click",function(){example=false;selected=[];render();renderCompare();});
   searchEl.addEventListener("input",resetRender);
   amcEl.addEventListener("change",resetRender);
   sortEl.addEventListener("change",resetRender);
