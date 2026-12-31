@@ -379,3 +379,24 @@ footer p+p{margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{transition:none!important;animation:none!important}}
 @media print{nav,.hero-cta,.compare-tray{display:none!important}body{background:#fff;color:#000}h1,h2,h3,b,.hero h1{color:#000!important;-webkit-text-fill-color:#000}}
+
+/* ---- 100 Days of Personal Finance ---- */
+.days-hero{padding-top:var(--s6)}
+.days-search{width:100%;min-height:52px;margin-top:var(--s4);padding:12px 16px;border-radius:var(--r-pill);
+ background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:var(--t-md)}
+.days-search::placeholder{color:var(--muted)}
+.days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:var(--s4)}
+.day-card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+ border-radius:var(--r-panel);padding:var(--s4);min-height:44px}
+.day-card:hover{border-color:var(--line-strong)}
+.day-card .dn{font-size:var(--t-xs);font-weight:700;color:var(--violet);letter-spacing:.04em}
+.day-card h3{margin-top:8px;font-size:var(--t-lg)}
+.day-card time{display:block;margin-top:8px;font-size:var(--t-xs);color:var(--muted)}
+.article-body{max-width:72ch;margin-top:var(--s4);font-size:var(--t-md);line-height:1.7}
+.article-body p{margin-top:16px}.article-body h2{font-size:var(--t-xl);margin-top:32px}
+.article-body hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.article-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:48px}
+.article-nav a{flex:1;min-width:200px;min-height:44px}
+.home-days{margin-top:var(--s4)}
+@media(max-width:600px){.days-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
