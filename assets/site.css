@@ -388,6 +388,7 @@ footer p+p{margin-top:10px}
 .days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:var(--s4)}
 .day-card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
  border-radius:var(--r-panel);padding:var(--s4);min-height:44px}
+.day-card[hidden]{display:none}
 .day-card:hover{border-color:var(--line-strong)}
 .day-card .dn{font-size:var(--t-xs);font-weight:700;color:var(--violet);letter-spacing:.04em}
 .day-card h3{margin-top:8px;font-size:var(--t-lg)}

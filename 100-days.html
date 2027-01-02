@@ -5,7 +5,7 @@
 <title>100 Days of Personal Finance | IndexDost</title><meta name="description" content="100 short personal finance articles by Sumit Kumar Nag — saving, insurance, tax, investing and more, one day at a time.">
 <meta name="author" content="Sumit Kumar Nag"><link rel="canonical" href="https://indexdost.vercel.app/100-days">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="/">IndexDost</a>
@@ -123,10 +123,11 @@
 </section></main>
 <script>
 const q=document.getElementById('days-search'),cards=[...document.querySelectorAll('.day-card')];
-q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
+const filter=()=>{const v=q.value.trim().toLowerCase();let n=0;
 cards.forEach(c=>{const show=!v||c.dataset.search.includes(v);c.hidden=!show;if(show)n++});
 document.getElementById('days-count').textContent=v?('Showing '+n+' of 100 articles'):'Showing all 100 articles';
-document.getElementById('days-empty').hidden=n>0;});
+document.getElementById('days-empty').hidden=n>0;};
+q.addEventListener('input',filter);addEventListener('pageshow',filter);
 </script>
 <footer><div class="wrap"><p class="small">Made by Sumit Kumar Nag · Education, not investment advice. I am not a SEBI-registered adviser.</p></div></footer>
 <script src="/assets/site.js" defer></script></body></html>

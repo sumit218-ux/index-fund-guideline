@@ -24,7 +24,11 @@
     document.querySelectorAll(".has-pill").forEach(function(b){if(b._pillEl)slidePill(b,b._pillEl);});
   }
   window.addEventListener("resize",refreshPills);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refreshPills);
+  if(document.fonts&&document.fonts.ready){
+    document.fonts.ready.then(refreshPills);
+    /* the web font can arrive late because it no longer holds up the page */
+    if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",refreshPills);
+  }
 
   /* hero chart: time moves left to right and the fee gap opens */
   (function(){
@@ -343,3 +347,14 @@ if(document.getElementById("t-gain")){
 });
 calcTax();
 }
+
+/* After Back, or reopening a tab, the browser puts old values back into the fields
+   without firing "input". Work everything out again so results match the fields. */
+function syncFields(){
+  if(document.getElementById("i-sip"))calcCost();
+  if(document.getElementById("s-amt"))calcSip();
+  if(document.getElementById("d-lump"))calcDirect();
+  if(document.getElementById("t-gain"))calcTax();
+}
+document.addEventListener("DOMContentLoaded",syncFields);
+window.addEventListener("pageshow",syncFields);

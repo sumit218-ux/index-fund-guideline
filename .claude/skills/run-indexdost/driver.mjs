@@ -132,6 +132,23 @@ async function smoke(browser, base) {
   await page.locator("#t-gain").evaluate(e => { e.value = e.max || 900000; e.dispatchEvent(new Event("input", { bubbles: true })); });
   check("Bigger gain changes the tax", (await text(page, "#t-tax")) !== tax, tax);
 
+  // Back must not leave old results beside the values the browser puts back.
+  await page.fill("#t-gain", "900000");
+  const wanted = await text(page, "#t-tax");
+  await visit(page, base, "/contact");
+  await page.goBack();
+  check("Tax still matches the gain after Back", (await page.inputValue("#t-gain")) !== "900000" || (await text(page, "#t-tax")) === wanted, await text(page, "#t-tax"));
+
+  // Searches: articles really hide, and everyday fund searches find something.
+  await visit(page, base, "/100-days");
+  await page.fill("#days-search", "crypto");
+  check("Article search hides the rest", (await page.locator(".day-card:visible").count()) === 1, await page.locator(".day-card:visible").count());
+  await visit(page, base, "/compare-index-funds");
+  for (const q of ["hdfc small cap", "nifty500", "sbi 500", "hdfc mutual fund"]) {
+    await page.fill("#fund-search", q);
+    check(`Fund search finds "${q}"`, (await cards()) > 0);
+  }
+
   // Phone menu.
   const phone = await open(browser, base, 375, 800);
   await visit(phone, base, "/");

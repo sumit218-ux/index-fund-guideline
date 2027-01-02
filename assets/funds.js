@@ -137,12 +137,29 @@
   var amcs=[];F.forEach(function(f){if(amcs.indexOf(f.a)<0)amcs.push(f.a);});amcs.sort();
   amcs.forEach(function(a){var o=document.createElement("option");o.value=a;o.textContent=a;amcEl.appendChild(o);});
 
+  /* Search word by word, so "hdfc small cap", "nifty500" and "hdfc mutual fund" all work.
+     Numbers match whole: 50 must not find 500 or 250. */
+  function words(s){
+    return s.toLowerCase().replace(/&/g,"").replace(/([a-z])(?=\d)|(\d)(?=[a-z])/g,"$& ").split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  var FILLER=["index","mutual","fund","funds","mf","amc","direct","growth","plan"],numbers={};
+  F.forEach(function(f){
+    f.words=words(f.n+" "+f.a+" "+CATS[f.c].label);
+    f.words.forEach(function(w){if(/^\d/.test(w))numbers[w]=1;});
+  });
+  function hasWord(f,q){
+    return f.words.some(function(w){
+      if(/^\d/.test(q))return numbers[q]?w===q:w.indexOf(q)===0;
+      return w.indexOf(q)===0||(q.length>2&&w.indexOf(q)>0);
+    });
+  }
+
   function visible(){
-    var q=(searchEl.value||"").trim().toLowerCase(),amc=amcEl.value;
+    var q=words(searchEl.value||"").filter(function(w){return FILLER.indexOf(w)<0;}),amc=amcEl.value;
     var list=F.filter(function(f){
       if(activeCat!=="all"&&f.c!==activeCat)return false;
       if(amc&&f.a!==amc)return false;
-      if(q&&(f.n+" "+f.a+" "+CATS[f.c].label).toLowerCase().indexOf(q)<0)return false;
+      if(!q.every(function(w){return hasWord(f,w);}))return false;
       return true;
     });
     var s=sortEl.value;
@@ -339,6 +356,8 @@
   searchEl.addEventListener("input",resetRender);
   amcEl.addEventListener("change",resetRender);
   sortEl.addEventListener("change",resetRender);
+  /* the browser can restore these fields after Back; show the list they describe */
+  window.addEventListener("pageshow",function(){if(searchEl.value||amcEl.value||sortEl.selectedIndex>0)render();});
 
   /* sensible default comparison so the section is useful on arrival */
   selected=PRESETS.n50.map(byName).filter(function(x){return x!==null;});
