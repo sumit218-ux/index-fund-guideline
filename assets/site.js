@@ -32,9 +32,16 @@
     if(RM||!box||!clip||!("IntersectionObserver" in window))return;
     var paths=[box.querySelector(".hero-line-main"),box.querySelector(".hero-line-fee")],dots=box.querySelectorAll(".hero-dot");
     var pts;
+    /* work the curve out from its numbers (one M, then C commands); asking the browser
+       to measure it would lay out the whole page before anything is shown */
     try{pts=paths.map(function(p){
-      var L=p.getTotalLength(),a=[];
-      for(var i=0;i<=160;i++){var q=p.getPointAtLength(L*i/160);a.push([q.x,q.y]);}
+      var d=p.getAttribute("d");
+      if(!/^M[^A-Za-z]+C[^A-Za-z]+(C[^A-Za-z]+)*$/.test(d))throw 0;
+      var n=d.match(/-?[\d.]+/g).map(Number),a=[[n[0],n[1]]];
+      for(var k=2;k<n.length;k+=6)for(var i=1;i<=50;i++){
+        var t=i/50,u=1-t,c=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
+        a.push([0,1].map(function(j){return c[0]*n[k-2+j]+c[1]*n[k+j]+c[2]*n[k+2+j]+c[3]*n[k+4+j];}));
+      }
       return a;
     });}catch(e){return;}
     function yAt(a,x){
@@ -98,7 +105,11 @@ var spiva={
 function setSpiva(k){
   document.getElementById("spiva-in").setAttribute("aria-pressed",k==="in");
   document.getElementById("spiva-us").setAttribute("aria-pressed",k==="us");
-  slidePill(document.getElementById("spiva-in").parentNode,document.getElementById("spiva-"+k));
+  var box=document.getElementById("spiva-in").parentNode;
+  if(box._pill)slidePill(box,document.getElementById("spiva-"+k));
+  else requestAnimationFrame(function(){setTimeout(function(){ /* first time: measure after the page is drawn */
+    slidePill(box,box.querySelector('[aria-pressed="true"]'));
+  });});
   var html="";
   spiva[k].rows.forEach(function(r){
     html+='<div class="bar-row"><div class="lbl"><span>'+r[0]+'</span><span>'+r[1].toFixed(1)+'% trailed</span></div>'+
