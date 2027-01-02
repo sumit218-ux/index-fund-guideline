@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const SHOTS = resolve(process.env.SHOTS || "/tmp/run-indexdost");
 const PAGES = readdirSync(ROOT).filter(f => f.endsWith(".html")).map(f => f === "index.html" ? "/" : "/" + f.slice(0, -5));
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".txt": "text/plain", ".xml": "application/xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".txt": "text/plain", ".xml": "application/xml", ".png": "image/png", ".woff2": "font/woff2" };
 
 // vercel.json has cleanUrls:true and trailingSlash:false, so mirror those rules.
 function serve(port) {
@@ -41,8 +41,8 @@ async function open(browser, base, width, height, opts = {}) {
   page.errors = [];
   page.on("pageerror", e => page.errors.push("script: " + e.message));
   page.on("response", r => { if (r.url().startsWith(base) && r.status() >= 400) page.errors.push(r.status() + " " + r.url()); });
-  // Google Fonts is the only outside request. Without it the page falls back to a system font.
-  await page.route(u => !u.href.startsWith(base) && u.protocol.startsWith("http"), r => process.env.FONTS ? r.continue() : r.abort());
+  // Pages should load nothing from other sites, so block it if one ever tries.
+  await page.route(u => !u.href.startsWith(base) && u.protocol.startsWith("http"), r => r.abort());
   return page;
 }
 const visit = (page, base, path) => page.goto(base + path, { waitUntil: "load" });
@@ -150,10 +150,12 @@ async function smoke(browser, base) {
   // The plain table must match funds.js. Rebuild it in a copy so the repo is untouched.
   if (!process.env.URL) {
     const tmp = mkdtempSync(join(tmpdir(), "indexdost-"));
-    for (const f of ["assets", "scripts", "compare-index-funds.html"]) cpSync(join(ROOT, f), join(tmp, f), { recursive: true });
+    for (const f of ["assets", "scripts", "100-days", ...readdirSync(ROOT).filter(f => f.endsWith(".html"))]) cpSync(join(ROOT, f), join(tmp, f), { recursive: true });
     execFileSync(process.execPath, ["scripts/build_fund_table.mjs"], { cwd: tmp });
     const f = "compare-index-funds.html";
     check("Fund table matches assets/funds.js (else run scripts/build_fund_table.mjs)", readFileSync(join(tmp, f), "utf8") === readFileSync(join(ROOT, f), "utf8"));
+    const stamped = execFileSync(process.execPath, ["scripts/stamp_assets.mjs"], { cwd: tmp }).toString().trim();
+    check("Asset links are up to date (else run scripts/stamp_assets.mjs)", stamped.startsWith("0 of"), stamped);
     rmSync(tmp, { recursive: true });
   }
   console.log(failed ? `\n${failed} FAILED` : "\nALL PASSED");

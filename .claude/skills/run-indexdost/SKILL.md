@@ -87,6 +87,15 @@ two differ. Rebuild it with:
 node scripts/build_fund_table.mjs
 ```
 
+## After changing site.css, site.js or funds.js
+
+Browsers keep these for a day, so their links carry a fingerprint. Refresh it, or
+returning visitors may see the old version for up to a day (the smoke test checks this):
+
+```bash
+node scripts/stamp_assets.mjs
+```
+
 ## Gotchas
 
 - **`python3 -m http.server` and `file://` do not work.** Links look like
@@ -103,8 +112,8 @@ node scripts/build_fund_table.mjs
   use `range`.
 - **Four funds are already selected** on the compare page, so other cards' compare
   buttons are disabled until you `click #tray-clear`.
-- **Google Fonts is blocked** by the driver so runs do not depend on the network,
-  and text uses a fallback font. Set `FONTS=1` to load it.
+- **Inter is served from `assets/fonts`.** Nothing loads from Google Fonts any more. Font
+  files are cached for a year, so give a changed font a new name (`.v2`).
 - **`.vercelignore` lists `.claude`.** Keep it there, or this folder is uploaded
   with the public site.
 
