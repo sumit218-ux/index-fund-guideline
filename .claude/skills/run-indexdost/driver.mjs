@@ -19,6 +19,9 @@ const PAGES = readdirSync(ROOT).filter(f => f.endsWith(".html")).map(f => f === 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".txt": "text/plain", ".xml": "application/xml" };
 
 // vercel.json has cleanUrls:true and trailingSlash:false, so mirror those rules.
+// The "headers" rules are applied too, for the catch-all source only.
+const HEADERS = Object.fromEntries((JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).headers || [])
+  .filter(h => h.source === "/(.*)").flatMap(h => h.headers.map(x => [x.key.toLowerCase(), x.value])));
 function serve(port) {
   const server = createServer((req, res) => {
     const { pathname, search } = new URL(req.url, "http://x");
@@ -30,7 +33,7 @@ function serve(port) {
     const base = join(ROOT, path === "/" ? "index.html" : path);
     const file = [base, base + ".html"].find(f => f.startsWith(ROOT + sep) && !f.slice(ROOT.length).includes(sep + ".") && existsSync(f) && statSync(f).isFile());
     if (!file) { res.writeHead(404).end("Not found"); return; }
-    res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream", "cache-control": "no-store" }).end(readFileSync(file));
+    res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream", "cache-control": "no-store", ...HEADERS }).end(readFileSync(file));
   });
   return new Promise((ok, no) => server.once("error", no).listen(port, "127.0.0.1", () => ok(server)));
 }
@@ -148,6 +151,18 @@ async function smoke(browser, base) {
     await page.fill("#fund-search", q);
     check(`Fund search finds "${q}"`, (await cards()) > 0);
   }
+
+  // Another site must not be able to show IndexDost inside its own page.
+  const trap = createServer((_, res) => res.writeHead(200, { "content-type": "text/html" }).end(`<iframe src="${base}/contact"></iframe>`));
+  await new Promise(ok => trap.listen(0, "127.0.0.1", ok));
+  const bait = await (await browser.newContext()).newPage();
+  await bait.goto(`http://127.0.0.1:${trap.address().port}/`);
+  await bait.waitForTimeout(1000);
+  const framed = await bait.frames()[1].title().catch(() => "");
+  check("Other sites cannot frame the pages", !framed.includes("IndexDost"), framed);
+  trap.close();
+  const sent = (await page.request.get(base + "/")).headers();
+  for (const h of ["content-security-policy", "x-content-type-options", "referrer-policy", "permissions-policy"]) check(`Header ${h}`, !!sent[h]);
 
   // Phone menu.
   const phone = await open(browser, base, 375, 800);
